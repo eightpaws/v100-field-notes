@@ -417,7 +417,7 @@
   "id": "V100-74",
   "title": "Olala-v1.0-mini-7A1B: a fork loads the 7B MoE, but the output is degenerate",
   "result_type": "negative",
-  "verdict": "**Negative.** A community fork loads the model and decodes at 43.5 tok/s, but the output is degenerate on GPU and CPU alike, so the model is unusable on this stack and its quality stays unmeasured."
+  "verdict": "A community fork loads the model and decodes at 43.5 tok/s, but the output is degenerate on GPU and CPU alike, so the model is unusable on this stack and its quality stays unmeasured."
  },
  {
   "id": "V100-75",
@@ -807,7 +807,7 @@
   "id": "V100-146",
   "title": "CogVideoX-5B: 480p runs to full clip length, 720x480 runs out of memory",
   "result_type": "mixed",
-  "verdict": "**Mixed.** 480p works to the model's full 49 frames in 110 s at 12 281 MiB peak, 720x480 runs out of memory on 16 GB; the earlier blocked verdict was the cuDNN 9 build, not the GPU."
+  "verdict": "480p works to the model's full 49 frames in 110 s at 12 281 MiB peak, 720x480 runs out of memory on 16 GB; the earlier blocked verdict was the cuDNN 9 build, not the GPU."
  },
  {
   "id": "V100-147",
@@ -999,7 +999,7 @@
   "id": "video-cogvideox-blocked",
   "title": "CogVideoX on V100 — blocked by the build, not by the model",
   "result_type": "negative",
-  "verdict": "**Negative.** With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146."
+  "verdict": "With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146."
  },
  {
   "id": "vlm-card-controller-fails",
