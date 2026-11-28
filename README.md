@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **168** - 30 positive, 92 mixed, 39 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **168** - 31 positive, 91 mixed, 39 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **23** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -99,7 +99,7 @@ Read this before quoting a number.
 | [V100-60](results/V100-60.md) | Gather all eight patches on their base commit. | **Mixed.** No: all eight patches apply on 79e2e74 (HEAD 70782b2), but the claimed +34-45% does not reproduce - decode tg64 67.8 tok/s against 70.93 for the upstream build b1b770d (-4.4%), prefill 8192 +2.1% (1507.6 vs 1476.5), prefill 512 within. |
 | [V100-61](results/V100-61.md) | GQA to MHA expansion: nothing in the pipeline can carry it | Unstated is the honest label here: the check had no carrier, which is not the same as "the effect does not exist". The kernel-level 7.2x from V100-19 stands and is untouched by this card. |
 | [V100-62](results/V100-62.md) | 720p with VAE tiling: check the frames, not just the return code | **Mixed.** 720p with VAE tiling is viable — no tile seams at 1280×704 / 97 frames on 13.55 GiB. The weak point is not tiling but overall softness and blown highlights at 30 steps with the 5B model; go to 45 steps or downscale-and-upscale instead of blaming the tiler. |
-| [V100-63](results/V100-63.md) | Model loading is not the same number as harness start | **Mixed.** Any load-time number from this rig has to name the engine. For llama.cpp, 3.5-4.2 s for a 7B model is real. For vLLM on Volta the correct figure is about two minutes, paid once per server start rather than per request. Quoting "3 s" for both makes the vLLM card look 30x worse on throughput than it ... |
+| [V100-63](results/V100-63.md) | Model load time is 1.5 s warm, 12.7 s cold: the "3 s" figure is whole-process start-up | **Positive.** For a 7B Q4 model in llama.cpp the weight load is 1.52 s warm and 12.7-12.9 s cold; the quoted 3 s is whole-process start-up, not model loading. |
 | [V100-64](results/V100-64.md) | Snapshot of stack: offline installation on clean VM | **Negative.** No: snapshot does not raise the stack without a network. |
 | [V100-65](results/V100-65.md) | Batch size does not change prefill at 8k or 16k | **Negative.** On this card, in llama.cpp, n_batch between 512 and 4096 changes nothing measurable at 8k or 16k: prefill sits at 2649 tok/s at 8k and 1898 tok/s at 16k across the whole range, and 4096 is safe (peak 15.4 GiB). Keep the default; the "hold 2048" rule belongs to Ollama. |
 | [V100-66](results/V100-66.md) | Quality over speed: MBPP pass@1 on 16 GB models | **Mixed.** Reasoning mode costs 6x the time and 37 points of pass@1 unless it is disabled; with thinking off the 30B MoE reaches 0.60 on 40 tasks but 0.50 on 200, level with the 16B dense model at 0.55. |
@@ -231,7 +231,6 @@ Until then the caveat stands, and a table row is not a substitute for a measurem
 | V100-60 | V100-16 | build all eight volta-fa patches on their base commit | 5 h |
 | V100-61 | V100-19 | end-to-end pipeline timing, script preserved | 2 h |
 | V100-62 | V100-36 | inspect the tiled 720p frames instead of trusting the exit code | 2 h |
-| V100-63 | V100-39 | separate model load time from harness start | 1 h |
 | V100-64 | V100-15 | offline restore of the snapshot on a clean VM | 3 h |
 | V100-65 | V100-10 | prefill at 8k and 16k, and record num_batch=4096 | 1 h |
 | V100-29b | V100-29 | re-measure and archive the raw output; the original run was not archived | 1 h |
@@ -247,7 +246,7 @@ Until then the caveat stands, and a table row is not a substitute for a measurem
 | V100-51b | V100-51 | re-measure and archive the raw output; the original run was not archived | 1 h |
 | V100-52b | V100-52 | re-measure and archive the raw output; the original run was not archived | 1 h |
 
-Total queued: **24** re-runs, roughly 40.5 h of GPU time.
+Total queued: **23** re-runs, roughly 39.5 h of GPU time.
 
 ## How to read this
 

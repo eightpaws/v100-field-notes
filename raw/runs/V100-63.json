@@ -1,0 +1,72 @@
+{
+  "card": "V100-63",
+  "question": "How much of the reported start-up time is weight loading and how much is process and harness initialisation?",
+  "engine": "llama.cpp 1.0.0-dev build 1224, commit 51831d47",
+  "model": "qwen2.5-coder-7b-instruct-q4_k_m.gguf, 4.68 GB, 7.62 B params",
+  "gpu": "Tesla V100-SXM2-16GB, compute capability 7.0",
+  "driver": "580.178.04",
+  "cuda": "12.9",
+  "os": "Ubuntu 24.04, 24 vCPU, 93 GiB RAM visible",
+  "command": "/root/bin/v100-run.sh V100-63 -- python3 /root/bin/v63_load.py; each child process: llama-server -m /srv/media/ai-cache/downloads/qwen2.5-coder-7b-instruct-q4_k_m.gguf -ngl 99 -c 4096 -fa on --host 127.0.0.1 --port 1846N",
+  "prompt_tokens": 3121,
+  "repeats": "3 warm starts and 1 explicit cold start (page cache dropped); run 1 was labelled warm but behaved cold because the weights were not resident, so cold is n=2 by fact",
+  "runs": [
+    {
+      "run": 1,
+      "label": "warm",
+      "effective": "cold - weights not in page cache",
+      "model_loaded_s": 12.91,
+      "http_ready_s": 12.98,
+      "ttft_s": 1.10,
+      "prompt_eval_tok_s": 2864.8,
+      "prompt_tokens": 3121
+    },
+    {
+      "run": 2,
+      "label": "warm",
+      "effective": "warm",
+      "model_loaded_s": 1.51,
+      "http_ready_s": 1.56,
+      "ttft_s": 1.05,
+      "prompt_eval_tok_s": 3005.0,
+      "prompt_tokens": 3121
+    },
+    {
+      "run": 3,
+      "label": "warm",
+      "effective": "warm",
+      "model_loaded_s": 1.54,
+      "http_ready_s": 1.69,
+      "ttft_s": 1.04,
+      "prompt_eval_tok_s": 3035.6,
+      "prompt_tokens": 3121
+    },
+    {
+      "run": 4,
+      "label": "cold",
+      "effective": "cold - drop_caches before start",
+      "model_loaded_s": 12.69,
+      "http_ready_s": 13.06,
+      "ttft_s": 1.11,
+      "prompt_eval_tok_s": 2845.5,
+      "prompt_tokens": 3121
+    }
+  ],
+  "summary": {
+    "warm_model_loaded_s_mean": 1.52,
+    "warm_model_loaded_s_stdev": 0.02,
+    "warm_http_ready_s_mean": 1.62,
+    "warm_http_ready_s_stdev": 0.09,
+    "cold_model_loaded_s": [12.69, 12.91],
+    "cold_http_ready_s": [13.06, 12.98],
+    "ttft_s_mean": 1.07,
+    "prefill_tok_s_mean": 2937.7,
+    "llama_server_emits_load_time_line": false
+  },
+  "notes": [
+    "llama-server build 1224 prints no 'load time' field; the model-loaded timestamp is taken from its own log line, and HTTP readiness from polling /health.",
+    "run 1 shows that a fresh server after a clean start pays the disk read even though the host reported 81 GiB of page cache: the weights of this model were not part of it.",
+    "1Cat-vLLM start-up was not re-measured in this run; the 105-120 s figure in the card comes from the earlier run and is not covered here.",
+    "prompt eval numbers are for a 3121-token prompt, single request, no cache reuse."
+  ]
+}
