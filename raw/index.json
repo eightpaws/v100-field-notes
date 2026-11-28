@@ -349,9 +349,9 @@
  },
  {
   "id": "V100-63",
-  "title": "Model loading is not the same number as harness start",
-  "result_type": "mixed",
-  "verdict": "Any load-time number from this rig has to name the engine. For llama.cpp, 3.5-4.2 s for a 7B model is real. For vLLM on Volta the correct figure is about two minutes, paid once per server start rather than per request. Quoting \"3 s\" for both makes the vLLM card look 30x worse on throughput than it ..."
+  "title": "Model load time is 1.5 s warm, 12.7 s cold: the \"3 s\" figure is whole-process start-up",
+  "result_type": "positive",
+  "verdict": "For a 7B Q4 model in llama.cpp the weight load is 1.52 s warm and 12.7-12.9 s cold; the quoted 3 s is whole-process start-up, not model loading."
  },
  {
   "id": "V100-64",

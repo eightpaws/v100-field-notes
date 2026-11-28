@@ -54,12 +54,6 @@
   "estimate": "2 h"
  },
  {
-  "id": "V100-63",
-  "parent": "V100-39",
-  "what": "separate model load time from harness start",
-  "estimate": "1 h"
- },
- {
   "id": "V100-64",
   "parent": "V100-15",
   "what": "offline restore of the snapshot on a clean VM",
