@@ -128,8 +128,8 @@
  {
   "id": "V100-21",
   "title": "Tachyon, Ninfer, Lapilli",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "Tachyon builds for Volta but does not know any of our models, and NInfer waits for its own weight format, so none of the three engines can be benchmarked against patched llama.cpp on this rig today."
  },
  {
   "id": "V100-22",
@@ -146,8 +146,8 @@
  {
   "id": "V100-25",
   "title": "CUDA graphs for musical pipeline",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "CUDA graphs cover only 7 % of the wall clock in the music pipeline: the scheduling loop and the audio decode step cannot be captured, so the capture removes nothing worth measuring."
  },
  {
   "id": "V100-26",
@@ -188,8 +188,8 @@
  {
   "id": "V100-32",
   "title": "Prepared sm_70-weights with Hugging Face",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "The published sm_70 weight bundles are 27B-class files built for 32 GB cards; they do not fit the 16 GB V100, and the PCIe-hosted variants cannot be measured on this rig."
  },
  {
   "id": "V100-36",
@@ -320,8 +320,8 @@
  {
   "id": "V100-57",
   "title": "Q8_0 KV: Confirm double decoding or attribute to noise",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "A q8_0 KV cache does not double decode speed: it comes out slightly slower than the f16 baseline at p512/n128, so the card premise is refuted rather than confirmed."
  },
  {
   "id": "V100-58",
@@ -380,14 +380,14 @@
  {
   "id": "V100-68",
   "title": "Speculation on 30B MoE: Draft 0.5B vs Qwen3-Coder",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "Speculation on the 30B MoE does not pay: 36 tok/s with the 0.5B draft against 75 tok/s without it, because the draft evicts layers of the target model from VRAM."
  },
  {
   "id": "V100-69",
   "title": "Special dec without second model",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "Neither ngram-simple nor a draft model helps here: ngram lands 3 % slower and the draft 19 % slower, so the card closes without a usable configuration."
  },
  {
   "id": "V100-70",
@@ -422,8 +422,8 @@
  {
   "id": "V100-75",
   "title": "GLM-4.7-Flash-30B-A3B IQ4_XS: fresh 30B MoE",
-  "result_type": "unstated",
-  "verdict": ""
+  "result_type": "negative",
+  "verdict": "The build is defective: it decodes at 59.5 tok/s but emits \"GGGG\" into the reasoning channel, so the output cannot be used and the card is rejected rather than re-measured."
  },
  {
   "id": "V100-76",
