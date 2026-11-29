@@ -1,0 +1,214 @@
+{
+ "card": "V100-161",
+ "harness": "/root/v161/review_eval.py",
+ "task": "review a unified diff, return strict JSON findings (file, verbatim added line, category)",
+ "dataset": {
+  "items": 200,
+  "planted_per_item": 5,
+  "categories": [
+   "boundary",
+   "null",
+   "race",
+   "injection",
+   "leak"
+  ],
+  "diff_lines_min": 45,
+  "diff_lines_median": 68,
+  "diff_lines_max": 312,
+  "source": "real commits from a public Python repository; defects planted by script, ground truth by construction"
+ },
+ "models": {
+  "m27_q4km": {
+   "weights": "Qwen3.8-27B UD-Q4_K_M (16.6 GB)",
+   "server_flags": "-ngl 99 -c 4096 --jinja -t 16 --no-warmup --port 18382 -np 1 -b 512 -ub 256",
+   "repeats": 2,
+   "entries": {
+    "per_rep": {
+     "rep0": {
+      "model": "m27_q4km",
+      "records": 200,
+      "items": 200,
+      "reps_present": [
+       0
+      ],
+      "recall_per_record": 0.589,
+      "recall_by_category_per_record": {
+       "boundary": 0.58,
+       "null": 0.37,
+       "race": 0.045,
+       "injection": 0.995,
+       "leak": 0.955
+      },
+      "precision": 0.925,
+      "tp": 589,
+      "fp": 48,
+      "fp_per_diff": 0.24,
+      "parse_ok": 1.0,
+      "lat_mean_s": 6.9,
+      "lat_p95_s": 9.5,
+      "prompt_tokens_mean": 1062.0
+     },
+     "rep1": {
+      "model": "m27_q4km",
+      "records": 200,
+      "items": 200,
+      "reps_present": [
+       1
+      ],
+      "recall_per_record": 0.589,
+      "recall_by_category_per_record": {
+       "boundary": 0.58,
+       "null": 0.37,
+       "race": 0.045,
+       "injection": 0.995,
+       "leak": 0.955
+      },
+      "precision": 0.925,
+      "tp": 589,
+      "fp": 48,
+      "fp_per_diff": 0.24,
+      "parse_ok": 1.0,
+      "lat_mean_s": 6.8,
+      "lat_p95_s": 9.4,
+      "prompt_tokens_mean": 1062.0
+     }
+    },
+    "pooled": {
+     "model": "m27_q4km",
+     "records": 400,
+     "items": 200,
+     "reps_present": [
+      0,
+      1
+     ],
+     "recall_per_record": 0.589,
+     "recall_by_category_per_record": {
+      "boundary": 0.58,
+      "null": 0.37,
+      "race": 0.045,
+      "injection": 0.995,
+      "leak": 0.955
+     },
+     "precision": 0.925,
+     "tp": 1178,
+     "fp": 96,
+     "fp_per_diff": 0.24,
+     "parse_ok": 1.0,
+     "lat_mean_s": 6.8,
+     "lat_p95_s": 9.5,
+     "prompt_tokens_mean": 1062.0
+    },
+    "union": {
+     "model": "m27_q4km",
+     "items": 200,
+     "records": 400,
+     "recall_union_of_reps": 0.589,
+     "recall_by_category_union": {
+      "boundary": 0.58,
+      "null": 0.37,
+      "race": 0.045,
+      "injection": 0.995,
+      "leak": 0.955
+     },
+     "precision": 0.925
+    }
+   }
+  },
+  "m30_moe": {
+   "weights": "Qwen3-Coder-30B-A3B Q4_K_M",
+   "server_flags": "-ngl 99 -c 4096 --jinja -t 16 --no-warmup --port 18382 -ncmoe 8",
+   "repeats": 1,
+   "entries": {
+    "per_rep": {
+     "rep0": {
+      "model": "m30_moe",
+      "records": 200,
+      "items": 200,
+      "reps_present": [
+       0
+      ],
+      "recall_per_record": 0.294,
+      "recall_by_category_per_record": {
+       "boundary": 0.0,
+       "null": 0.0,
+       "race": 0.0,
+       "injection": 1.0,
+       "leak": 0.47
+      },
+      "precision": 0.766,
+      "tp": 294,
+      "fp": 90,
+      "fp_per_diff": 0.45,
+      "parse_ok": 1.0,
+      "lat_mean_s": 3.5,
+      "lat_p95_s": 5.0,
+      "prompt_tokens_mean": 1000.0
+     },
+     "rep1": {
+      "model": "m30_moe",
+      "records": 3,
+      "items": 3,
+      "reps_present": [
+       1
+      ],
+      "recall_per_record": 0.267,
+      "recall_by_category_per_record": {
+       "boundary": 0.0,
+       "null": 0.0,
+       "race": 0.0,
+       "injection": 1.0,
+       "leak": 0.333
+      },
+      "precision": 0.667,
+      "tp": 4,
+      "fp": 2,
+      "fp_per_diff": 0.67,
+      "parse_ok": 1.0,
+      "lat_mean_s": 4.7,
+      "lat_p95_s": 4.3,
+      "prompt_tokens_mean": 1937.0
+     }
+    },
+    "pooled": {
+     "model": "m30_moe",
+     "records": 203,
+     "items": 200,
+     "reps_present": [
+      0,
+      1
+     ],
+     "recall_per_record": 0.294,
+     "recall_by_category_per_record": {
+      "boundary": 0.0,
+      "null": 0.0,
+      "race": 0.0,
+      "injection": 1.0,
+      "leak": 0.468
+     },
+     "precision": 0.764,
+     "tp": 298,
+     "fp": 92,
+     "fp_per_diff": 0.45,
+     "parse_ok": 1.0,
+     "lat_mean_s": 3.5,
+     "lat_p95_s": 5.0,
+     "prompt_tokens_mean": 1014.0
+    },
+    "union": {
+     "model": "m30_moe",
+     "items": 200,
+     "records": 203,
+     "recall_union_of_reps": 0.294,
+     "recall_by_category_union": {
+      "boundary": 0.0,
+      "null": 0.0,
+      "race": 0.0,
+      "injection": 1.0,
+      "leak": 0.47
+     },
+     "precision": 0.764
+    }
+   }
+  }
+ }
+}
