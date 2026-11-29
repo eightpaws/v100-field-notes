@@ -1,0 +1,30 @@
+files=28 total=4.48 GB
+ok .gitattributes 1519 bytes 0.9s
+ok README.md 5376 bytes 1.9s
+ok feature_extractor/preprocessor_config.json 541 bytes 2.9s
+ok language_model/config.json 902 bytes 3.9s
+ok language_model/model.safetensors 497772432 bytes 20.4s
+ok model_index.json 805 bytes 21.4s
+ok projection_model/config.json 173 bytes 22.4s
+ok projection_model/diffusion_pytorch_model.safetensors 4737688 bytes 24.0s
+ok scheduler/scheduler_config.json 507 bytes 25.0s
+ok text_encoder/config.json 801 bytes 26.0s
+ok text_encoder/model.safetensors 776327432 bytes 56.9s
+ok text_encoder_2/config.json 766 bytes 58.6s
+ok text_encoder_2/model.safetensors 1364951064 bytes 115.7s
+ok tokenizer/merges.txt 456318 bytes 120.0s
+ok tokenizer/special_tokens_map.json 280 bytes 121.0s
+ok tokenizer/tokenizer.json 2108774 bytes 122.3s
+ok tokenizer/tokenizer_config.json 494 bytes 123.4s
+ok tokenizer/vocab.json 798293 bytes 124.6s
+ok tokenizer_2/special_tokens_map.json 2201 bytes 125.7s
+ok tokenizer_2/spiece.model 791656 bytes 127.0s
+ok tokenizer_2/tokenizer.json 2422164 bytes 128.4s
+ok tokenizer_2/tokenizer_config.json 2349 bytes 129.3s
+ok unet/config.json 1514 bytes 130.5s
+ok unet/diffusion_pytorch_model.safetensors 1387964784 bytes 182.4s
+ok vae/config.json 559 bytes 186.3s
+ok vae/diffusion_pytorch_model.safetensors 221530308 bytes 195.3s
+ok vocoder/config.json 654 bytes 196.6s
+ok vocoder/model.safetensors 221079092 bytes 206.7s
+DONE 206.7 s
