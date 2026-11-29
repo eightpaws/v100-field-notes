@@ -136,5 +136,11 @@
   "parent": "V100-52",
   "what": "re-measure and archive the raw output; the original run was not archived",
   "estimate": "1 h"
+ },
+ {
+  "id": "V100-169",
+  "parent": "V100-166",
+  "what": "re-run the acceptance gate with the repository's own ruff/mypy configuration and a per-commit toolchain",
+  "estimate": "2 h"
  }
 ]

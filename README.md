@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **170** - 31 positive, 92 mixed, 40 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **23** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **171** - 31 positive, 92 mixed, 41 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -212,6 +212,7 @@ Read this before quoting a number.
 | [video-cogvideox-blocked](results/video-cogvideox-blocked.md) | CogVideoX on V100 — blocked by the build, not by the model | **Negative.** With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146. |
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | Card controller: Qwen2.5-VL-3B calls everything good | **Negative.** Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding. |
 | [V100-163](results/V100-163.md) | CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed | **Negative.** A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release. |
+| [V100-166](results/V100-166.md) | Acceptance gate on 200 real fix commits: 0 of 228 patches correct, 30.5 % of real fixes rejected | **Negative.** A gate of ruff, mypy and the repository's own tests accepted 30.3 % of the model's patches and every accepted one was wrong, while rejecting 30.5 % of the real fix commits. |
 
 ## Follow-ups in progress
 
@@ -247,6 +248,7 @@ Until then the caveat stands, and a table row is not a substitute for a measurem
 | V100-50b | V100-50 | re-measure and archive the raw output; the original run was not archived | 1 h |
 | V100-51b | V100-51 | re-measure and archive the raw output; the original run was not archived | 1 h |
 | V100-52b | V100-52 | re-measure and archive the raw output; the original run was not archived | 1 h |
+| V100-169 | V100-166 | re-run the acceptance gate with the repository's own ruff/mypy configuration and a per-commit toolchain | 2 h |
 
 Total queued: **23** re-runs, roughly 39.5 h of GPU time.
 

@@ -15,7 +15,7 @@
   "id": "V100-03",
   "title": "Importance matrix for Q4_K on a Russian corpus",
   "result_type": "mixed",
-  "verdict": "Mixed: 0.61 % lower held-out perplexity at an identical file size, but no measurable change in cloze accuracy — cheap to produce, not a quality lever for Russian answers."
+  "verdict": "Mixed: 0.61 % lower held-out perplexity at an identical file size, but no measurable change in cloze accuracy \u2014 cheap to produce, not a quality lever for Russian answers."
  },
  {
   "id": "V100-04",
@@ -55,7 +55,7 @@
  },
  {
   "id": "V100-09",
-  "title": "360° Product: Photogrammetry or Splines",
+  "title": "360\u00b0 Product: Photogrammetry or Splines",
   "result_type": "mixed",
   "verdict": "3DGS kernels do compile and run on sm_70 (7.0 ms/iteration for 200k Gaussians at 480x640, 98 MiB VRAM), while GPU dense photogrammetry is not available from the pip wheel."
  },
@@ -63,19 +63,19 @@
   "id": "V100-10",
   "title": "Prefill and batching: where a V100 actually loses throughput",
   "result_type": "positive",
-  "verdict": "Set num_batch=2048 explicitly on a V100 — it is ×3 over 128 and +31 % over the Ollama default, and the default is the main reason the card looks slow in off-the-shelf setups. The penalty for long prompts is real but small: −19 % at 16 440 tokens."
+  "verdict": "Set num_batch=2048 explicitly on a V100 \u2014 it is \u00d73 over 128 and +31 % over the Ollama default, and the default is the main reason the card looks slow in off-the-shelf setups. The penalty for long prompts is real but small: \u221219 % at 16 440 tokens."
  },
  {
   "id": "V100-11",
   "title": "System-prompt KV cache: prefix reuse in llama-server vs Ollama",
   "result_type": "positive",
-  "verdict": "Enable the prefix cache in llama-server — it is the cheap win, and it is the only one of the two that survives a tail edit (95 ms instead of re-prefilling 1697 tokens). Ollama reuses the prefix on a byte-identical repeat but recomputes the whole prefix on any tail change. Either way, freeze the ..."
+  "verdict": "Enable the prefix cache in llama-server \u2014 it is the cheap win, and it is the only one of the two that survives a tail edit (95 ms instead of re-prefilling 1697 tokens). Ollama reuses the prefix on a byte-identical repeat but recomputes the whole prefix on any tail change. Either way, freeze the ..."
  },
  {
   "id": "V100-12",
   "title": "1Cat-vLLM: a modern serving stack that still builds for sm_70",
   "result_type": "mixed",
-  "verdict": "The fork runs: a real modern serving stack on Volta, roughly a quarter behind llama.cpp on 7B GGUF, with an OpenAI API and batching model that llama.cpp does not give you. Two pitfalls cost the most time — --disable-log-requests is gone in this fork (use --enforce-eager), and the card must be empty ..."
+  "verdict": "The fork runs: a real modern serving stack on Volta, roughly a quarter behind llama.cpp on 7B GGUF, with an OpenAI API and batching model that llama.cpp does not give you. Two pitfalls cost the most time \u2014 --disable-log-requests is gone in this fork (use --enforce-eager), and the card must be empty ..."
  },
  {
   "id": "V100-13",
@@ -93,13 +93,13 @@
   "id": "V100-15",
   "title": "Stack snapshot: how long sm_70 stays supportable",
   "result_type": "positive",
-  "verdict": "Freeze the stack and keep the wheels on disk — the failure mode here is silent, and after CUDA 13 / PyTorch 2.15 the only way back is a source build. Rule for this card: update nothing on a V100 without a reason you can write down. One item is still open and is stated here rather than hidden: the ..."
+  "verdict": "Freeze the stack and keep the wheels on disk \u2014 the failure mode here is silent, and after CUDA 13 / PyTorch 2.15 the only way back is a source build. Rule for this card: update nothing on a V100 without a reason you can write down. One item is still open and is stated here rather than hidden: the ..."
  },
  {
   "id": "V100-16",
   "title": "volta-fa patches for llama.cpp: measured, not promised",
   "result_type": "negative",
-  "verdict": "The promised +34–45 % is not there: +7.4 % on decode and +2.6 % on prefill, and most of that is FlashAttention itself (+8.7 % on decode), not the Volta patches. Moving off Ollama for 7 % is not worth the maintenance burden of a pinned fork — but 4 of 8 patches not applying is the more useful ..."
+  "verdict": "The promised +34\u201345 % is not there: +7.4 % on decode and +2.6 % on prefill, and most of that is FlashAttention itself (+8.7 % on decode), not the Volta patches. Moving off Ollama for 7 % is not worth the maintenance burden of a pinned fork \u2014 but 4 of 8 patches not applying is the more useful ..."
  },
  {
   "id": "V100-17",
@@ -159,7 +159,7 @@
   "id": "V100-27",
   "title": "volta-forever: running CUDA 13 binaries on a V100",
   "result_type": "mixed",
-  "verdict": "The layer does what it says at the compatibility level: it runs code compiled without Volta, and it is worth keeping for exactly one situation — software released only for CUDA 13 with no sources. It is not a speed path: emulated sm_75 instructions run on ordinary CUDA cores, so a frame that takes ..."
+  "verdict": "The layer does what it says at the compatibility level: it runs code compiled without Volta, and it is worth keeping for exactly one situation \u2014 software released only for CUDA 13 with no sources. It is not a speed path: emulated sm_75 instructions run on ordinary CUDA cores, so a frame that takes ..."
  },
  {
   "id": "V100-28",
@@ -171,7 +171,7 @@
   "id": "V100-29",
   "title": "PXA 4.0 engine: a 27B model on a 16 GB card",
   "result_type": "positive",
-  "verdict": "The first configuration that puts a 27B dense model fully on the card and still decodes faster than the 30B MoE with CPU offload. Stock llama.cpp cannot read the PXQN4 file — the PXA engine is mandatory."
+  "verdict": "The first configuration that puts a 27B dense model fully on the card and still decodes faster than the 30B MoE with CPU offload. Stock llama.cpp cannot read the PXQN4 file \u2014 the PXA engine is mandatory."
  },
  {
   "id": "V100-30",
@@ -195,7 +195,7 @@
   "id": "V100-36",
   "title": "Video without the RAM ceiling: clip length and 720p",
   "result_type": "mixed",
-  "verdict": "RAM was never the ceiling: process RSS sat at 41.6 GB across every clip length while VRAM moved 12.7→13.0 GB. The wall is the 16 GB card. Without tricks: 12 s at 480p, or 6 s at 720p with VAE tiling — and tiling costs ~50 % more time (594 s vs 394 s) plus a decode warning that the returned frames ..."
+  "verdict": "RAM was never the ceiling: process RSS sat at 41.6 GB across every clip length while VRAM moved 12.7\u219213.0 GB. The wall is the 16 GB card. Without tricks: 12 s at 480p, or 6 s at 720p with VAE tiling \u2014 and tiling costs ~50 % more time (594 s vs 394 s) plus a decode warning that the returned frames ..."
  },
  {
   "id": "V100-37",
@@ -213,13 +213,13 @@
   "id": "V100-39",
   "title": "TTFT and model loading with a warm page cache",
   "result_type": "positive",
-  "verdict": "A warm page cache changes the picture by an order of magnitude: 22.4 s cold against 3.2 s warm for llama.cpp, and 0.197 s for the repeated Ollama call with the whole prefix coming from cache. The old \"14B loads in 16 s\" figure is only true for the first run after a reboot — in a working loop the ..."
+  "verdict": "A warm page cache changes the picture by an order of magnitude: 22.4 s cold against 3.2 s warm for llama.cpp, and 0.197 s for the repeated Ollama call with the whole prefix coming from cache. The old \"14B loads in 16 s\" figure is only true for the first run after a reboot \u2014 in a working loop the ..."
  },
  {
   "id": "V100-40",
   "title": "ik_llama.cpp vs upstream llama.cpp on V100",
   "result_type": "negative",
-  "verdict": "The advertised 2.2x does not reproduce: prefill on the fork is about half of upstream (843–890 vs 1638–1779 tok/s) and decode is only 4% better with flash attention (73.53 vs 70.92). On DeepSeek-Coder-V2-Lite (arch deepseek2) the fork crashes with a core dump at startup, while upstream reaches 2250 ..."
+  "verdict": "The advertised 2.2x does not reproduce: prefill on the fork is about half of upstream (843\u2013890 vs 1638\u20131779 tok/s) and decode is only 4% better with flash attention (73.53 vs 70.92). On DeepSeek-Coder-V2-Lite (arch deepseek2) the fork crashes with a core dump at startup, while upstream reaches 2250 ..."
  },
  {
   "id": "V100-41",
@@ -231,7 +231,7 @@
   "id": "V100-42",
   "title": "MoE experts in system RAM: -ncmoe on V100 16 GB",
   "result_type": "positive",
-  "verdict": "Yes: 8 expert layers on CPU is the entry threshold, and every extra layer costs both prefill and decode roughly linearly. At 8 layers a 17.3 GB model — 1.3 GB larger than the card — decodes at 75 tok/s, against 3 tok/s for a dense 32B on the same card."
+  "verdict": "Yes: 8 expert layers on CPU is the entry threshold, and every extra layer costs both prefill and decode roughly linearly. At 8 layers a 17.3 GB model \u2014 1.3 GB larger than the card \u2014 decodes at 75 tok/s, against 3 tok/s for a dense 32B on the same card."
  },
  {
   "id": "V100-43",
@@ -261,13 +261,13 @@
   "id": "V100-47",
   "title": "DeepSeek-Coder-V2-Lite 16B MoE: the fastest decode on V100",
   "result_type": "positive",
-  "verdict": "Best decode measured on this card by a wide margin: 183.6 tok/s with 2250 tok/s prefill, working configuration -ngl 99 -fa 0. Flash attention must be off — it is 160x slower on this architecture."
+  "verdict": "Best decode measured on this card by a wide margin: 183.6 tok/s with 2250 tok/s prefill, working configuration -ngl 99 -fa 0. Flash attention must be off \u2014 it is 160x slower on this architecture."
  },
  {
   "id": "V100-48",
   "title": "FIM autocomplete in the editor via llama-server /infill",
   "result_type": "mixed",
-  "verdict": "FIM works and is fast enough to type ahead of a human. Latency is unstable (126 ms to 1.5 s on the same prompt) — the old build's slot handling is the suspect; a single slot with --cache-reuse is the next thing to try."
+  "verdict": "FIM works and is fast enough to type ahead of a human. Latency is unstable (126 ms to 1.5 s on the same prompt) \u2014 the old build's slot handling is the suspect; a single slot with --cache-reuse is the next thing to try."
  },
  {
   "id": "V100-49",
@@ -289,7 +289,7 @@
  },
  {
   "id": "V100-52",
-  "title": "Local edit → test → fix loop",
+  "title": "Local edit \u2192 test \u2192 fix loop",
   "result_type": "positive",
   "verdict": "The loop closes locally in 15 seconds per iteration, which makes unattended refactoring and test-fixing practical. A dense 32B on the same card would run at 3 tok/s and be unusable for this."
  },
@@ -309,7 +309,7 @@
   "id": "V100-55",
   "title": "There is no 20-layer limit: the ceiling is one device buffer of weights",
   "result_type": "positive",
-  "verdict": "There is no 20-layer limit: 52 of 64 layers fit and run, and the refusal above that is a single failed allocation of the whole offloaded weight buffer — which is also why -ngl 99 cannot work on any model larger than 16 GB."
+  "verdict": "There is no 20-layer limit: 52 of 64 layers fit and run, and the refusal above that is a single failed allocation of the whole offloaded weight buffer \u2014 which is also why -ngl 99 cannot work on any model larger than 16 GB."
  },
  {
   "id": "V100-56",
@@ -345,7 +345,7 @@
   "id": "V100-62",
   "title": "720p with VAE tiling: check the frames, not just the return code",
   "result_type": "mixed",
-  "verdict": "720p with VAE tiling is viable — no tile seams at 1280×704 / 97 frames on 13.55 GiB. The weak point is not tiling but overall softness and blown highlights at 30 steps with the 5B model; go to 45 steps or downscale-and-upscale instead of blaming the tiler."
+  "verdict": "720p with VAE tiling is viable \u2014 no tile seams at 1280\u00d7704 / 97 frames on 13.55 GiB. The weak point is not tiling but overall softness and blown highlights at 30 steps with the 5B model; go to 45 steps or downscale-and-upscale instead of blaming the tiler."
  },
  {
   "id": "V100-63",
@@ -465,7 +465,7 @@
   "id": "V100-82",
   "title": "262K context on a single 16 GB card",
   "result_type": "positive",
-  "verdict": "Yes for a small model: 262k fits on 16 GB with quantised KV. The ceiling is set by model size, not by the card: 0.5–1B reaches 262k, a dense 7B is realistic at 64k, and a 30B MoE at 8–16k."
+  "verdict": "Yes for a small model: 262k fits on 16 GB with quantised KV. The ceiling is set by model size, not by the card: 0.5\u20131B reaches 262k, a dense 7B is realistic at 64k, and a 30B MoE at 8\u201316k."
  },
  {
   "id": "V100-83",
@@ -549,7 +549,7 @@
   "id": "V100-97",
   "title": "Batch half-and-half: 20 tasks for both cards",
   "result_type": "mixed",
-  "verdict": "Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 → 13.38 s, n=3), on 7B it's 1.43x (10.62 → 7.43 s, n=2)."
+  "verdict": "Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 \u2192 13.38 s, n=3), on 7B it's 1.43x (10.62 \u2192 7.43 s, n=2)."
  },
  {
   "id": "V100-98",
@@ -573,7 +573,7 @@
   "id": "V100-101",
   "title": "LoRA under the product and brand",
   "result_type": "mixed",
-  "verdict": "Mixed: LoRA moves generations toward the target product (CLIP similarity to the reference frame 0.6750 base → 0.6943 at 1600 steps) and the packaging is recognizable in 4-5 of 10 frames against 2-3 for the base, but the 8-of-10 criterion is not reached. 24 frames at 640 px are too few for stable ..."
+  "verdict": "Mixed: LoRA moves generations toward the target product (CLIP similarity to the reference frame 0.6750 base \u2192 0.6943 at 1600 steps) and the packaging is recognizable in 4-5 of 10 frames against 2-3 for the base, but the 8-of-10 criterion is not reached. 24 frames at 640 px are too few for stable ..."
  },
  {
   "id": "V100-102",
@@ -625,7 +625,7 @@
  },
  {
   "id": "V100-110",
-  "title": "Red test cycle → repair on four languages",
+  "title": "Red test cycle \u2192 repair on four languages",
   "result_type": "mixed",
   "verdict": "20 tasks (5 each in Python, JavaScript, C, Perl), Qwen2.5-Coder-7B-Instruct Q8_0, llama-server build129, temperature 0; total set - 25s, server up in 2s."
  },
@@ -663,7 +663,7 @@
   "id": "V100-116",
   "title": "What a generated project still needs before delivery",
   "result_type": "mixed",
-  "verdict": "Deliverable, but only what was asked for: the model emitted a Dockerfile and a LICENSE exactly where the prompt named them and skipped them where it did not. The delivery checklist therefore belongs in the prompt, not in expectations — with the full checklist stated, one of three projects came out ..."
+  "verdict": "Deliverable, but only what was asked for: the model emitted a Dockerfile and a LICENSE exactly where the prompt named them and skipped them where it did not. The delivery checklist therefore belongs in the prompt, not in expectations \u2014 with the full checklist stated, one of three projects came out ..."
  },
  {
   "id": "V100-117",
@@ -673,7 +673,7 @@
  },
  {
   "id": "V100-118",
-  "title": "Conveyor spec → plan → code → tests → review against one prompt",
+  "title": "Conveyor spec \u2192 plan \u2192 code \u2192 tests \u2192 review against one prompt",
   "result_type": "mixed",
   "verdict": "Same 7B Q4_K_M, 10 MBPP tasks, temperature 0: one prompt 7/10 (0.70), pipeline spec-code-tests-reviews 6/10 (0.60) - difference -10 points."
  },
@@ -699,7 +699,7 @@
   "id": "V100-122",
   "title": "Output stability: five repeats of one task",
   "result_type": "negative",
-  "verdict": "Negative: 0 of 5 runs green at temperature 0 and 0 of 5 at 0.2, so the shipping bar is not met. Repeatability is not quality — temperature 0 reproduces the same defect with byte-exact fidelity, which is worse for a quoted order than a model that occasionally gets it right."
+  "verdict": "Negative: 0 of 5 runs green at temperature 0 and 0 of 5 at 0.2, so the shipping bar is not met. Repeatability is not quality \u2014 temperature 0 reproduces the same defect with byte-exact fidelity, which is worse for a quoted order than a model that occasionally gets it right."
  },
  {
   "id": "V100-123",
@@ -711,7 +711,7 @@
   "id": "V100-124",
   "title": "Third-party API integration: retries, timeouts, idempotency",
   "result_type": "negative",
-  "verdict": "Negative: 3 of 10 scenarios in both runs. The retry skeleton is sound, but one shadowed name kills every request the client makes — exactly the class of defect that a test suite finds and a code review often misses."
+  "verdict": "Negative: 3 of 10 scenarios in both runs. The retry skeleton is sound, but one shadowed name kills every request the client makes \u2014 exactly the class of defect that a test suite finds and a code review often misses."
  },
  {
   "id": "V100-125",
@@ -795,13 +795,13 @@
   "id": "V100-144",
   "title": "Inkling 2 Mini: looped MoE, depth without weight growth",
   "result_type": "mixed",
-  "verdict": "Mixed — the knob moves the token budget, not the speed: decode sits at 33 tok/s on all three levels, while high spends 51% more tokens per answer and is not better than medium (7/12 against 9/12). Loop depth is not a free quality dial on this card."
+  "verdict": "Mixed \u2014 the knob moves the token budget, not the speed: decode sits at 33 tok/s on all three levels, while high spends 51% more tokens per answer and is not better than medium (7/12 against 9/12). Loop depth is not a free quality dial on this card."
  },
  {
   "id": "V100-145",
   "title": "Gemini 4 26B-A4B in 4 bits: 16-GB sweet spot on Volta",
   "result_type": "mixed",
-  "verdict": "Fits entirely and fastest among those measured on this map: prefill 2696.3 ± 94.7 tok/s on pp256, decode 124.09 ± 0.53 tok/s on tg64, peak VRAM 15331 MiB at 8k context, server ready in 5s."
+  "verdict": "Fits entirely and fastest among those measured on this map: prefill 2696.3 \u00b1 94.7 tok/s on pp256, decode 124.09 \u00b1 0.53 tok/s on tg64, peak VRAM 15331 MiB at 8k context, server ready in 5s."
  },
  {
   "id": "V100-146",
@@ -813,7 +813,7 @@
   "id": "V100-147",
   "title": "Cache prefix: equal prompt lengths",
   "result_type": "mixed",
-  "verdict": "With a prompt length of 4096 tokens, prefix cache provides an 8.25x speedup: without cache, 1179.8 ± 2.0 ms (full prefill of 4096 tokens, 3472 tok/s), repeating the same prefix 143.0 ± 1.2 ms (prompt_n=1, cache_n=4096)."
+  "verdict": "With a prompt length of 4096 tokens, prefix cache provides an 8.25x speedup: without cache, 1179.8 \u00b1 2.0 ms (full prefill of 4096 tokens, 3472 tok/s), repeating the same prefix 143.0 \u00b1 1.2 ms (prompt_n=1, cache_n=4096)."
  },
  {
   "id": "V100-148",
@@ -825,7 +825,7 @@
   "id": "V100-149",
   "title": "llama-server throughput with ten concurrent clients",
   "result_type": "mixed",
-  "verdict": "Mixed: the cache does not collapse under ten different prompts — on the second pass every client is served with prompt_n = 1 — but extra slots do not make the card faster: total throughput moves from 111 to 104-124 tok/s (+7-12 %) while decode per client falls from 111 to 52-66 tok/s, and the first ..."
+  "verdict": "Mixed: the cache does not collapse under ten different prompts \u2014 on the second pass every client is served with prompt_n = 1 \u2014 but extra slots do not make the card faster: total throughput moves from 111 to 104-124 tok/s (+7-12 %) while decode per client falls from 111 to 52-66 tok/s, and the first ..."
  },
  {
   "id": "V100-150",
@@ -907,19 +907,19 @@
  },
  {
   "id": "code-loop-agentic",
-  "title": "Agentic repair loop — running the tests at every step still leaves 12B at zero",
+  "title": "Agentic repair loop \u2014 running the tests at every step still leaves 12B at zero",
   "result_type": "negative",
   "verdict": "Feedback is not the bottleneck: 0 of 8 with four iterations each, every patch syntactically valid and every one wrong, because the fixes need coordinated changes across files that the loop never allows."
  },
  {
   "id": "code-loop-real-fixes",
-  "title": "Code loop on real fixes — 0 of 18, and why that is the useful result",
+  "title": "Code loop on real fixes \u2014 0 of 18, and why that is the useful result",
   "result_type": "negative",
   "verdict": "Single-shot repair of real bugs with 12B models does not work: 0 of 18, though every patch was valid and safe. What does work in the same harness is retrieval (82.5 % recall@5 by file) and the safety gate."
  },
  {
   "id": "code-loop-whole-package",
-  "title": "Whole package in context — 0 of 5, plus a separate finding about q4_0 KV",
+  "title": "Whole package in context \u2014 0 of 5, plus a separate finding about q4_0 KV",
   "result_type": "negative",
   "verdict": "Whole-package context does not rescue a 7B model: 0 of 5, and most returned files were unchanged. The useful outcome is the side finding that q4_0 KV corrupts generation while q8_0 does not."
  },
@@ -939,11 +939,11 @@
   "id": "iclight-color-drift",
   "title": "IC-Light: light changes, product colour does not survive",
   "result_type": "mixed",
-  "verdict": "Unsuitable for the catalogue: ΔE 24-37 against a threshold of 5-10."
+  "verdict": "Unsuitable for the catalogue: \u0394E 24-37 against a threshold of 5-10."
  },
  {
   "id": "image-quality-checker",
-  "title": "Card quality checker without a VLM — 11 663 images, 0.1 % printable",
+  "title": "Card quality checker without a VLM \u2014 11 663 images, 0.1 % printable",
   "result_type": "negative",
   "verdict": "The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups."
  },
@@ -951,7 +951,7 @@
   "id": "inkling-2-mini-loop-cycles",
   "title": "Inkling 2 Mini on the V100: the loop core's cycles do not buy quality",
   "result_type": "unstated",
-  "verdict": "Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs 17.1 s). Decode speed is unchanged at 34 tok/s."
+  "verdict": "Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread \u00b10.15 at 95 %), while the high level doubles mean time per task (36.7 s vs 17.1 s). Decode speed is unchanged at 34 tok/s."
  },
  {
   "id": "lora-monstera-no-benefit",
@@ -973,13 +973,13 @@
  },
  {
   "id": "print-from-640-library",
-  "title": "Printing from the 640 px library — x4 reaches A4, not A3",
+  "title": "Printing from the 640 px library \u2014 x4 reaches A4, not A3",
   "result_type": "mixed",
   "verdict": "A4 at 310 dpi is print-ready after one x4 pass at 0.7 s per card; A3 is not (219 dpi) and needs a second tiled ESRGAN pass, which doubles sharpness on the same output size but costs about a hundred times more time."
  },
  {
   "id": "product-background-swap",
-  "title": "Background replacement with the product kept — SSIM 0.833, but details drift",
+  "title": "Background replacement with the product kept \u2014 SSIM 0.833, but details drift",
   "result_type": "mixed",
   "verdict": "Backgrounds can be replaced, the product cannot: product SSIM reaches 0.851 with depth conditioning while contour SSIM stays at 0.701, and the eye confirms redrawn petals and centres. Product cards need a manual cutout over a generated background."
  },
@@ -991,7 +991,7 @@
  },
  {
   "id": "shop-assistant-similar-products",
-  "title": "Assistant on similar products — 87.5 % on full names, 15 % on short ones",
+  "title": "Assistant on similar products \u2014 87.5 % on full names, 15 % on short ones",
   "result_type": "mixed",
   "verdict": "Retrieval is fine and first choice is not: the right variant is in the top five 90 % of the time but first only 15 %, so the assistant must list the varieties instead of picking one, which is now enforced in the system prompt."
  },
@@ -1003,7 +1003,7 @@
  },
  {
   "id": "video-cogvideox-blocked",
-  "title": "CogVideoX on V100 — blocked by the build, not by the model",
+  "title": "CogVideoX on V100 \u2014 blocked by the build, not by the model",
   "result_type": "negative",
   "verdict": "With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146."
  },
@@ -1018,5 +1018,11 @@
   "title": "CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed",
   "result_type": "negative",
   "verdict": "A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release."
+ },
+ {
+  "id": "V100-166",
+  "title": "Acceptance gate on 200 real fix commits: 0 of 228 patches correct, 30.5 % of real fixes rejected",
+  "result_type": "negative",
+  "verdict": "A mechanical gate of ruff, mypy and the repository's own tests accepted 30.3 % of the model's patches and every one was wrong, while rejecting 30.5 % of the real fix commits, so it cannot serve as an acceptance criterion as configured."
  }
 ]
