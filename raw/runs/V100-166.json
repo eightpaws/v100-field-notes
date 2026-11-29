@@ -1,0 +1,9094 @@
+{
+ "card": "V100-166",
+ "what": "acceptance gate precision on model patches for 200 real fix commits",
+ "model": "DeepSeek-Coder-V2-Lite-Instruct Q4_K_M (GGUF), llama.cpp server, temperature 0",
+ "dataset": {
+  "source": "pallets/click",
+  "commits": 200,
+  "selection": "non-merge, source file + test file changed, the fix commit's tests fail on the parent tree",
+  "baseline_rc": {
+   "1": 184,
+   "2": 14,
+   "5": 1,
+   "4": 1
+  }
+ },
+ "gate_definition": {
+  "steps": [
+   "format/blocks",
+   "apply to parent tree",
+   "ruff --select E,F",
+   "mypy --ignore-missing-imports",
+   "repository tests that exist before the fix still pass"
+  ],
+  "truth": "the fix commit's own tests pass on the patched tree"
+ },
+ "summary": {
+  "records": 400,
+  "with_truth": 228,
+  "excluded_truncated": 12,
+  "no_truth": {
+   "null": 40,
+   "unknown": 118,
+   "excluded": 12,
+   "tests": 2
+  },
+  "gate_steps": {
+   "null": 40,
+   "none": 69,
+   "apply": 118,
+   "tests": 46,
+   "ruff": 77,
+   "mypy": 38,
+   "truncated": 12
+  },
+  "truth": {
+   "null": 42,
+   "miss": 228,
+   "unknown": 118,
+   "excluded": 12
+  },
+  "gates": {
+   "static": {
+    "n": 228,
+    "accept": 113,
+    "accept_rate": 0.496,
+    "precision_accept": 0.0,
+    "reject": 115,
+    "precision_reject": 1.0,
+    "recall_reject": 0.504,
+    "defective": 228,
+    "defective_rate": 1.0,
+    "caught_by_reject_step": {
+     "ruff": 77,
+     "mypy": 38
+    }
+   },
+   "full": {
+    "n": 228,
+    "accept": 69,
+    "accept_rate": 0.303,
+    "precision_accept": 0.0,
+    "reject": 159,
+    "precision_reject": 1.0,
+    "recall_reject": 0.697,
+    "defective": 228,
+    "defective_rate": 1.0,
+    "caught_by_reject_step": {
+     "tests": 44,
+     "ruff": 77,
+     "mypy": 38
+    }
+   }
+  },
+  "repeats": {
+   "commits_with_2_reps": 98,
+   "truth_agreement": 1.0
+  },
+  "gen_s": {
+   "mean": 11.1,
+   "median": 6.9,
+   "max": 42.9,
+   "total_min": 66.5
+  },
+  "tokens_out_total": 178412,
+  "module_counts": {
+   "src/click/core.py": 196,
+   "src/click/testing.py": 32,
+   "src/click/_textwrap.py": 4,
+   "src/click/formatting.py": 8,
+   "src/click/utils.py": 24,
+   "src/click/types.py": 48,
+   "src/click/_utils.py": 2,
+   "src/click/_termui_impl.py": 32,
+   "src/click/termui.py": 46,
+   "src/click/_compat.py": 12,
+   "src/click/__init__.py": 6,
+   "src/click/decorators.py": 16,
+   "src/click/shell_completion.py": 30,
+   "src/click/exceptions.py": 6,
+   "src/click/parser.py": 10
+  },
+  "positive_control": {
+   "n": 200,
+   "accept": 139,
+   "accept_rate": 0.695,
+   "reject": 61,
+   "reject_steps": {
+    "tests": 15,
+    "ruff": 5,
+    "mypy": 41
+   },
+   "note": "real fix commits applied to the parent tree and pushed through the same gate"
+  },
+  "dataset_commits": 200
+ },
+ "entries": [
+  {
+   "commit": "3f17cd89df",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "support passing a list of commands to Group",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "7d7809fcd0",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "CliRunner isolation streams have name and mode",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "7996a89c5a",
+   "repeat": 1,
+   "files": [
+    "src/click/_textwrap.py",
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_compat.py",
+    "tests/test_formatting.py"
+   ],
+   "subject": "Help pages no longer break a line within a hyphenated word",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1235,
+   "gen_s": 22.0,
+   "note": ""
+  },
+  {
+   "commit": "90a2973f85",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 305,
+   "gen_s": 7.6,
+   "note": ""
+  },
+  {
+   "commit": "c4dd0cd968",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Stop passing a deprecated command's help text through `gettext`",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1114,
+   "gen_s": 19.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "c53d3732b9",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 96,
+   "gen_s": 4.7,
+   "note": ""
+  },
+  {
+   "commit": "f8c5a8efc1",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1114,
+   "gen_s": 18.9,
+   "note": ""
+  },
+  {
+   "commit": "b90faad178",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_deprecations.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "e2bddbc801",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_deprecations.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Deprecate a parameter name that is not a Python identifier",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "f67c2bb6c2",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_make_default_short_help.py"
+   ],
+   "subject": "Fix short help abbreviation",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 449,
+   "gen_s": 8.9,
+   "note": ""
+  },
+  {
+   "commit": "05f6fd0df4",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "Always return a help record for an `Argument`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 96,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "f25f697a43",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "List every argument in the `Positional arguments` help section",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "22177f857a",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types/test_Path.py",
+    "tests/typing/typing_path.py"
+   ],
+   "subject": "`path_type` narrows the converted value's type for `convert` and `prompt`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 868,
+   "gen_s": 15.5,
+   "note": ""
+  },
+  {
+   "commit": "271effb3d9",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Add `Option.get_help_spec` to return the option's help left part",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 124,
+   "gen_s": 5.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "fc518e4121",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_abort_interrupt.py"
+   ],
+   "subject": "Fix race condition on `KeyboardInterrupt` arriving in `Command.main()`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 209,
+   "gen_s": 6.1,
+   "note": ""
+  },
+  {
+   "commit": "f58ca3e814",
+   "repeat": 1,
+   "files": [
+    "src/click/_utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_sentinel.py"
+   ],
+   "subject": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 178,
+   "gen_s": 2.3,
+   "note": "search not found in src/click/_utils.py"
+  },
+  {
+   "commit": "a1d87858ab",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/typing/typing_edit.py"
+   ],
+   "subject": "Add support of `pathlib.Path` to `edit`",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1107,
+   "gen_s": 27.7,
+   "note": ""
+  },
+  {
+   "commit": "a6256bfb59",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Forwards all user's parameters set in `PAGER`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 69,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "bc32a92cd2",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_utils/test_echo_via_pager.py"
+   ],
+   "subject": "Refactor pager stream handling; drop text/binary branching",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 950,
+   "gen_s": 25.1,
+   "note": ""
+  },
+  {
+   "commit": "1f9cd54f68",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Close the pager temp file before unlinking it",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 718,
+   "gen_s": 13.6,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "f316d5cb3a",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Land the progress bar on its final position",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 226,
+   "gen_s": 6.4,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "a2ac5839f2",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Open the pager temp file in text mode",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 120,
+   "gen_s": 4.8,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "047adef258",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Preserve declaration order of help option names",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "051725fa7e",
+   "repeat": 1,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_deprecations.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Add tests to deprecations. Better deprecate streams.",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 320,
+   "gen_s": 8.7,
+   "note": ""
+  },
+  {
+   "commit": "71f2bafa54",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_compat.py",
+    "tests/test_formatting.py",
+    "tests/test_utils/test_style.py"
+   ],
+   "subject": "Strip all ANSI sequences",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 151,
+   "gen_s": 5.4,
+   "note": ""
+  },
+  {
+   "commit": "3495fba163",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_info_dict.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Warn when an argument name collide with other parameters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 115,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "07c909f23f",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_style.py"
+   ],
+   "subject": "Validate style() color arguments, fix explicit black color argument",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 822,
+   "gen_s": 14.9,
+   "note": ""
+  },
+  {
+   "commit": "9f9b149ea3",
+   "repeat": 1,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Add `@custom_version_option`, freeze `@version_option`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 106,
+   "gen_s": 5.7,
+   "note": ""
+  },
+  {
+   "commit": "93ba0075f4",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 243,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "6f85d26dcd",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "Do not trigger a `BytesWarning` under `python -bb`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 272,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "27b3ee2633",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Add built-in PowerShell shell completion support",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 284,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "bec59289d8",
+   "repeat": 1,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Fix `package_name` resolution when top-level module differs from distribution name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 109,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "762c97eef7",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Fix double-bracketing of choices in synopsis",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 115,
+   "gen_s": 4.9,
+   "note": ""
+  },
+  {
+   "commit": "051bb0f30b",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Do not let the GC close a borrowed `stdout`",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 311,
+   "gen_s": 12.0,
+   "note": ""
+  },
+  {
+   "commit": "399919f740",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Support incremental output in the pager",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 141,
+   "gen_s": 5.8,
+   "note": ""
+  },
+  {
+   "commit": "684b3f5b51",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_info_dict.py"
+   ],
+   "subject": "Add help parameter to arguments",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "665736bc85",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_commands.py"
+   ],
+   "subject": "Mark commands as optional in the synopsis",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 248,
+   "gen_s": 6.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "82f377c547",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix deprecated label formatting",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1469,
+   "gen_s": 24.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "b7e5fd4cc7",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix broken fish completion and multiline help string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 257,
+   "gen_s": 6.7,
+   "note": ""
+  },
+  {
+   "commit": "c3535905c7",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix broken fish completion and multiline help string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 226,
+   "gen_s": 3.1,
+   "note": ""
+  },
+  {
+   "commit": "becbde5cf4",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "pager doesn't close std streams",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 93,
+   "gen_s": 4.5,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "4d3db84b25",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "handle empty bytes in echo",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 75,
+   "gen_s": 4.1,
+   "note": "search not found in src/click/utils.py"
+  },
+  {
+   "commit": "7d05a59b9d",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix get_parameter_source() during type conversion and eager callbacks",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 380,
+   "gen_s": 8.7,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "32ae2acd34",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "choice shell autocompletion to use normalize_choice()",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 385,
+   "gen_s": 8.3,
+   "note": ""
+  },
+  {
+   "commit": "d15f3c23a1",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix: Skip flaky pager test on macOS with free-threaded Python 3.14t",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 362,
+   "gen_s": 8.1,
+   "note": "search not found in src/click/_compat.py"
+  },
+  {
+   "commit": "a3321c9ca1",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 541,
+   "gen_s": 10.3,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "0551bf5358",
+   "repeat": 1,
+   "files": [
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Fix `HelpFormatter.write_usage` producing spurious characters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 273,
+   "gen_s": 5.6,
+   "note": ""
+  },
+  {
+   "commit": "1aa2d53d63",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Redesigned tests and get_pager_file branching to be more clear and not set color unknowingly.",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 599,
+   "gen_s": 11.4,
+   "note": ""
+  },
+  {
+   "commit": "ad39d749be",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 251,
+   "gen_s": 6.6,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "0f71fe771c",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix dual-option arbitration to respect explicit defaults",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1347,
+   "gen_s": 23.0,
+   "note": ""
+  },
+  {
+   "commit": "d946074a8f",
+   "repeat": 1,
+   "files": [
+    "src/click/_textwrap.py",
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 593,
+   "gen_s": 10.3,
+   "note": ""
+  },
+  {
+   "commit": "61bdc2ae81",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Implement a regex-based solution to hide hidden input",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.1,
+   "note": ""
+  },
+  {
+   "commit": "a09c1c655e",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "fix: show custom error message in prompt with hide_input=True",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 388,
+   "gen_s": 8.6,
+   "note": ""
+  },
+  {
+   "commit": "fc6c7c47ed",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "`FuncParamType` should use `ValueError` message in `self.fail()` (#3211)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 631,
+   "gen_s": 11.7,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "19fd4d6e18",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 99,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "2468b70997",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix readline backspace/line-wrapping on linux (#2969)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2416,
+   "gen_s": 40.7,
+   "note": ""
+  },
+  {
+   "commit": "3a3e0350b6",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Split string values from `default_map` for multi-value parameters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 202,
+   "gen_s": 6.5,
+   "note": ""
+  },
+  {
+   "commit": "1241abaed4",
+   "repeat": 1,
+   "files": [
+    "src/click/exceptions.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Use non-shadowed help option name in error hint",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 41,
+   "gen_s": 3.0,
+   "note": ""
+  },
+  {
+   "commit": "4e4c7a69b7",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Auto-detect `type=UNPROCESSED` when `flag_value` has non-basic types",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1859,
+   "gen_s": 31.2,
+   "note": ""
+  },
+  {
+   "commit": "8762c7752c",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Expose original file descriptor in `CliRunner`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 174,
+   "gen_s": 5.7,
+   "note": ""
+  },
+  {
+   "commit": "607316f9de",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Support show_default string in prompts",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 149,
+   "gen_s": 8.3,
+   "note": ""
+  },
+  {
+   "commit": "c653ec8200",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Reconcile default value passing and default activation",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 6.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "4f9086bf8f",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 40.6,
+   "note": ""
+  },
+  {
+   "commit": "6de2121518",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Treat `UNSET` in a `default_map` as absent",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 199,
+   "gen_s": 6.5,
+   "note": ""
+  },
+  {
+   "commit": "d340b0c120",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix speculative speculative empty string check",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.2,
+   "note": ""
+  },
+  {
+   "commit": "546f2851f4",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix callable ``flag_value`` being instantiated when used as a default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 154,
+   "gen_s": 5.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "aaf99a3ee6",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Hide `Sentinel.UNSET` values as `None` in `lookup_default()`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 230,
+   "gen_s": 6.7,
+   "note": ""
+  },
+  {
+   "commit": "91de59c6c8",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix #3084: Correct flag optional value behavior and add comprehensive tests",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 955,
+   "gen_s": 17.2,
+   "note": ""
+  },
+  {
+   "commit": "437e1e3295",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "Temporarily provide a fake context to the callback to hide `UNSET` values as `None`",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 432,
+   "gen_s": 9.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "18d29196c5",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Ensure that 'type_cast_value' never gets 'UNSET'",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 356,
+   "gen_s": 8.6,
+   "note": ""
+  },
+  {
+   "commit": "1c20dc6e72",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Fix default handling to defer UNSET normalization",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 131,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "5fc3423ae5",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Hide UNSET values in Context.invoke",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 248,
+   "gen_s": 6.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "a2456134ec",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Tone-down the case of `default=True` for flags",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 6.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "029bbeda76",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Hide UNSET in the callback",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 176,
+   "gen_s": 5.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "06847da912",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Support legacy case of default aligning to flag_value for flag whose default=True",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 6.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "2d1ceffe93",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Rework method documentation",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.5,
+   "note": ""
+  },
+  {
+   "commit": "701b313160",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix completions for quoted/escaped parameters in Fish (#3013)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 263,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "812b8000f7",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix rendering when `prompt_suffix` is empty",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 537,
+   "gen_s": 11.5,
+   "note": ""
+  },
+  {
+   "commit": "a1235aacb1",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix Zsh completions with colons (#2846)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 222,
+   "gen_s": 6.0,
+   "note": ""
+  },
+  {
+   "commit": "f2ae679984",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Use the value of Enum choices to render default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "1b0e19f505",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Don't include envvar in error hint when envvar not configured",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 111,
+   "gen_s": 5.0,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "93c6966eb3",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1583,
+   "gen_s": 26.5,
+   "note": ""
+  },
+  {
+   "commit": "80efdf6c10",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py",
+    "tests/test_termui.py",
+    "tests/test_utils.py"
+   ],
+   "subject": "Raise an exception on end of input in CliRunner",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 700,
+   "gen_s": 12.9,
+   "note": ""
+  },
+  {
+   "commit": "f3a4363d1e",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "flush sys.stderr when CliRunner.invoke finalizes",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 38,
+   "gen_s": 3.8,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "ac6a2acfdb",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix shell completion for nested groups",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1444,
+   "gen_s": 22.9,
+   "note": ""
+  },
+  {
+   "commit": "4fd2fea0db",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix condition for setting flag value when type is provided",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "0b7a9acc63",
+   "repeat": 1,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Allow customization of help option right from its decorator.",
+   "blocks": 3,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 631,
+   "gen_s": 15.2,
+   "note": ""
+  },
+  {
+   "commit": "b5464b7e06",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "Only try to set flag_value if is_flag is true (#2829)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 339,
+   "gen_s": 8.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "88328fc874",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Add CliRunner default `catch_exceptions` parameter (#2818)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 53,
+   "gen_s": 4.0,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "70c673d37e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Fix eagerness of help option generated by `help_option_names` (#2811)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 191,
+   "gen_s": 6.2,
+   "note": ""
+  },
+  {
+   "commit": "5961d31fb5",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_commands.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Introduce Parameter.deprecated + Command.deprecated message customization (#2271)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 172,
+   "gen_s": 5.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "3b06e0b75a",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Improve echo_via_pager behaviour in face of errors (#2775)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 612,
+   "gen_s": 11.9,
+   "note": ""
+  },
+  {
+   "commit": "0ef55fda47",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Close contexts created during shell completion #2644. (#2800)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1452,
+   "gen_s": 33.5,
+   "note": ""
+  },
+  {
+   "commit": "d8763b9302",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/exceptions.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Help shown via no_args_is_help results in exit code 2, was 0 (#1489)",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 253,
+   "gen_s": 9.3,
+   "note": ""
+  },
+  {
+   "commit": "4271fe283d",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "feat: new method for choice fail (#2622)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 300,
+   "gen_s": 7.5,
+   "note": ""
+  },
+  {
+   "commit": "1787497713",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "Added functionality to set flag_value correctly when using envvar (#2788)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 176,
+   "gen_s": 5.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "380008389b",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Give a UserWarning when Parameter is overriden by name (#2397)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 55,
+   "gen_s": 4.2,
+   "note": ""
+  },
+  {
+   "commit": "fcd85032cf",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Add functionality to hide the progress bar #2609 (#2727)",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 181,
+   "gen_s": 9.4,
+   "note": ""
+  },
+  {
+   "commit": "c326df95e9",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "Fix closing of callbacks on CLI exit (#2680)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "1b524bb30d",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show env var in error hint (#2696)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.3,
+   "note": ""
+  },
+  {
+   "commit": "0e0c00324a",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 164,
+   "gen_s": 5.3,
+   "note": ""
+  },
+  {
+   "commit": "948d7a707a",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Split generation of help extra items and rendering (#2517)",
+   "blocks": 2,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 439,
+   "gen_s": 13.4,
+   "note": "search not found in src/click/core.py; search not found in src/click/types.py"
+  },
+  {
+   "commit": "a6e0d29368",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Hide default value when show_default is False (#2509)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 73,
+   "gen_s": 4.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "1a4d8c1bb1",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix metavar for Choice options when show_choices=False (#2365)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 107,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "bf1e8be90c",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "show correct value for flag default when using default_map",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.3,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "61f8101f4e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix printing of default option value to handle empty strings",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 147,
+   "gen_s": 5.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "3f91d2154e",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "Prevent multiline error message on invalid path",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 253,
+   "gen_s": 6.6,
+   "note": ""
+  },
+  {
+   "commit": "149683755e",
+   "repeat": 1,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py"
+   ],
+   "subject": "remove suffixes from generated command name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 105,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "20280d4f76",
+   "repeat": 1,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/typing/typing_group_kw_options.py"
+   ],
+   "subject": "fix `group` overload with `cls` arg",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 288,
+   "gen_s": 7.4,
+   "note": "search not found in src/click/decorators.py"
+  },
+  {
+   "commit": "ecb99836a4",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/_termui_impl.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "echo doesn't fail with no streams",
+   "blocks": 3,
+   "blocks_applied": 3,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 307,
+   "gen_s": 12.2,
+   "note": ""
+  },
+  {
+   "commit": "b36e3ede78",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "allow multiple=True with flags",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1080,
+   "gen_s": 19.7,
+   "note": ""
+  },
+  {
+   "commit": "7ed114f89a",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "move command cls setting after assert check",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1916,
+   "gen_s": 32.8,
+   "note": ""
+  },
+  {
+   "commit": "422e211018",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Do not suppress EOFError/KeyboardInterrupt when standalone is disabled",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 570,
+   "gen_s": 11.8,
+   "note": ""
+  },
+  {
+   "commit": "589ca314ae",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py",
+    "tests/test_formatting.py"
+   ],
+   "subject": "avoid empty lines if help text is empty",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 193,
+   "gen_s": 6.3,
+   "note": ""
+  },
+  {
+   "commit": "0de3704747",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "detect exe name when using shiv/pex",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 242,
+   "gen_s": 6.4,
+   "note": ""
+  },
+  {
+   "commit": "e002dbc40c",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix return value and type signature of `shell_completion.add_completion_class` function (#2421)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 459,
+   "gen_s": 9.2,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "daa2d8e443",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "disallow use of is_flag and multiple in option",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 245,
+   "gen_s": 6.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "8d7f03dac8",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "treat empty auto_envvar as None",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 429,
+   "gen_s": 9.6,
+   "note": ""
+  },
+  {
+   "commit": "e003331551",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "fix ParamType.to_info_dict() with no name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 103,
+   "gen_s": 4.7,
+   "note": ""
+  },
+  {
+   "commit": "7d3a871eb7",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "group without command passes return value to result callback",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1989,
+   "gen_s": 33.8,
+   "note": ""
+  },
+  {
+   "commit": "46b78bcb80",
+   "repeat": 1,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "command decorator params argument",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 227,
+   "gen_s": 6.5,
+   "note": ""
+  },
+  {
+   "commit": "40830087dd",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "enforce required flag",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 67,
+   "gen_s": 4.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "144f3701b2",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Option.show_default now overrides Context.show_default",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 123,
+   "gen_s": 5.2,
+   "note": ""
+  },
+  {
+   "commit": "74e7f7079c",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "command and group decorator parentheses are optional",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 377,
+   "gen_s": 12.6,
+   "note": ""
+  },
+  {
+   "commit": "280827938a",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Allow a callable default to have its own string representation",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 67,
+   "gen_s": 5.0,
+   "note": ""
+  },
+  {
+   "commit": "df114b1eb7",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_utils.py"
+   ],
+   "subject": "open_file hanldes pathlib.Path(\"-\")",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 98,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/_compat.py"
+  },
+  {
+   "commit": "662a30e4ee",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "invoke type casts default values",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.4,
+   "note": ""
+  },
+  {
+   "commit": "f31d564ff2",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.confirm preserves prompt when readline is imported",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2298,
+   "gen_s": 39.5,
+   "note": ""
+  },
+  {
+   "commit": "c8ca29bd35",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/conftest.py",
+    "tests/test_types.py"
+   ],
+   "subject": "use pathlib to resolve symlinks",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 305,
+   "gen_s": 7.6,
+   "note": ""
+  },
+  {
+   "commit": "aa6f36017e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "option with multiple and flag_value replaces internal placeholder",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.7,
+   "note": ""
+  },
+  {
+   "commit": "f82ee1ff81",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "getting default value doesn't perform type cast",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 64,
+   "gen_s": 4.7,
+   "note": ""
+  },
+  {
+   "commit": "3d029e03eb",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "count help doesn't show default range type",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 53,
+   "gen_s": 4.2,
+   "note": ""
+  },
+  {
+   "commit": "05b795c917",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix copy-paste errors in `click.style()`",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.9,
+   "note": ""
+  },
+  {
+   "commit": "986f322e43",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/conftest.py",
+    "tests/test_types.py"
+   ],
+   "subject": "resolve relative symlinks to the containing directory",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 858,
+   "gen_s": 15.5,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "2cc7244bec",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py",
+    "tests/test_options.py"
+   ],
+   "subject": "show_default doesn't show False default for single boolean flag",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 296,
+   "gen_s": 7.7,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "91e388027d",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "completion arguments may start with a \"/\"",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 122,
+   "gen_s": 4.7,
+   "note": ""
+  },
+  {
+   "commit": "8967b81b69",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "don't show empty multiple=True default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "ee56925bc4",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix is_bool_flag being set to True even if is_flag is False",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "985ca1651b",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "show help text with invalid default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "0db91e2205",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "return resolved name, not original name",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 46,
+   "gen_s": 4.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "ad52b19c84",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "detect type from flag_value",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 187,
+   "gen_s": 8.9,
+   "note": ""
+  },
+  {
+   "commit": "83af9bb52e",
+   "repeat": 1,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "argument with nargs=-1 and envvar prefers command line value",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 75,
+   "gen_s": 4.9,
+   "note": "search not found in src/click/parser.py"
+  },
+  {
+   "commit": "dcd991d986",
+   "repeat": 1,
+   "files": [
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "HelpFormatter.write_text uses full width",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 222,
+   "gen_s": 5.0,
+   "note": ""
+  },
+  {
+   "commit": "11b28625b9",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "refactor type_cast_value",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 293,
+   "gen_s": 10.4,
+   "note": ""
+  },
+  {
+   "commit": "d48b59be39",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix make_default_short_help max_length, refactor",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 500,
+   "gen_s": 10.2,
+   "note": ""
+  },
+  {
+   "commit": "f6f8976900",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "use decorator to pause echo",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 534,
+   "gen_s": 10.1,
+   "note": ""
+  },
+  {
+   "commit": "0d01686fe6",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "fix output when using echo_stdin",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 395,
+   "gen_s": 8.1,
+   "note": ""
+  },
+  {
+   "commit": "b1e7858cae",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "rename resultcallback to result_callback",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 281,
+   "gen_s": 7.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "043511294a",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Fixed inconsistency in forwarding params",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 289,
+   "gen_s": 7.2,
+   "note": ""
+  },
+  {
+   "commit": "1167ebe1f2",
+   "repeat": 1,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/exceptions.py",
+    "src/click/types.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "use os.fsdecode to display paths",
+   "blocks": 4,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": null,
+   "tokens_out": 1264,
+   "gen_s": 30.4,
+   "note": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 780: invalid start byte"
+  },
+  {
+   "commit": "4aff02676c",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix backspace in prompt with readline enabled",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2033,
+   "gen_s": 34.0,
+   "note": ""
+  },
+  {
+   "commit": "ad2482bf69",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "test runner opens stderr with backslashreplace",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 188,
+   "gen_s": 5.7,
+   "note": ""
+  },
+  {
+   "commit": "1e02000e17",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "add italic and overline to style",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 1995,
+   "gen_s": 32.7,
+   "note": ""
+  },
+  {
+   "commit": "ee4feaaa99",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "expand patterns in Windows args",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 336,
+   "gen_s": 11.6,
+   "note": ""
+  },
+  {
+   "commit": "0786fda333",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "deprecation notice appears at front of help and short help",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 224,
+   "gen_s": 6.8,
+   "note": ""
+  },
+  {
+   "commit": "21a68bd177",
+   "repeat": 1,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "add pass_meta_key decorator",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 765,
+   "gen_s": 12.7,
+   "note": "search not found in src/click/decorators.py"
+  },
+  {
+   "commit": "1cb8609612",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Better error message for bad parameter default (#1805)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 137,
+   "gen_s": 5.3,
+   "note": ""
+  },
+  {
+   "commit": "6d64ca5d0e",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "path type supports pathlib",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1180,
+   "gen_s": 19.5,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "2ba2fe0cf8",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "progress bar shows current item",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 156,
+   "gen_s": 9.0,
+   "note": ""
+  },
+  {
+   "commit": "3cc31b10e8",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "don't hide fast progress bars",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 167,
+   "gen_s": 9.4,
+   "note": ""
+  },
+  {
+   "commit": "e74508119a",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "progressbar: fix regression with hidden bars",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 126,
+   "gen_s": 8.7,
+   "note": ""
+  },
+  {
+   "commit": "244d914364",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "remove multiline marker from short help text",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 452,
+   "gen_s": 9.8,
+   "note": ""
+  },
+  {
+   "commit": "05c38db227",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "option callback is invoked when validating prompt value",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 224,
+   "gen_s": 6.4,
+   "note": ""
+  },
+  {
+   "commit": "c2a5bb011c",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.confirm with default=None repeats prompt",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 95,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/termui.py"
+  },
+  {
+   "commit": "a9711c50be",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "custom temp directory with CLIRunner.isolated_filesystem",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 237,
+   "gen_s": 5.8,
+   "note": ""
+  },
+  {
+   "commit": "32eec71434",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show_default string is shown if default is None",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 115,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "f7cd0ff65e",
+   "repeat": 1,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_parser.py"
+   ],
+   "subject": "use shlex to split completion argument string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 204,
+   "gen_s": 6.3,
+   "note": ""
+  },
+  {
+   "commit": "b964c1e2cb",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "handle case_sensitive=False when completing choices",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 809,
+   "gen_s": 14.4,
+   "note": ""
+  },
+  {
+   "commit": "acc91bc4f4",
+   "repeat": 1,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "skip frequent progress bar renders (#1698)",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 137,
+   "gen_s": 8.5,
+   "note": ""
+  },
+  {
+   "commit": "17a82fc925",
+   "repeat": 1,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "account for linebreak in help summary",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 386,
+   "gen_s": 8.9,
+   "note": ""
+  },
+  {
+   "commit": "6472e3ee92",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "ensure prompt default is cast to type",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 79,
+   "gen_s": 4.4,
+   "note": ""
+  },
+  {
+   "commit": "42ee8a1f60",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "fix formatting with empty options_metavar",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1818,
+   "gen_s": 30.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "d314f45b8e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "add ability to provide non-flag option without value",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 284,
+   "gen_s": 11.1,
+   "note": ""
+  },
+  {
+   "commit": "54102a439d",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show_default uses default_map",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 106,
+   "gen_s": 5.1,
+   "note": ""
+  },
+  {
+   "commit": "25a88794c1",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_types.py"
+   ],
+   "subject": "handle default=None for nargs and multiple",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 335,
+   "gen_s": 8.0,
+   "note": ""
+  },
+  {
+   "commit": "94cc293e1b",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "correct interaction of default=tuple with multiple=True",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 285,
+   "gen_s": 10.4,
+   "note": ""
+  },
+  {
+   "commit": "0c1f7f096a",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "boolean type strips space before converting",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 309,
+   "gen_s": 7.6,
+   "note": ""
+  },
+  {
+   "commit": "7e4a27fc27",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "swap order of instruction string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 550,
+   "gen_s": 10.1,
+   "note": ""
+  },
+  {
+   "commit": "8981a95d40",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "pass extra context settings to completion",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 309,
+   "gen_s": 10.8,
+   "note": ""
+  },
+  {
+   "commit": "cb5c21ee37",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "return list of CompletionItem objects",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 212,
+   "gen_s": 9.6,
+   "note": ""
+  },
+  {
+   "commit": "00d5dcc9ed",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "complete commands using registered names",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 46,
+   "gen_s": 4.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "7029307f9c",
+   "repeat": 1,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_bashcomplete.py",
+    "tests/test_compat.py",
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "tests for new shell completion system",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 209,
+   "gen_s": 5.5,
+   "note": ""
+  },
+  {
+   "commit": "4f3844656a",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "implement Context.to_info_dict",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 239,
+   "gen_s": 9.6,
+   "note": ""
+  },
+  {
+   "commit": "d874b0a246",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "implement export to dictionary",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1073,
+   "gen_s": 26.1,
+   "note": ""
+  },
+  {
+   "commit": "27ec93877b",
+   "repeat": 1,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "use difflib to suggest possible long option names",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 464,
+   "gen_s": 10.5,
+   "note": ""
+  },
+  {
+   "commit": "5949dad4bd",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.style supports 256/RGB colors",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 283,
+   "gen_s": 7.4,
+   "note": ""
+  },
+  {
+   "commit": "a2b13e9b6e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "context.show_default defaults to parent context",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 341,
+   "gen_s": 7.9,
+   "note": ""
+  },
+  {
+   "commit": "e389b5eeee",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "suggest renaming option from 'name' to '--name'",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 132,
+   "gen_s": 5.0,
+   "note": ""
+  },
+  {
+   "commit": "75b708a157",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "add open intervals to FloatRange",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 344,
+   "gen_s": 7.5,
+   "note": ""
+  },
+  {
+   "commit": "73ed951779",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Annotate required choices with braces",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 792,
+   "gen_s": 13.2,
+   "note": ""
+  },
+  {
+   "commit": "a7436e89bb",
+   "repeat": 1,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "test result captures command return value",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 632,
+   "gen_s": 10.7,
+   "note": ""
+  },
+  {
+   "commit": "89349070ae",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "add an ExitStack to the context",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 402,
+   "gen_s": 8.7,
+   "note": ""
+  },
+  {
+   "commit": "353dd895ff",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "pass bytes unstyled from secho to echo",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 317,
+   "gen_s": 7.6,
+   "note": "search not found in src/click/termui.py"
+  },
+  {
+   "commit": "1516dc6c80",
+   "repeat": 1,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "convert objects to string in style/secho",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 539,
+   "gen_s": 10.7,
+   "note": ""
+  },
+  {
+   "commit": "f1a41de495",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show boolean flag name for default",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 125,
+   "gen_s": 5.0,
+   "note": ""
+  },
+  {
+   "commit": "190b86b37e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "include parent args in subcommand help synopsis",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 128,
+   "gen_s": 5.2,
+   "note": ""
+  },
+  {
+   "commit": "faaec8294e",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "detect program name when run with python -m",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1699,
+   "gen_s": 38.2,
+   "note": ""
+  },
+  {
+   "commit": "3d3ea9c644",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "nargs=-1 works with envvar",
+   "blocks": 2,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 369,
+   "gen_s": 12.9,
+   "note": "search not found in src/click/core.py; search not found in src/click/parser.py"
+  },
+  {
+   "commit": "32ddbb11f2",
+   "repeat": 1,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "non-chained group invoked without command invokes result callback",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 2256,
+   "gen_s": 37.8,
+   "note": ""
+  },
+  {
+   "commit": "9537f4c17a",
+   "repeat": 1,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "use sets for bool string check",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 245,
+   "gen_s": 6.3,
+   "note": ""
+  },
+  {
+   "commit": "7996a89c5a",
+   "repeat": 2,
+   "files": [
+    "src/click/_textwrap.py",
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_compat.py",
+    "tests/test_formatting.py"
+   ],
+   "subject": "Help pages no longer break a line within a hyphenated word",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1235,
+   "gen_s": 22.5,
+   "note": ""
+  },
+  {
+   "commit": "90a2973f85",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 305,
+   "gen_s": 7.8,
+   "note": ""
+  },
+  {
+   "commit": "c4dd0cd968",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Stop passing a deprecated command's help text through `gettext`",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1114,
+   "gen_s": 19.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "c53d3732b9",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 96,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "f8c5a8efc1",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1114,
+   "gen_s": 18.9,
+   "note": ""
+  },
+  {
+   "commit": "b90faad178",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_deprecations.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Deprecate a parameter name that Click 9.0 will refuse or lower case",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "e2bddbc801",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_deprecations.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Deprecate a parameter name that is not a Python identifier",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "f67c2bb6c2",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_make_default_short_help.py"
+   ],
+   "subject": "Fix short help abbreviation",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 449,
+   "gen_s": 9.0,
+   "note": ""
+  },
+  {
+   "commit": "05f6fd0df4",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "Always return a help record for an `Argument`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 96,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "f25f697a43",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "List every argument in the `Positional arguments` help section",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "22177f857a",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types/test_Path.py",
+    "tests/typing/typing_path.py"
+   ],
+   "subject": "`path_type` narrows the converted value's type for `convert` and `prompt`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 868,
+   "gen_s": 15.5,
+   "note": ""
+  },
+  {
+   "commit": "271effb3d9",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Add `Option.get_help_spec` to return the option's help left part",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 124,
+   "gen_s": 5.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "fc518e4121",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_abort_interrupt.py"
+   ],
+   "subject": "Fix race condition on `KeyboardInterrupt` arriving in `Command.main()`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 209,
+   "gen_s": 6.1,
+   "note": ""
+  },
+  {
+   "commit": "f58ca3e814",
+   "repeat": 2,
+   "files": [
+    "src/click/_utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_sentinel.py"
+   ],
+   "subject": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 178,
+   "gen_s": 2.4,
+   "note": "search not found in src/click/_utils.py"
+  },
+  {
+   "commit": "a1d87858ab",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/typing/typing_edit.py"
+   ],
+   "subject": "Add support of `pathlib.Path` to `edit`",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1107,
+   "gen_s": 27.7,
+   "note": ""
+  },
+  {
+   "commit": "a6256bfb59",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Forwards all user's parameters set in `PAGER`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 69,
+   "gen_s": 4.9,
+   "note": ""
+  },
+  {
+   "commit": "bc32a92cd2",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_utils/test_echo_via_pager.py"
+   ],
+   "subject": "Refactor pager stream handling; drop text/binary branching",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 950,
+   "gen_s": 25.1,
+   "note": ""
+  },
+  {
+   "commit": "1f9cd54f68",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Close the pager temp file before unlinking it",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 718,
+   "gen_s": 13.6,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "f316d5cb3a",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Land the progress bar on its final position",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 226,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "a2ac5839f2",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Open the pager temp file in text mode",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 120,
+   "gen_s": 4.8,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "047adef258",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Preserve declaration order of help option names",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "051725fa7e",
+   "repeat": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_deprecations.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Add tests to deprecations. Better deprecate streams.",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 320,
+   "gen_s": 8.7,
+   "note": ""
+  },
+  {
+   "commit": "71f2bafa54",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_compat.py",
+    "tests/test_formatting.py",
+    "tests/test_utils/test_style.py"
+   ],
+   "subject": "Strip all ANSI sequences",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 151,
+   "gen_s": 5.4,
+   "note": ""
+  },
+  {
+   "commit": "3495fba163",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_info_dict.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Warn when an argument name collide with other parameters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 115,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "07c909f23f",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils/test_style.py"
+   ],
+   "subject": "Validate style() color arguments, fix explicit black color argument",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 822,
+   "gen_s": 15.1,
+   "note": ""
+  },
+  {
+   "commit": "9f9b149ea3",
+   "repeat": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Add `@custom_version_option`, freeze `@version_option`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 106,
+   "gen_s": 5.7,
+   "note": ""
+  },
+  {
+   "commit": "93ba0075f4",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 243,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "6f85d26dcd",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "Do not trigger a `BytesWarning` under `python -bb`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 272,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "27b3ee2633",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Add built-in PowerShell shell completion support",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 284,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "bec59289d8",
+   "repeat": 2,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Fix `package_name` resolution when top-level module differs from distribution name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 109,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "762c97eef7",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Fix double-bracketing of choices in synopsis",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 115,
+   "gen_s": 5.0,
+   "note": ""
+  },
+  {
+   "commit": "051bb0f30b",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Do not let the GC close a borrowed `stdout`",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 311,
+   "gen_s": 12.0,
+   "note": ""
+  },
+  {
+   "commit": "399919f740",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Support incremental output in the pager",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 141,
+   "gen_s": 5.8,
+   "note": ""
+  },
+  {
+   "commit": "684b3f5b51",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_info_dict.py"
+   ],
+   "subject": "Add help parameter to arguments",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 80,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "665736bc85",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_commands.py"
+   ],
+   "subject": "Mark commands as optional in the synopsis",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 248,
+   "gen_s": 6.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "82f377c547",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix deprecated label formatting",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1469,
+   "gen_s": 24.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "b7e5fd4cc7",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix broken fish completion and multiline help string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 257,
+   "gen_s": 6.8,
+   "note": ""
+  },
+  {
+   "commit": "c3535905c7",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix broken fish completion and multiline help string",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 226,
+   "gen_s": 3.1,
+   "note": ""
+  },
+  {
+   "commit": "becbde5cf4",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "pager doesn't close std streams",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 93,
+   "gen_s": 4.5,
+   "note": "search not found in src/click/_termui_impl.py"
+  },
+  {
+   "commit": "4d3db84b25",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "handle empty bytes in echo",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 75,
+   "gen_s": 4.2,
+   "note": "search not found in src/click/utils.py"
+  },
+  {
+   "commit": "7d05a59b9d",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix get_parameter_source() during type conversion and eager callbacks",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 380,
+   "gen_s": 8.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "32ae2acd34",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "choice shell autocompletion to use normalize_choice()",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 385,
+   "gen_s": 8.4,
+   "note": ""
+  },
+  {
+   "commit": "d15f3c23a1",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix: Skip flaky pager test on macOS with free-threaded Python 3.14t",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 362,
+   "gen_s": 8.1,
+   "note": "search not found in src/click/_compat.py"
+  },
+  {
+   "commit": "a3321c9ca1",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Implement Unix line endings for shell completion output to ensure compatibility with Windows (#3277)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 541,
+   "gen_s": 10.5,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "0551bf5358",
+   "repeat": 2,
+   "files": [
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Fix `HelpFormatter.write_usage` producing spurious characters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 273,
+   "gen_s": 5.6,
+   "note": ""
+  },
+  {
+   "commit": "1aa2d53d63",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Redesigned tests and get_pager_file branching to be more clear and not set color unknowingly.",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 599,
+   "gen_s": 11.5,
+   "note": ""
+  },
+  {
+   "commit": "ad39d749be",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 251,
+   "gen_s": 6.7,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "0f71fe771c",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix dual-option arbitration to respect explicit defaults",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1347,
+   "gen_s": 23.1,
+   "note": ""
+  },
+  {
+   "commit": "d946074a8f",
+   "repeat": 2,
+   "files": [
+    "src/click/_textwrap.py",
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 593,
+   "gen_s": 10.3,
+   "note": ""
+  },
+  {
+   "commit": "61bdc2ae81",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Implement a regex-based solution to hide hidden input",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.1,
+   "note": ""
+  },
+  {
+   "commit": "a09c1c655e",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "fix: show custom error message in prompt with hide_input=True",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 388,
+   "gen_s": 8.8,
+   "note": ""
+  },
+  {
+   "commit": "fc6c7c47ed",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "`FuncParamType` should use `ValueError` message in `self.fail()` (#3211)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 631,
+   "gen_s": 11.7,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "19fd4d6e18",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 99,
+   "gen_s": 4.7,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "2468b70997",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix readline backspace/line-wrapping on linux (#2969)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2416,
+   "gen_s": 40.8,
+   "note": ""
+  },
+  {
+   "commit": "3a3e0350b6",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Split string values from `default_map` for multi-value parameters",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 202,
+   "gen_s": 6.5,
+   "note": ""
+  },
+  {
+   "commit": "1241abaed4",
+   "repeat": 2,
+   "files": [
+    "src/click/exceptions.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "Use non-shadowed help option name in error hint",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 41,
+   "gen_s": 3.0,
+   "note": ""
+  },
+  {
+   "commit": "4e4c7a69b7",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Auto-detect `type=UNPROCESSED` when `flag_value` has non-basic types",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1859,
+   "gen_s": 31.3,
+   "note": ""
+  },
+  {
+   "commit": "8762c7752c",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Expose original file descriptor in `CliRunner`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 174,
+   "gen_s": 5.8,
+   "note": ""
+  },
+  {
+   "commit": "607316f9de",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Support show_default string in prompts",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 149,
+   "gen_s": 8.4,
+   "note": ""
+  },
+  {
+   "commit": "c653ec8200",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Reconcile default value passing and default activation",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 7.0,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "4f9086bf8f",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 40.6,
+   "note": ""
+  },
+  {
+   "commit": "6de2121518",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Treat `UNSET` in a `default_map` as absent",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 199,
+   "gen_s": 6.6,
+   "note": ""
+  },
+  {
+   "commit": "d340b0c120",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix speculative speculative empty string check",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.3,
+   "note": ""
+  },
+  {
+   "commit": "546f2851f4",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Fix callable ``flag_value`` being instantiated when used as a default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 154,
+   "gen_s": 6.0,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "aaf99a3ee6",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Hide `Sentinel.UNSET` values as `None` in `lookup_default()`",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 230,
+   "gen_s": 6.7,
+   "note": ""
+  },
+  {
+   "commit": "91de59c6c8",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix #3084: Correct flag optional value behavior and add comprehensive tests",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 955,
+   "gen_s": 17.2,
+   "note": ""
+  },
+  {
+   "commit": "437e1e3295",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "Temporarily provide a fake context to the callback to hide `UNSET` values as `None`",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 432,
+   "gen_s": 9.7,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "18d29196c5",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Ensure that 'type_cast_value' never gets 'UNSET'",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 356,
+   "gen_s": 8.6,
+   "note": ""
+  },
+  {
+   "commit": "1c20dc6e72",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "Fix default handling to defer UNSET normalization",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 131,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "5fc3423ae5",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Hide UNSET values in Context.invoke",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 248,
+   "gen_s": 7.0,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "a2456134ec",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Tone-down the case of `default=True` for flags",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "029bbeda76",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Hide UNSET in the callback",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 176,
+   "gen_s": 5.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "06847da912",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "Support legacy case of default aligning to flag_value for flag whose default=True",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 212,
+   "gen_s": 6.6,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "2d1ceffe93",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Rework method documentation",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.5,
+   "note": ""
+  },
+  {
+   "commit": "701b313160",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix completions for quoted/escaped parameters in Fish (#3013)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 263,
+   "gen_s": 6.9,
+   "note": ""
+  },
+  {
+   "commit": "812b8000f7",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix rendering when `prompt_suffix` is empty",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 537,
+   "gen_s": 11.5,
+   "note": ""
+  },
+  {
+   "commit": "a1235aacb1",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix Zsh completions with colons (#2846)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 222,
+   "gen_s": 6.1,
+   "note": ""
+  },
+  {
+   "commit": "f2ae679984",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Use the value of Enum choices to render default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "1b0e19f505",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Don't include envvar in error hint when envvar not configured",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 111,
+   "gen_s": 5.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "93c6966eb3",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1583,
+   "gen_s": 26.5,
+   "note": ""
+  },
+  {
+   "commit": "80efdf6c10",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py",
+    "tests/test_termui.py",
+    "tests/test_utils.py"
+   ],
+   "subject": "Raise an exception on end of input in CliRunner",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 700,
+   "gen_s": 12.9,
+   "note": ""
+  },
+  {
+   "commit": "f3a4363d1e",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "flush sys.stderr when CliRunner.invoke finalizes",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 38,
+   "gen_s": 3.9,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "ac6a2acfdb",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix shell completion for nested groups",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1444,
+   "gen_s": 23.0,
+   "note": ""
+  },
+  {
+   "commit": "4fd2fea0db",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix condition for setting flag value when type is provided",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.7,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "0b7a9acc63",
+   "repeat": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Allow customization of help option right from its decorator.",
+   "blocks": 3,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 631,
+   "gen_s": 15.2,
+   "note": ""
+  },
+  {
+   "commit": "b5464b7e06",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "Only try to set flag_value if is_flag is true (#2829)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 339,
+   "gen_s": 8.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "88328fc874",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "Add CliRunner default `catch_exceptions` parameter (#2818)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 53,
+   "gen_s": 4.0,
+   "note": "search not found in src/click/testing.py"
+  },
+  {
+   "commit": "70c673d37e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Fix eagerness of help option generated by `help_option_names` (#2811)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 191,
+   "gen_s": 6.3,
+   "note": ""
+  },
+  {
+   "commit": "5961d31fb5",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_commands.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Introduce Parameter.deprecated + Command.deprecated message customization (#2271)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 172,
+   "gen_s": 5.9,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "3b06e0b75a",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Improve echo_via_pager behaviour in face of errors (#2775)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 612,
+   "gen_s": 11.9,
+   "note": ""
+  },
+  {
+   "commit": "0ef55fda47",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Close contexts created during shell completion #2644. (#2800)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1452,
+   "gen_s": 33.6,
+   "note": ""
+  },
+  {
+   "commit": "d8763b9302",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/exceptions.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Help shown via no_args_is_help results in exit code 2, was 0 (#1489)",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 253,
+   "gen_s": 9.3,
+   "note": ""
+  },
+  {
+   "commit": "4271fe283d",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "feat: new method for choice fail (#2622)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 300,
+   "gen_s": 7.7,
+   "note": ""
+  },
+  {
+   "commit": "1787497713",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "Added functionality to set flag_value correctly when using envvar (#2788)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 176,
+   "gen_s": 6.0,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "380008389b",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "Give a UserWarning when Parameter is overriden by name (#2397)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 55,
+   "gen_s": 4.3,
+   "note": ""
+  },
+  {
+   "commit": "fcd85032cf",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Add functionality to hide the progress bar #2609 (#2727)",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 181,
+   "gen_s": 9.6,
+   "note": ""
+  },
+  {
+   "commit": "c326df95e9",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "Fix closing of callbacks on CLI exit (#2680)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "1b524bb30d",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show env var in error hint (#2696)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 57,
+   "gen_s": 4.4,
+   "note": ""
+  },
+  {
+   "commit": "0e0c00324a",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py",
+    "tests/test_testing.py"
+   ],
+   "subject": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 164,
+   "gen_s": 5.3,
+   "note": ""
+  },
+  {
+   "commit": "948d7a707a",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Split generation of help extra items and rendering (#2517)",
+   "blocks": 2,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 439,
+   "gen_s": 13.4,
+   "note": "search not found in src/click/core.py; search not found in src/click/types.py"
+  },
+  {
+   "commit": "a6e0d29368",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "Hide default value when show_default is False (#2509)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 73,
+   "gen_s": 5.1,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "1a4d8c1bb1",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix metavar for Choice options when show_choices=False (#2365)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 107,
+   "gen_s": 4.6,
+   "note": ""
+  },
+  {
+   "commit": "bf1e8be90c",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py"
+   ],
+   "subject": "show correct value for flag default when using default_map",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.3,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "61f8101f4e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix printing of default option value to handle empty strings",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 147,
+   "gen_s": 5.7,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "3f91d2154e",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "Prevent multiline error message on invalid path",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 253,
+   "gen_s": 6.6,
+   "note": ""
+  },
+  {
+   "commit": "149683755e",
+   "repeat": 2,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py"
+   ],
+   "subject": "remove suffixes from generated command name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 105,
+   "gen_s": 4.7,
+   "note": ""
+  },
+  {
+   "commit": "20280d4f76",
+   "repeat": 2,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/typing/typing_group_kw_options.py"
+   ],
+   "subject": "fix `group` overload with `cls` arg",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 288,
+   "gen_s": 7.5,
+   "note": "search not found in src/click/decorators.py"
+  },
+  {
+   "commit": "ecb99836a4",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/_termui_impl.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "echo doesn't fail with no streams",
+   "blocks": 3,
+   "blocks_applied": 3,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 307,
+   "gen_s": 12.3,
+   "note": ""
+  },
+  {
+   "commit": "b36e3ede78",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_defaults.py",
+    "tests/test_options.py"
+   ],
+   "subject": "allow multiple=True with flags",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1080,
+   "gen_s": 19.7,
+   "note": ""
+  },
+  {
+   "commit": "7ed114f89a",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "move command cls setting after assert check",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 1916,
+   "gen_s": 32.9,
+   "note": ""
+  },
+  {
+   "commit": "422e211018",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Do not suppress EOFError/KeyboardInterrupt when standalone is disabled",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 570,
+   "gen_s": 11.9,
+   "note": ""
+  },
+  {
+   "commit": "589ca314ae",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py",
+    "tests/test_formatting.py"
+   ],
+   "subject": "avoid empty lines if help text is empty",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 193,
+   "gen_s": 6.4,
+   "note": ""
+  },
+  {
+   "commit": "0de3704747",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "detect exe name when using shiv/pex",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 242,
+   "gen_s": 6.4,
+   "note": ""
+  },
+  {
+   "commit": "e002dbc40c",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "Fix return value and type signature of `shell_completion.add_completion_class` function (#2421)",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 459,
+   "gen_s": 9.2,
+   "note": "search not found in src/click/shell_completion.py"
+  },
+  {
+   "commit": "daa2d8e443",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "disallow use of is_flag and multiple in option",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 245,
+   "gen_s": 6.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "8d7f03dac8",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "treat empty auto_envvar as None",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 429,
+   "gen_s": 9.7,
+   "note": ""
+  },
+  {
+   "commit": "e003331551",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "fix ParamType.to_info_dict() with no name",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 103,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "7d3a871eb7",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "group without command passes return value to result callback",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 1989,
+   "gen_s": 33.9,
+   "note": ""
+  },
+  {
+   "commit": "46b78bcb80",
+   "repeat": 2,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "command decorator params argument",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 227,
+   "gen_s": 6.6,
+   "note": ""
+  },
+  {
+   "commit": "40830087dd",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "enforce required flag",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 67,
+   "gen_s": 4.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "144f3701b2",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Option.show_default now overrides Context.show_default",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 123,
+   "gen_s": 5.2,
+   "note": ""
+  },
+  {
+   "commit": "74e7f7079c",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_command_decorators.py"
+   ],
+   "subject": "command and group decorator parentheses are optional",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 377,
+   "gen_s": 12.7,
+   "note": ""
+  },
+  {
+   "commit": "280827938a",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Allow a callable default to have its own string representation",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 67,
+   "gen_s": 5.2,
+   "note": ""
+  },
+  {
+   "commit": "df114b1eb7",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_utils.py"
+   ],
+   "subject": "open_file hanldes pathlib.Path(\"-\")",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 98,
+   "gen_s": 4.6,
+   "note": "search not found in src/click/_compat.py"
+  },
+  {
+   "commit": "662a30e4ee",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "invoke type casts default values",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.4,
+   "note": ""
+  },
+  {
+   "commit": "f31d564ff2",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.confirm preserves prompt when readline is imported",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2298,
+   "gen_s": 39.5,
+   "note": ""
+  },
+  {
+   "commit": "c8ca29bd35",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/conftest.py",
+    "tests/test_types.py"
+   ],
+   "subject": "use pathlib to resolve symlinks",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 305,
+   "gen_s": 7.7,
+   "note": ""
+  },
+  {
+   "commit": "aa6f36017e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "option with multiple and flag_value replaces internal placeholder",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.9,
+   "note": ""
+  },
+  {
+   "commit": "f82ee1ff81",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "getting default value doesn't perform type cast",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 64,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "3d029e03eb",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "count help doesn't show default range type",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "mypy",
+   "ruff_rc": 0,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 53,
+   "gen_s": 4.2,
+   "note": ""
+  },
+  {
+   "commit": "05b795c917",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "Fix copy-paste errors in `click.style()`",
+   "blocks": 1,
+   "blocks_applied": null,
+   "gate": "excluded",
+   "gate_step": "truncated",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "excluded",
+   "tokens_out": 2500,
+   "gen_s": 42.9,
+   "note": ""
+  },
+  {
+   "commit": "986f322e43",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/conftest.py",
+    "tests/test_types.py"
+   ],
+   "subject": "resolve relative symlinks to the containing directory",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 858,
+   "gen_s": 15.5,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "2cc7244bec",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py",
+    "tests/test_options.py"
+   ],
+   "subject": "show_default doesn't show False default for single boolean flag",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 296,
+   "gen_s": 7.8,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "91e388027d",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "completion arguments may start with a \"/\"",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 2,
+   "truth": "miss",
+   "tokens_out": 122,
+   "gen_s": 4.8,
+   "note": ""
+  },
+  {
+   "commit": "8967b81b69",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "don't show empty multiple=True default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 225,
+   "gen_s": 6.5,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "ee56925bc4",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Fix is_bool_flag being set to True even if is_flag is False",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "985ca1651b",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py",
+    "tests/test_options.py"
+   ],
+   "subject": "show help text with invalid default",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 138,
+   "gen_s": 5.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "0db91e2205",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "return resolved name, not original name",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 46,
+   "gen_s": 4.4,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "ad52b19c84",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "detect type from flag_value",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 1,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 187,
+   "gen_s": 9.0,
+   "note": ""
+  },
+  {
+   "commit": "83af9bb52e",
+   "repeat": 2,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "argument with nargs=-1 and envvar prefers command line value",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 75,
+   "gen_s": 5.0,
+   "note": "search not found in src/click/parser.py"
+  },
+  {
+   "commit": "dcd991d986",
+   "repeat": 2,
+   "files": [
+    "src/click/formatting.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "HelpFormatter.write_text uses full width",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 222,
+   "gen_s": 5.1,
+   "note": ""
+  },
+  {
+   "commit": "11b28625b9",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "refactor type_cast_value",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 293,
+   "gen_s": 10.4,
+   "note": ""
+  },
+  {
+   "commit": "d48b59be39",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix make_default_short_help max_length, refactor",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 500,
+   "gen_s": 10.2,
+   "note": ""
+  },
+  {
+   "commit": "f6f8976900",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "use decorator to pause echo",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 534,
+   "gen_s": 10.2,
+   "note": ""
+  },
+  {
+   "commit": "0d01686fe6",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "fix output when using echo_stdin",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 395,
+   "gen_s": 8.2,
+   "note": ""
+  },
+  {
+   "commit": "b1e7858cae",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "rename resultcallback to result_callback",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 281,
+   "gen_s": 7.2,
+   "note": "search not found in src/click/core.py"
+  },
+  {
+   "commit": "043511294a",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "Fixed inconsistency in forwarding params",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 289,
+   "gen_s": 7.2,
+   "note": ""
+  },
+  {
+   "commit": "1167ebe1f2",
+   "repeat": 2,
+   "files": [
+    "src/click/_compat.py",
+    "src/click/exceptions.py",
+    "src/click/types.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "use os.fsdecode to display paths",
+   "blocks": 4,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": null,
+   "tokens_out": 1264,
+   "gen_s": 30.5,
+   "note": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 780: invalid start byte"
+  },
+  {
+   "commit": "4aff02676c",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "fix backspace in prompt with readline enabled",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 2033,
+   "gen_s": 34.0,
+   "note": ""
+  },
+  {
+   "commit": "ad2482bf69",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "test runner opens stderr with backslashreplace",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 188,
+   "gen_s": 5.8,
+   "note": ""
+  },
+  {
+   "commit": "1e02000e17",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "add italic and overline to style",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 1995,
+   "gen_s": 32.7,
+   "note": ""
+  },
+  {
+   "commit": "ee4feaaa99",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "expand patterns in Windows args",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 336,
+   "gen_s": 11.6,
+   "note": ""
+  },
+  {
+   "commit": "0786fda333",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_commands.py"
+   ],
+   "subject": "deprecation notice appears at front of help and short help",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 224,
+   "gen_s": 6.8,
+   "note": ""
+  },
+  {
+   "commit": "21a68bd177",
+   "repeat": 2,
+   "files": [
+    "src/click/decorators.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "add pass_meta_key decorator",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 765,
+   "gen_s": 12.6,
+   "note": "search not found in src/click/decorators.py"
+  },
+  {
+   "commit": "1cb8609612",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "Better error message for bad parameter default (#1805)",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 137,
+   "gen_s": 5.4,
+   "note": ""
+  },
+  {
+   "commit": "6d64ca5d0e",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_types.py"
+   ],
+   "subject": "path type supports pathlib",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 1180,
+   "gen_s": 19.6,
+   "note": "search not found in src/click/types.py"
+  },
+  {
+   "commit": "2ba2fe0cf8",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "progress bar shows current item",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "accept",
+   "gate_step": "none",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 0,
+   "truth": "miss",
+   "tokens_out": 156,
+   "gen_s": 9.1,
+   "note": ""
+  },
+  {
+   "commit": "3cc31b10e8",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "don't hide fast progress bars",
+   "blocks": 2,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 167,
+   "gen_s": 9.5,
+   "note": ""
+  },
+  {
+   "commit": "e74508119a",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "progressbar: fix regression with hidden bars",
+   "blocks": 2,
+   "blocks_applied": 2,
+   "gate": "reject",
+   "gate_step": "ruff",
+   "ruff_rc": 1,
+   "mypy_rc": 2,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 126,
+   "gen_s": 8.7,
+   "note": ""
+  },
+  {
+   "commit": "244d914364",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "remove multiline marker from short help text",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 4,
+   "truth": "miss",
+   "tokens_out": 452,
+   "gen_s": 9.8,
+   "note": ""
+  },
+  {
+   "commit": "05c38db227",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_options.py"
+   ],
+   "subject": "option callback is invoked when validating prompt value",
+   "blocks": 1,
+   "blocks_applied": 1,
+   "gate": "reject",
+   "gate_step": "tests",
+   "ruff_rc": 0,
+   "mypy_rc": 0,
+   "gate_tests_rc": 1,
+   "truth": "miss",
+   "tokens_out": 224,
+   "gen_s": 6.5,
+   "note": ""
+  },
+  {
+   "commit": "c2a5bb011c",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.confirm with default=None repeats prompt",
+   "blocks": 1,
+   "blocks_applied": 0,
+   "gate": "reject",
+   "gate_step": "apply",
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": "unknown",
+   "tokens_out": 95,
+   "gen_s": 4.7,
+   "note": "search not found in src/click/termui.py"
+  },
+  {
+   "commit": "a9711c50be",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "custom temp directory with CLIRunner.isolated_filesystem",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+   "commit": "32eec71434",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show_default string is shown if default is None",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "f7cd0ff65e",
+   "repeat": 2,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_parser.py"
+   ],
+   "subject": "use shlex to split completion argument string",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "b964c1e2cb",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "handle case_sensitive=False when completing choices",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "acc91bc4f4",
+   "repeat": 2,
+   "files": [
+    "src/click/_termui_impl.py",
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "skip frequent progress bar renders (#1698)",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "17a82fc925",
+   "repeat": 2,
+   "files": [
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "account for linebreak in help summary",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "6472e3ee92",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "ensure prompt default is cast to type",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "42ee8a1f60",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_formatting.py"
+   ],
+   "subject": "fix formatting with empty options_metavar",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "d314f45b8e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_options.py",
+    "tests/test_termui.py"
+   ],
+   "subject": "add ability to provide non-flag option without value",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "54102a439d",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show_default uses default_map",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "25a88794c1",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py",
+    "tests/test_types.py"
+   ],
+   "subject": "handle default=None for nargs and multiple",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "94cc293e1b",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "correct interaction of default=tuple with multiple=True",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "0c1f7f096a",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "boolean type strips space before converting",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "7e4a27fc27",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "swap order of instruction string",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "8981a95d40",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "pass extra context settings to completion",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "cb5c21ee37",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/shell_completion.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "return list of CompletionItem objects",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "00d5dcc9ed",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "complete commands using registered names",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "7029307f9c",
+   "repeat": 2,
+   "files": [
+    "src/click/shell_completion.py"
+   ],
+   "test_files": [
+    "tests/test_bashcomplete.py",
+    "tests/test_compat.py",
+    "tests/test_shell_completion.py"
+   ],
+   "subject": "tests for new shell completion system",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "4f3844656a",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "implement Context.to_info_dict",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "d874b0a246",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_info_dict.py"
+   ],
+   "subject": "implement export to dictionary",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "27ec93877b",
+   "repeat": 2,
+   "files": [
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "use difflib to suggest possible long option names",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "3f17cd89df",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "support passing a list of commands to Group",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "7d7809fcd0",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "CliRunner isolation streams have name and mode",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "5949dad4bd",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "click.style supports 256/RGB colors",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "a2b13e9b6e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "context.show_default defaults to parent context",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "e389b5eeee",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "suggest renaming option from 'name' to '--name'",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "75b708a157",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "add open intervals to FloatRange",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "73ed951779",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "Annotate required choices with braces",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "a7436e89bb",
+   "repeat": 2,
+   "files": [
+    "src/click/testing.py"
+   ],
+   "test_files": [
+    "tests/test_testing.py"
+   ],
+   "subject": "test result captures command return value",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "89349070ae",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_context.py"
+   ],
+   "subject": "add an ExitStack to the context",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "353dd895ff",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "pass bytes unstyled from secho to echo",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "1516dc6c80",
+   "repeat": 2,
+   "files": [
+    "src/click/termui.py"
+   ],
+   "test_files": [
+    "tests/test_termui.py"
+   ],
+   "subject": "convert objects to string in style/secho",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "f1a41de495",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_options.py"
+   ],
+   "subject": "show boolean flag name for default",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "190b86b37e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "include parent args in subcommand help synopsis",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "faaec8294e",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/utils.py"
+   ],
+   "test_files": [
+    "tests/test_utils.py"
+   ],
+   "subject": "detect program name when run with python -m",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "3d3ea9c644",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/parser.py"
+   ],
+   "test_files": [
+    "tests/test_arguments.py"
+   ],
+   "subject": "nargs=-1 works with envvar",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "32ddbb11f2",
+   "repeat": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "test_files": [
+    "tests/test_chain.py"
+   ],
+   "subject": "non-chained group invoked without command invokes result callback",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "commit": "9537f4c17a",
+   "repeat": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "test_files": [
+    "tests/test_basic.py"
+   ],
+   "subject": "use sets for bool string check",
+   "blocks": null,
+   "blocks_applied": null,
+   "gate": null,
+   "gate_step": null,
+   "ruff_rc": null,
+   "mypy_rc": null,
+   "gate_tests_rc": null,
+   "truth": null,
+   "tokens_out": null,
+   "gen_s": null,
+   "note": "server: <urlopen error [Errno 111] Connection refused>"
+  }
+ ]
+}
