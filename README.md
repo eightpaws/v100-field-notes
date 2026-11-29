@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **169** - 31 positive, 92 mixed, 39 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **23** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **170** - 31 positive, 92 mixed, 40 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **23** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -211,6 +211,7 @@ Read this before quoting a number.
 | [ternary-bonsai-27b](results/ternary-bonsai-27b.md) | Ternary-Bonsai-2-27B on the V100: 27B in 6.8 GB at 67 tok/s | Mixed: the ternary 27B does run here and holds 6.8 GB, but the throughput it reaches decides whether the trade is worth it for the shop - see the measurement above. |
 | [video-cogvideox-blocked](results/video-cogvideox-blocked.md) | CogVideoX on V100 — blocked by the build, not by the model | **Negative.** With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146. |
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | Card controller: Qwen2.5-VL-3B calls everything good | **Negative.** Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding. |
+| [V100-163](results/V100-163.md) | CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed | **Negative.** A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release. |
 
 ## Follow-ups in progress
 
