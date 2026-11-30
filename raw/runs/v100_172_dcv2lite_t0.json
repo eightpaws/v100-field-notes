@@ -1,0 +1,493 @@
+{
+ "base_url": "http://127.0.0.1:18311",
+ "model": "m",
+ "tasks": 60,
+ "repeats": 1,
+ "runs": 60,
+ "passed": 33,
+ "pass@1": 0.55,
+ "avg_sec": 1.3,
+ "tok_s": 45.9,
+ "rows": [
+  {
+   "task": 1,
+   "repeat": 0,
+   "ok": false,
+   "sec": 4.96,
+   "tok": 208,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 17, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 2,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.03,
+   "tok": 48,
+   "err": null
+  },
+  {
+   "task": 3,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.4,
+   "tok": 114,
+   "err": null
+  },
+  {
+   "task": 4,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.84,
+   "tok": 38,
+   "err": null
+  },
+  {
+   "task": 5,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.82,
+   "tok": 126,
+   "err": null
+  },
+  {
+   "task": 6,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.81,
+   "tok": 36,
+   "err": null
+  },
+  {
+   "task": 7,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.89,
+   "tok": 41,
+   "err": null
+  },
+  {
+   "task": 8,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.7,
+   "tok": 32,
+   "err": null
+  },
+  {
+   "task": 9,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.21,
+   "tok": 58,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 10,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.56,
+   "tok": 26,
+   "err": null
+  },
+  {
+   "task": 11,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.78,
+   "tok": 88,
+   "err": null
+  },
+  {
+   "task": 12,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.65,
+   "tok": 30,
+   "err": null
+  },
+  {
+   "task": 13,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.0,
+   "tok": 50,
+   "err": "last):\n  File \"<string>\", line 8, in <module>\nTypeError: count_common() missing 1 required positional argument: 'dict2'\n"
+  },
+  {
+   "task": 14,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.55,
+   "tok": 26,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 15,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.18,
+   "tok": 110,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 16,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.99,
+   "tok": 48,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 17,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.46,
+   "tok": 21,
+   "err": null
+  },
+  {
+   "task": 18,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.8,
+   "tok": 39,
+   "err": null
+  },
+  {
+   "task": 19,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.72,
+   "tok": 31,
+   "err": null
+  },
+  {
+   "task": 20,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.86,
+   "tok": 42,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 21,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.76,
+   "tok": 36,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 22,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.66,
+   "tok": 73,
+   "err": null
+  },
+  {
+   "task": 23,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.73,
+   "tok": 28,
+   "err": null
+  },
+  {
+   "task": 24,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.29,
+   "tok": 63,
+   "err": "string>\", line 7, in <module>\n  File \"<string>\", line 3, in binary_to_decimal\nTypeError: 'int' object is not reversible\n"
+  },
+  {
+   "task": 25,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.05,
+   "tok": 48,
+   "err": "ll last):\n  File \"<string>\", line 8, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.83,
+   "tok": 38,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 27,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.76,
+   "tok": 36,
+   "err": null
+  },
+  {
+   "task": 28,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.51,
+   "tok": 75,
+   "err": null
+  },
+  {
+   "task": 29,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.89,
+   "tok": 41,
+   "err": "t):\n  File \"<string>\", line 7, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.86,
+   "tok": 87,
+   "err": null
+  },
+  {
+   "task": 31,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.17,
+   "tok": 54,
+   "err": "12/collections/__init__.py\", line 699, in update\n    _count_elements(self, iterable)\nTypeError: unhashable type: 'list'\n"
+  },
+  {
+   "task": 32,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.45,
+   "tok": 118,
+   "err": null
+  },
+  {
+   "task": 33,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.04,
+   "tok": 49,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 34,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.14,
+   "tok": 55,
+   "err": "ll last):\n  File \"<string>\", line 5, in <module>\nTypeError: find_missing() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 35,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.57,
+   "tok": 26,
+   "err": null
+  },
+  {
+   "task": 36,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.3,
+   "tok": 110,
+   "err": "last):\n  File \"<string>\", line 14, in <module>\nTypeError: find_Nth_Digit() takes 1 positional argument but 3 were given\n"
+  },
+  {
+   "task": 37,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.83,
+   "tok": 37,
+   "err": null
+  },
+  {
+   "task": 38,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.34,
+   "tok": 108,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 39,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.79,
+   "tok": 86,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.17,
+   "tok": 55,
+   "err": null
+  },
+  {
+   "task": 41,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.75,
+   "tok": 35,
+   "err": null
+  },
+  {
+   "task": 42,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.37,
+   "tok": 67,
+   "err": " call last):\n  File \"<string>\", line 11, in <module>\nTypeError: find_Sum() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 43,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.43,
+   "tok": 65,
+   "err": null
+  },
+  {
+   "task": 44,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.85,
+   "tok": 58,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 45,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.79,
+   "tok": 37,
+   "err": null
+  },
+  {
+   "task": 46,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.62,
+   "tok": 27,
+   "err": null
+  },
+  {
+   "task": 47,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.58,
+   "tok": 75,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 48,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.79,
+   "tok": 85,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 49,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.68,
+   "tok": 31,
+   "err": null
+  },
+  {
+   "task": 50,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.67,
+   "tok": 31,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 51,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.59,
+   "tok": 27,
+   "err": null
+  },
+  {
+   "task": 52,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.54,
+   "tok": 24,
+   "err": null
+  },
+  {
+   "task": 53,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.59,
+   "tok": 26,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 54,
+   "repeat": 0,
+   "ok": true,
+   "sec": 5.35,
+   "tok": 230,
+   "err": null
+  },
+  {
+   "task": 55,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.75,
+   "tok": 33,
+   "err": null
+  },
+  {
+   "task": 56,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.8,
+   "tok": 37,
+   "err": null
+  },
+  {
+   "task": 57,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.85,
+   "tok": 40,
+   "err": "ll last):\n  File \"<string>\", line 5, in <module>\nTypeError: find_Max_Num() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 58,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.6,
+   "tok": 27,
+   "err": null
+  },
+  {
+   "task": 59,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.62,
+   "tok": 77,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 60,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.36,
+   "tok": 112,
+   "err": "ll last):\n  File \"<string>\", line 12, in <module>\nTypeError: max_len_sub() takes 1 positional argument but 2 were given\n"
+  }
+ ]
+}
