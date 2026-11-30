@@ -1,0 +1,110 @@
+{
+ "base_url": "http://127.0.0.1:18415",
+ "model": "inkling",
+ "effort": "high",
+ "tasks": 12,
+ "repeats": 1,
+ "runs": 12,
+ "passed": 7,
+ "pass@1": 0.583,
+ "avg_sec": 27.47,
+ "tok_s": 34.2,
+ "rows": [
+  {
+   "task": 1,
+   "repeat": 0,
+   "ok": false,
+   "sec": 44.91,
+   "tok": 1536,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'min_cost' is not defined\n"
+  },
+  {
+   "task": 2,
+   "repeat": 0,
+   "ok": false,
+   "sec": 28.47,
+   "tok": 976,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 3,
+   "repeat": 0,
+   "ok": true,
+   "sec": 25.24,
+   "tok": 866,
+   "err": null
+  },
+  {
+   "task": 4,
+   "repeat": 0,
+   "ok": false,
+   "sec": 14.98,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 5,
+   "repeat": 0,
+   "ok": false,
+   "sec": 45.0,
+   "tok": 1536,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_ways' is not defined\n"
+  },
+  {
+   "task": 6,
+   "repeat": 0,
+   "ok": true,
+   "sec": 40.1,
+   "tok": 1372,
+   "err": null
+  },
+  {
+   "task": 7,
+   "repeat": 0,
+   "ok": true,
+   "sec": 15.4,
+   "tok": 524,
+   "err": null
+  },
+  {
+   "task": 8,
+   "repeat": 0,
+   "ok": true,
+   "sec": 3.95,
+   "tok": 129,
+   "err": null
+  },
+  {
+   "task": 9,
+   "repeat": 0,
+   "ok": false,
+   "sec": 44.89,
+   "tok": 1536,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_Rotations' is not defined\n"
+  },
+  {
+   "task": 10,
+   "repeat": 0,
+   "ok": true,
+   "sec": 12.33,
+   "tok": 420,
+   "err": null
+  },
+  {
+   "task": 11,
+   "repeat": 0,
+   "ok": true,
+   "sec": 43.0,
+   "tok": 1470,
+   "err": null
+  },
+  {
+   "task": 12,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.42,
+   "tok": 388,
+   "err": null
+  }
+ ]
+}

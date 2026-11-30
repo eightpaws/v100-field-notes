@@ -1,0 +1,333 @@
+{
+ "base_url": "http://127.0.0.1:18495",
+ "model": "bonsai",
+ "tasks": 40,
+ "repeats": 1,
+ "runs": 40,
+ "passed": 22,
+ "pass@1": 0.55,
+ "avg_sec": 1.82,
+ "tok_s": 50.1,
+ "rows": [
+  {
+   "task": 1,
+   "repeat": 0,
+   "ok": false,
+   "sec": 3.39,
+   "tok": 193,
+   "err": " call last):\n  File \"<string>\", line 21, in <module>\nTypeError: min_cost() takes 1 positional argument but 3 were given\n"
+  },
+  {
+   "task": 2,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.9,
+   "tok": 31,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 3,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.81,
+   "tok": 92,
+   "err": null
+  },
+  {
+   "task": 4,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.47,
+   "tok": 134,
+   "err": null
+  },
+  {
+   "task": 5,
+   "repeat": 0,
+   "ok": false,
+   "sec": 11.23,
+   "tok": 700,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 81, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 6,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.13,
+   "tok": 46,
+   "err": null
+  },
+  {
+   "task": 7,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.92,
+   "tok": 33,
+   "err": null
+  },
+  {
+   "task": 8,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.8,
+   "tok": 26,
+   "err": null
+  },
+  {
+   "task": 9,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.39,
+   "tok": 64,
+   "err": null
+  },
+  {
+   "task": 10,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.74,
+   "tok": 22,
+   "err": null
+  },
+  {
+   "task": 11,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.67,
+   "tok": 148,
+   "err": null
+  },
+  {
+   "task": 12,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.79,
+   "tok": 24,
+   "err": null
+  },
+  {
+   "task": 13,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.01,
+   "tok": 105,
+   "err": "ine 17, in <module>\n  File \"<string>\", line 14, in count_common\nAttributeError: 'list' object has no attribute 'values'\n"
+  },
+  {
+   "task": 14,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.22,
+   "tok": 118,
+   "err": null
+  },
+  {
+   "task": 15,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.83,
+   "tok": 28,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 16,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.94,
+   "tok": 35,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 17,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.7,
+   "tok": 19,
+   "err": null
+  },
+  {
+   "task": 18,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.07,
+   "tok": 43,
+   "err": null
+  },
+  {
+   "task": 19,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.75,
+   "tok": 22,
+   "err": null
+  },
+  {
+   "task": 20,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.37,
+   "tok": 63,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 21,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.92,
+   "tok": 33,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 22,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.11,
+   "tok": 46,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 23,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.85,
+   "tok": 29,
+   "err": null
+  },
+  {
+   "task": 24,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.76,
+   "tok": 23,
+   "err": "n <module>\n  File \"<string>\", line 2, in binary_to_decimal\nTypeError: int() can't convert non-string with explicit base\n"
+  },
+  {
+   "task": 25,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.28,
+   "tok": 57,
+   "err": "l last):\n  File \"<string>\", line 10, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.93,
+   "tok": 99,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 27,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.89,
+   "tok": 31,
+   "err": null
+  },
+  {
+   "task": 28,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.64,
+   "tok": 79,
+   "err": null
+  },
+  {
+   "task": 29,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.3,
+   "tok": 57,
+   "err": "t):\n  File \"<string>\", line 9, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.29,
+   "tok": 121,
+   "err": null
+  },
+  {
+   "task": 31,
+   "repeat": 0,
+   "ok": false,
+   "sec": 4.65,
+   "tok": 273,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 39, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 32,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.89,
+   "tok": 160,
+   "err": null
+  },
+  {
+   "task": 33,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.98,
+   "tok": 101,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 34,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.53,
+   "tok": 72,
+   "err": "l last):\n  File \"<string>\", line 13, in <module>\nTypeError: find_missing() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 35,
+   "repeat": 0,
+   "ok": false,
+   "sec": 0.82,
+   "tok": 26,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 36,
+   "repeat": 0,
+   "ok": true,
+   "sec": 4.12,
+   "tok": 240,
+   "err": null
+  },
+  {
+   "task": 37,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.92,
+   "tok": 32,
+   "err": null
+  },
+  {
+   "task": 38,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.62,
+   "tok": 78,
+   "err": null
+  },
+  {
+   "task": 39,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.06,
+   "tok": 103,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 15, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.1,
+   "tok": 44,
+   "err": null
+  }
+ ]
+}

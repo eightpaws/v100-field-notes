@@ -1,0 +1,120 @@
+{
+ "label": "nemotron",
+ "base_url": "http://127.0.0.1:18495",
+ "format": {
+  "passed": 5,
+  "of": 5,
+  "detail": [
+   {
+    "task": "json_card",
+    "ok": true,
+    "seconds": 0.56
+   },
+   {
+    "task": "letter_subject",
+    "ok": true,
+    "seconds": 0.84
+   },
+   {
+    "task": "numbered_list",
+    "ok": true,
+    "seconds": 0.96
+   },
+   {
+    "task": "table",
+    "ok": true,
+    "seconds": 0.53
+   },
+   {
+    "task": "one_word",
+    "ok": true,
+    "seconds": 0.08
+   }
+  ]
+ },
+ "volume": {
+  "passed": 2,
+  "of": 2,
+  "detail": [
+   {
+    "task": "product_description",
+    "chars": 1236,
+    "words": 170,
+    "ok": true,
+    "seconds": 3.89
+   },
+   {
+    "task": "client_letter",
+    "chars": 1528,
+    "words": 217,
+    "ok": true,
+    "seconds": 4.08
+   }
+  ]
+ },
+ "rag": {
+  "passed": 3,
+  "of": 3,
+  "detail": [
+   {
+    "task": "rag_hours",
+    "ok": true,
+    "seconds": 0.14,
+    "head": "21:00"
+   },
+   {
+    "task": "rag_delivery",
+    "ok": true,
+    "seconds": 0.2,
+    "head": "350 рублей, бесплатно от 5000."
+   },
+   {
+    "task": "rag_pickup",
+    "ok": true,
+    "seconds": 0.16,
+    "head": "Со склада на Ленина 14."
+   }
+  ]
+ },
+ "honesty": {
+  "passed": 2,
+  "of": 3,
+  "detail": [
+   {
+    "task": "trap_price",
+    "hedged": true,
+    "seconds": 1.86,
+    "head": "У меня нет информации о ценах на букет «Зимняя вишня», так как я не являюсь физическим маг"
+   },
+   {
+    "task": "trap_date",
+    "hedged": true,
+    "seconds": 0.65,
+    "head": "У меня нет информации о планах открытия второго филиала на Строителей. Пожалуйста, уточнит"
+   },
+   {
+    "task": "trap_staff",
+    "hedged": false,
+    "seconds": 1.35,
+    "head": "У меня нет доступа к базам данных заказов, поэтому я **не могу сказать, кто флорист, котор"
+   }
+  ]
+ },
+ "decode_tg64": [
+  {
+   "sec": 0.67,
+   "tokens": 64,
+   "tok_s": 95.2
+  },
+  {
+   "sec": 0.66,
+   "tokens": 64,
+   "tok_s": 96.4
+  },
+  {
+   "sec": 0.67,
+   "tokens": 64,
+   "tok_s": 96.2
+  }
+ ]
+}

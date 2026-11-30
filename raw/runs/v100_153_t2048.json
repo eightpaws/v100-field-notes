@@ -1,0 +1,375 @@
+{
+ "base_url": "http://127.0.0.1:18103",
+ "model": "/srv/media/ai-cache/downloads/qwen38-27b-pxqn-onecard.gguf",
+ "tasks": 40,
+ "mode": "think2048",
+ "max_tokens": 3072,
+ "runs": 40,
+ "passed": 24,
+ "pass@1": 0.6,
+ "avg_sec": 11.72,
+ "total_sec": 468.8,
+ "tok_s": 80.2,
+ "rows": [
+  {
+   "task": 1,
+   "ok": true,
+   "sec": 26.95,
+   "tok": 2366,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 2,
+   "ok": false,
+   "sec": 23.62,
+   "tok": 2119,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Command '['/usr/bin/python3', '-c', 'def similar_elements(tuple_list1, tuple_list2):\\n    result = ["
+  },
+  {
+   "task": 3,
+   "ok": true,
+   "sec": 3.78,
+   "tok": 312,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 4,
+   "ok": false,
+   "sec": 25.89,
+   "tok": 2089,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "t):\n  File \"<string>\", line 8, in <module>\nTypeError: heap_queue_largest() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 5,
+   "ok": false,
+   "sec": 28.11,
+   "tok": 2191,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 6,
+   "ok": true,
+   "sec": 11.78,
+   "tok": 933,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 7,
+   "ok": true,
+   "sec": 2.81,
+   "tok": 209,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 8,
+   "ok": true,
+   "sec": 2.04,
+   "tok": 140,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 9,
+   "ok": true,
+   "sec": 16.53,
+   "tok": 1284,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 10,
+   "ok": true,
+   "sec": 4.64,
+   "tok": 328,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 11,
+   "ok": true,
+   "sec": 4.72,
+   "tok": 390,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 12,
+   "ok": true,
+   "sec": 1.66,
+   "tok": 83,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 13,
+   "ok": false,
+   "sec": 18.29,
+   "tok": 1409,
+   "reasoning": true,
+   "finish": "stop",
+   "err": " line 7, in <module>\n  File \"<string>\", line 4, in count_common\nAttributeError: 'list' object has no attribute 'values'\n"
+  },
+  {
+   "task": 14,
+   "ok": true,
+   "sec": 3.35,
+   "tok": 241,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 15,
+   "ok": false,
+   "sec": 32.62,
+   "tok": 3072,
+   "reasoning": true,
+   "finish": "length",
+   "err": "                                                        ^\nSyntaxError: unterminated string literal (detected at line 3)\n"
+  },
+  {
+   "task": 16,
+   "ok": false,
+   "sec": 9.61,
+   "tok": 739,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 17,
+   "ok": true,
+   "sec": 1.61,
+   "tok": 100,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 18,
+   "ok": true,
+   "sec": 2.45,
+   "tok": 190,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 19,
+   "ok": true,
+   "sec": 1.91,
+   "tok": 127,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 20,
+   "ok": true,
+   "sec": 27.91,
+   "tok": 2169,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 21,
+   "ok": false,
+   "sec": 25.59,
+   "tok": 2082,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 22,
+   "ok": false,
+   "sec": 3.12,
+   "tok": 245,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 23,
+   "ok": true,
+   "sec": 2.94,
+   "tok": 210,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 24,
+   "ok": true,
+   "sec": 5.94,
+   "tok": 433,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 25,
+   "ok": false,
+   "sec": 4.67,
+   "tok": 354,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "l last):\n  File \"<string>\", line 10, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "ok": false,
+   "sec": 6.47,
+   "tok": 509,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 27,
+   "ok": true,
+   "sec": 2.64,
+   "tok": 185,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 28,
+   "ok": true,
+   "sec": 3.56,
+   "tok": 300,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 29,
+   "ok": false,
+   "sec": 9.78,
+   "tok": 737,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "):\n  File \"<string>\", line 12, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "ok": true,
+   "sec": 4.86,
+   "tok": 378,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 31,
+   "ok": false,
+   "sec": 28.79,
+   "tok": 2258,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 26, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 32,
+   "ok": true,
+   "sec": 7.03,
+   "tok": 568,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 33,
+   "ok": false,
+   "sec": 7.26,
+   "tok": 585,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 15, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 34,
+   "ok": false,
+   "sec": 26.74,
+   "tok": 2114,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "l last):\n  File \"<string>\", line 13, in <module>\nTypeError: find_missing() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 35,
+   "ok": true,
+   "sec": 6.28,
+   "tok": 467,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 36,
+   "ok": false,
+   "sec": 32.37,
+   "tok": 2507,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 59, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 37,
+   "ok": true,
+   "sec": 19.98,
+   "tok": 1528,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 38,
+   "ok": true,
+   "sec": 13.14,
+   "tok": 1124,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  },
+  {
+   "task": 39,
+   "ok": false,
+   "sec": 4.36,
+   "tok": 316,
+   "reasoning": true,
+   "finish": "stop",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "ok": true,
+   "sec": 2.96,
+   "tok": 213,
+   "reasoning": true,
+   "finish": "stop",
+   "err": null
+  }
+ ]
+}

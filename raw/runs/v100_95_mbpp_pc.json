@@ -1,0 +1,215 @@
+{
+ "endpoint": "http://127.0.0.1:11434",
+ "model": "qwen2.5-coder:7b",
+ "host": "win32",
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "n": 20,
+ "passed": 14,
+ "pass": 0.7,
+ "wall_sec": 17.99,
+ "sum_task_sec": 16.85,
+ "tok": 904,
+ "rows": [
+  {
+   "idx": 0,
+   "task_id": 1,
+   "ok": false,
+   "sec": 1.87,
+   "tok": 81,
+   "chars": 204,
+   "err": "e>\n    assert min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2) == 8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "idx": 1,
+   "task_id": 2,
+   "ok": false,
+   "sec": 0.55,
+   "tok": 30,
+   "chars": 100,
+   "err": "e>\n    assert similar_elements((3, 4, 5, 6),(5, 7, 4, 10)) == (4, 5)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "idx": 2,
+   "task_id": 3,
+   "ok": true,
+   "sec": 1.04,
+   "tok": 58,
+   "chars": 159,
+   "err": null
+  },
+  {
+   "idx": 3,
+   "task_id": 4,
+   "ok": true,
+   "sec": 1.59,
+   "tok": 88,
+   "chars": 366,
+   "err": null
+  },
+  {
+   "idx": 4,
+   "task_id": 5,
+   "ok": false,
+   "sec": 1.33,
+   "tok": 74,
+   "chars": 165,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n    assert count_ways(2) == 3\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "idx": 5,
+   "task_id": 6,
+   "ok": true,
+   "sec": 0.7,
+   "tok": 37,
+   "chars": 72,
+   "err": null
+  },
+  {
+   "idx": 6,
+   "task_id": 7,
+   "ok": true,
+   "sec": 0.57,
+   "tok": 31,
+   "chars": 79,
+   "err": null
+  },
+  {
+   "idx": 7,
+   "task_id": 8,
+   "ok": true,
+   "sec": 0.45,
+   "tok": 24,
+   "chars": 67,
+   "err": null
+  },
+  {
+   "idx": 8,
+   "task_id": 9,
+   "ok": true,
+   "sec": 0.89,
+   "tok": 49,
+   "chars": 128,
+   "err": null
+  },
+  {
+   "idx": 9,
+   "task_id": 10,
+   "ok": true,
+   "sec": 0.38,
+   "tok": 20,
+   "chars": 52,
+   "err": null
+  },
+  {
+   "idx": 10,
+   "task_id": 11,
+   "ok": true,
+   "sec": 1.61,
+   "tok": 90,
+   "chars": 282,
+   "err": null
+  },
+  {
+   "idx": 11,
+   "task_id": 12,
+   "ok": true,
+   "sec": 0.41,
+   "tok": 22,
+   "chars": 76,
+   "err": null
+  },
+  {
+   "idx": 12,
+   "task_id": 13,
+   "ok": false,
+   "sec": 0.86,
+   "tok": 48,
+   "chars": 226,
+   "err": "or word in sentence.split())\n                                               ^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'values'\n"
+  },
+  {
+   "idx": 13,
+   "task_id": 14,
+   "ok": true,
+   "sec": 0.51,
+   "tok": 28,
+   "chars": 78,
+   "err": null
+  },
+  {
+   "idx": 14,
+   "task_id": 15,
+   "ok": true,
+   "sec": 0.53,
+   "tok": 29,
+   "chars": 77,
+   "err": null
+  },
+  {
+   "idx": 15,
+   "task_id": 16,
+   "ok": false,
+   "sec": 0.6,
+   "tok": 33,
+   "chars": 97,
+   "err": "ssert text_lowercase_underscore(\"aab_cbbbc\")==('Found a match!')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "idx": 16,
+   "task_id": 17,
+   "ok": true,
+   "sec": 0.38,
+   "tok": 20,
+   "chars": 61,
+   "err": null
+  },
+  {
+   "idx": 17,
+   "task_id": 18,
+   "ok": true,
+   "sec": 0.6,
+   "tok": 33,
+   "chars": 99,
+   "err": null
+  },
+  {
+   "idx": 18,
+   "task_id": 19,
+   "ok": true,
+   "sec": 0.74,
+   "tok": 40,
+   "chars": 148,
+   "err": null
+  },
+  {
+   "idx": 19,
+   "task_id": 20,
+   "ok": false,
+   "sec": 1.24,
+   "tok": 69,
+   "chars": 178,
+   "err": "(most recent call last):\n  File \"<string>\", line 11, in <module>\n    assert is_woodall(383) == True\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "model": "qwen2.5-coder-7b-instruct-q8_0.gguf",
+ "engine": "llama.cpp build1224 (51831d47)",
+ "ctx": 16384,
+ "ngl": 99,
+ "tasks": [
+  {
+   "id": "t01",
+   "title": "\u0432\u044b\u043d\u0435\u0441\u0442\u0438 \u043e\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u0438\u0435 \u0432 rounding.py",
+   "prompt_tokens_est": 1883,
+   "gen_s": 10.1,
+   "usage": {
+    "completion_tokens": 745,
+    "prompt_tokens": 1962,
+    "total_tokens": 2707,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "files_written": [
+    "shopcore/rounding.py",
+    "shopcore/pricing.py",
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": false,
+   "tests_tail": "5 failed, 5 passed in 0.05s"
+  },
+  {
+   "id": "t02",
+   "title": "\u0432\u0430\u043b\u044e\u0442\u0430 \u043a\u0430\u043a \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440",
+   "prompt_tokens_est": 1877,
+   "gen_s": 9.1,
+   "usage": {
+    "completion_tokens": 710,
+    "prompt_tokens": 1952,
+    "total_tokens": 2662,
+    "prompt_tokens_details": {
+     "cached_tokens": 1898
+    }
+   },
+   "files_written": [
+    "shopcore/cart.py",
+    "shopcore/pricing.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": false,
+   "tests_tail": "2 failed, 8 passed in 0.04s"
+  },
+  {
+   "id": "t03",
+   "title": "\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043e\u0441\u0442\u0430\u0442\u043a\u0430 \u043d\u0430 \u0441\u043a\u043b\u0430\u0434\u0435",
+   "prompt_tokens_est": 1871,
+   "gen_s": 5.9,
+   "usage": {
+    "completion_tokens": 462,
+    "prompt_tokens": 1944,
+    "total_tokens": 2406,
+    "prompt_tokens_details": {
+     "cached_tokens": 1899
+    }
+   },
+   "files_written": [
+    "shopcore/storage.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t04",
+   "title": "\u0441\u043a\u0438\u0434\u043a\u0430 \u043d\u0430 \u0442\u043e\u0432\u0430\u0440",
+   "prompt_tokens_est": 1871,
+   "gen_s": 10.6,
+   "usage": {
+    "completion_tokens": 830,
+    "prompt_tokens": 1946,
+    "total_tokens": 2776,
+    "prompt_tokens_details": {
+     "cached_tokens": 1899
+    }
+   },
+   "files_written": [
+    "shopcore/models.py",
+    "shopcore/pricing.py",
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": false,
+   "api_problems": [
+    "shopcore.models.Product.__init__: parameter stock changed"
+   ],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t05",
+   "title": "\u043f\u043e\u043b\u0435 created_at \u0432 \u0437\u0430\u043a\u0430\u0437\u0435",
+   "prompt_tokens_est": 1862,
+   "gen_s": 7.6,
+   "usage": {
+    "completion_tokens": 599,
+    "prompt_tokens": 1941,
+    "total_tokens": 2540,
+    "prompt_tokens_details": {
+     "cached_tokens": 1900
+    }
+   },
+   "files_written": [
+    "shopcore/models.py",
+    "shopcore/api.py",
+    "shopcore/storage.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t06",
+   "title": "\u043a\u043e\u043d\u0441\u0442\u0430\u043d\u0442\u044b \u0432 config.py",
+   "prompt_tokens_est": 1879,
+   "gen_s": 9.3,
+   "usage": {
+    "completion_tokens": 722,
+    "prompt_tokens": 1966,
+    "total_tokens": 2688,
+    "prompt_tokens_details": {
+     "cached_tokens": 1898
+    }
+   },
+   "files_written": [
+    "shopcore/config.py",
+    "shopcore/pricing.py",
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t07",
+   "title": "\u043b\u043e\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439",
+   "prompt_tokens_est": 1886,
+   "gen_s": 9.6,
+   "usage": {
+    "completion_tokens": 757,
+    "prompt_tokens": 1958,
+    "total_tokens": 2715,
+    "prompt_tokens_details": {
+     "cached_tokens": 1898
+    }
+   },
+   "files_written": [
+    "shopcore/storage.py",
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t08",
+   "title": "\u043e\u0447\u0438\u0441\u0442\u043a\u0430 \u043a\u043e\u0440\u0437\u0438\u043d\u044b \u043f\u043e\u0441\u043b\u0435 \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u044f",
+   "prompt_tokens_est": 1865,
+   "gen_s": 6.6,
+   "usage": {
+    "completion_tokens": 521,
+    "prompt_tokens": 1944,
+    "total_tokens": 2465,
+    "prompt_tokens_details": {
+     "cached_tokens": 1899
+    }
+   },
+   "files_written": [
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t09",
+   "title": "\u043e\u0442\u043c\u0435\u043d\u0430 \u0437\u0430\u043a\u0430\u0437\u0430",
+   "prompt_tokens_est": 1875,
+   "gen_s": 6.9,
+   "usage": {
+    "completion_tokens": 545,
+    "prompt_tokens": 1952,
+    "total_tokens": 2497,
+    "prompt_tokens_details": {
+     "cached_tokens": 1899
+    }
+   },
+   "files_written": [
+    "shopcore/storage.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  },
+  {
+   "id": "t10",
+   "title": "\u0434\u0435\u043b\u0435\u0433\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u0434\u044b\u0442\u043e\u0433\u0430",
+   "prompt_tokens_est": 1881,
+   "gen_s": 6.3,
+   "usage": {
+    "completion_tokens": 496,
+    "prompt_tokens": 1958,
+    "total_tokens": 2454,
+    "prompt_tokens_details": {
+     "cached_tokens": 1899
+    }
+   },
+   "files_written": [
+    "shopcore/cart.py",
+    "shopcore/api.py"
+   ],
+   "files_rejected": [],
+   "api_ok": true,
+   "api_problems": [],
+   "tests_ok": true,
+   "tests_tail": "10 passed in 0.02s"
+  }
+ ],
+ "started": "2026-11-25T12:50:19Z",
+ "passed": 7,
+ "total": 10,
+ "finished": "2026-11-25T12:51:46Z"
+}

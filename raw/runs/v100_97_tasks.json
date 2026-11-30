@@ -1,0 +1,202 @@
+[
+ {
+  "task_id": 1,
+  "prompt": "Write a function to find the minimum cost path to reach (m, n) from (0, 0) for the given cost matrix cost[][] and a position (m, n) in cost[][].",
+  "tests": [
+   "assert min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2) == 8",
+   "assert min_cost([[2, 3, 4], [5, 9, 3], [2, 6, 4]], 2, 2) == 12",
+   "assert min_cost([[3, 4, 5], [6, 10, 4], [3, 7, 5]], 2, 2) == 16"
+  ],
+  "fname": "min_cost"
+ },
+ {
+  "task_id": 2,
+  "prompt": "Write a function to find the similar elements from the given two tuple lists.",
+  "tests": [
+   "assert similar_elements((3, 4, 5, 6),(5, 7, 4, 10)) == (4, 5)",
+   "assert similar_elements((1, 2, 3, 4),(5, 4, 3, 7)) == (3, 4)",
+   "assert similar_elements((11, 12, 14, 13),(17, 15, 14, 13)) == (13, 14)"
+  ],
+  "fname": "similar_elements"
+ },
+ {
+  "task_id": 3,
+  "prompt": "Write a python function to identify non-prime numbers.",
+  "tests": [
+   "assert is_not_prime(2) == False",
+   "assert is_not_prime(10) == True",
+   "assert is_not_prime(35) == True"
+  ],
+  "fname": "is_not_prime"
+ },
+ {
+  "task_id": 4,
+  "prompt": "Write a function to find the largest integers from a given list of numbers using heap queue algorithm.",
+  "tests": [
+   "assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],3)==[85, 75, 65] ",
+   "assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],2)==[85, 75] ",
+   "assert heap_queue_largest( [25, 35, 22, 85, 14, 65, 75, 22, 58],5)==[85, 75, 65, 58, 35]"
+  ],
+  "fname": "heap_queue_largest"
+ },
+ {
+  "task_id": 5,
+  "prompt": "Write a function to find the number of ways to fill it with 2 x 1 dominoes for the given 3 x n board.",
+  "tests": [
+   "assert count_ways(2) == 3",
+   "assert count_ways(8) == 153",
+   "assert count_ways(12) == 2131"
+  ],
+  "fname": "count_ways"
+ },
+ {
+  "task_id": 6,
+  "prompt": "Write a python function to check whether the two numbers differ at one bit position only or not.",
+  "tests": [
+   "assert differ_At_One_Bit_Pos(13,9) == True",
+   "assert differ_At_One_Bit_Pos(15,8) == False",
+   "assert differ_At_One_Bit_Pos(2,4) == False"
+  ],
+  "fname": "differ_At_One_Bit_Pos"
+ },
+ {
+  "task_id": 7,
+  "prompt": "Write a function to find all words which are at least 4 characters long in a string by using regex.",
+  "tests": [
+   "assert find_char_long('Please move back to stream') == ['Please', 'move', 'back', 'stream']",
+   "assert find_char_long('Jing Eco and Tech') == ['Jing', 'Tech']",
+   "assert find_char_long('Jhingai wulu road Zone 3') == ['Jhingai', 'wulu', 'road', 'Zone']"
+  ],
+  "fname": "find_char_long"
+ },
+ {
+  "task_id": 8,
+  "prompt": "Write a function to find squares of individual elements in a list using lambda function.",
+  "tests": [
+   "assert square_nums([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+   "assert square_nums([10,20,30])==([100,400,900])",
+   "assert square_nums([12,15])==([144,225])"
+  ],
+  "fname": "square_nums"
+ },
+ {
+  "task_id": 9,
+  "prompt": "Write a python function to find the minimum number of rotations required to get the same string.",
+  "tests": [
+   "assert find_Rotations(\"aaaa\") == 1",
+   "assert find_Rotations(\"ab\") == 2",
+   "assert find_Rotations(\"abc\") == 3"
+  ],
+  "fname": "find_Rotations"
+ },
+ {
+  "task_id": 10,
+  "prompt": "Write a function to get the n smallest items from a dataset.",
+  "tests": [
+   "assert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],2)==[10,20]",
+   "assert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],5)==[10,20,20,40,50]",
+   "assert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],3)==[10,20,20]"
+  ],
+  "fname": "small_nnum"
+ },
+ {
+  "task_id": 11,
+  "prompt": "Write a python function to remove first and last occurrence of a given character from the string.",
+  "tests": [
+   "assert remove_Occ(\"hello\",\"l\") == \"heo\"",
+   "assert remove_Occ(\"abcda\",\"a\") == \"bcd\"",
+   "assert remove_Occ(\"PHP\",\"P\") == \"H\""
+  ],
+  "fname": "remove_Occ"
+ },
+ {
+  "task_id": 12,
+  "prompt": "Write a function to sort a given matrix in ascending order according to the sum of its rows.",
+  "tests": [
+   "assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]",
+   "assert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]",
+   "assert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]"
+  ],
+  "fname": "sort_matrix"
+ },
+ {
+  "task_id": 13,
+  "prompt": "Write a function to count the most common words in a dictionary.",
+  "tests": [
+   "assert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]",
+   "assert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]",
+   "assert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]"
+  ],
+  "fname": "count_common"
+ },
+ {
+  "task_id": 14,
+  "prompt": "Write a python function to find the volume of a triangular prism.",
+  "tests": [
+   "assert find_Volume(10,8,6) == 240",
+   "assert find_Volume(3,2,2) == 6",
+   "assert find_Volume(1,2,1) == 1"
+  ],
+  "fname": "find_Volume"
+ },
+ {
+  "task_id": 15,
+  "prompt": "Write a function to split a string at lowercase letters.",
+  "tests": [
+   "assert split_lowerstring(\"AbCd\")==['bC','d']",
+   "assert split_lowerstring(\"Python\")==['y', 't', 'h', 'o', 'n']",
+   "assert split_lowerstring(\"Programming\")==['r', 'o', 'g', 'r', 'a', 'm', 'm', 'i', 'n', 'g']"
+  ],
+  "fname": "split_lowerstring"
+ },
+ {
+  "task_id": 16,
+  "prompt": "Write a function to find sequences of lowercase letters joined with an underscore.",
+  "tests": [
+   "assert text_lowercase_underscore(\"aab_cbbbc\")==('Found a match!')",
+   "assert text_lowercase_underscore(\"aab_Abbbc\")==('Not matched!')",
+   "assert text_lowercase_underscore(\"Aaab_abbbc\")==('Not matched!')"
+  ],
+  "fname": "text_lowercase_underscore"
+ },
+ {
+  "task_id": 17,
+  "prompt": "Write a function to find the perimeter of a square.",
+  "tests": [
+   "assert square_perimeter(10)==40",
+   "assert square_perimeter(5)==20",
+   "assert square_perimeter(4)==16"
+  ],
+  "fname": "square_perimeter"
+ },
+ {
+  "task_id": 18,
+  "prompt": "Write a function to remove characters from the first string which are present in the second string.",
+  "tests": [
+   "assert remove_dirty_chars(\"probasscurve\", \"pros\") == 'bacuve'",
+   "assert remove_dirty_chars(\"digitalindia\", \"talent\") == 'digiidi'",
+   "assert remove_dirty_chars(\"exoticmiles\", \"toxic\") == 'emles' "
+  ],
+  "fname": "remove_dirty_chars"
+ },
+ {
+  "task_id": 19,
+  "prompt": "Write a function to find whether a given array of integers contains any duplicate element.",
+  "tests": [
+   "assert test_duplicate(([1,2,3,4,5]))==False",
+   "assert test_duplicate(([1,2,3,4, 4]))==True",
+   "assert test_duplicate([1,1,2,2,3,3,4,4,5])==True"
+  ],
+  "fname": "test_duplicate"
+ },
+ {
+  "task_id": 20,
+  "prompt": "Write a function to check if the given number is woodball or not.",
+  "tests": [
+   "assert is_woodall(383) == True",
+   "assert is_woodall(254) == False",
+   "assert is_woodall(200) == False"
+  ],
+  "fname": "is_woodall"
+ }
+]

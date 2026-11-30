@@ -1,0 +1,374 @@
+{
+ "base_url": "http://127.0.0.1:18099",
+ "model": "/srv/media/ai-cache/downloads/qwen38-27b-pxqn-onecard.gguf",
+ "tasks": 40,
+ "pad_tokens": 7400,
+ "runs": 40,
+ "passed": 23,
+ "pass@1": 0.575,
+ "avg_sec": 3.56,
+ "tok_s": 38.1,
+ "prompt_tokens_mean": 5948,
+ "rows": [
+  {
+   "task": 1,
+   "ok": false,
+   "sec": 7.48,
+   "tok": 203,
+   "ptok": 5972,
+   "code": "def min_cost(cost):\n    if not cost or not cost[0]:\n        return 0\n    m = len(cost)\n    n = len(cost[0])\n    dp = [[0] * n for _ in range(m)]\n    dp[0][0] = cost[0][0]\n    for i in range(1, m):\n        dp[i][0] = dp[i-1][0] + cost[i][0]\n    for j in range(1, n):\n        dp[0][j] = dp[0][j-1] + cost[0][j]\n    for i in range(1, m):\n        for j in range(1, n):\n            dp[i][j] = cost[i][j] +",
+   "err": " call last):\n  File \"<string>\", line 17, in <module>\nTypeError: min_cost() takes 1 positional argument but 3 were given\n"
+  },
+  {
+   "task": 2,
+   "ok": false,
+   "sec": 3.42,
+   "tok": 138,
+   "ptok": 5945,
+   "code": "def similar_elements(tuple_list1, tuple_list2):\n    \"\"\"\n    Find the similar elements from the given two tuple lists.\n    \n    Args:\n        tuple_list1: First list of tuples\n        tuple_list2: Second list of tuples\n        \n    Returns:\n        A list of tuples that are present in both lists\n    \"\"\"\n    # Convert lists to sets of tuples for efficient lookup\n    set1 = set(tuple_list1)\n    set2 ",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 3,
+   "ok": true,
+   "sec": 2.73,
+   "tok": 92,
+   "ptok": 5942,
+   "code": "def is_not_prime(n):\n    if n < 2:\n        return True\n    if n == 2:\n        return False\n    if n % 2 == 0:\n        return True\n    for i in range(3, int(n**0.5) + 1, 2):\n        if n % i == 0:\n            return True\n    return False",
+   "err": null
+  },
+  {
+   "task": 4,
+   "ok": true,
+   "sec": 6.74,
+   "tok": 121,
+   "ptok": 5951,
+   "code": "import heapq\n\ndef heap_queue_largest(numbers, n=1):\n    \"\"\"\n    Find the largest integers from a given list of numbers using heap queue algorithm.\n    \n    Args:\n        numbers: List of numbers\n        n: Number of largest elements to return (default is 1)\n    \n    Returns:\n        List of the n largest numbers in descending order\n    \"\"\"\n    if not numbers:\n        return []\n    \n    # Use nlarg",
+   "err": null
+  },
+  {
+   "task": 5,
+   "ok": false,
+   "sec": 4.66,
+   "tok": 263,
+   "ptok": 5960,
+   "code": "def count_ways(n: int) -> int:\n    \"\"\"\n    Returns the number of ways to tile a 3 x n board with 2 x 1 dominoes.\n    \"\"\"\n    if n == 0:\n        return 1\n    if n % 2 != 0:\n        return 0\n    \n    # dp[i] represents the number of ways to tile a 3 x i board\n    # dp[i] = dp[i-2] * 3 + dp[i-4] * 2\n    # Base cases:\n    # dp[0] = 1\n    # dp[2] = 3\n    # dp[4] = 11\n    \n    if n == 2:\n        return ",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 32, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 6,
+   "ok": true,
+   "sec": 3.34,
+   "tok": 130,
+   "ptok": 5953,
+   "code": "def differ_At_One_Bit_Pos(a: int, b: int) -> bool:\n    \"\"\"\n    Check whether two numbers differ at exactly one bit position.\n    \n    Args:\n        a: First integer\n        b: Second integer\n    \n    Returns:\n        True if a and b differ at exactly one bit position, False otherwise\n    \"\"\"\n    xor = a ^ b\n    # Check if xor has exactly one bit set (i.e., it's a power of 2)\n    return xor > 0 and",
+   "err": null
+  },
+  {
+   "task": 7,
+   "ok": true,
+   "sec": 2.98,
+   "tok": 100,
+   "ptok": 5953,
+   "code": "import re\n\ndef find_char_long(text: str) -> list:\n    \"\"\"\n    Find all words which are at least 4 characters long in a string using regex.\n    \n    Args:\n        text: The input string to search for words.\n        \n    Returns:\n        A list of words that are at least 4 characters long.\n    \"\"\"\n    return re.findall(r'\\b\\w{4,}\\b', text)",
+   "err": null
+  },
+  {
+   "task": 8,
+   "ok": true,
+   "sec": 2.06,
+   "tok": 26,
+   "ptok": 5946,
+   "code": "def square_nums(nums):\n    return list(map(lambda x: x ** 2, nums))",
+   "err": null
+  },
+  {
+   "task": 9,
+   "ok": false,
+   "sec": 3.1,
+   "tok": 109,
+   "ptok": 5950,
+   "code": "def find_Rotations(s: str) -> int:\n    \"\"\"\n    Returns the minimum number of rotations required to get the same string.\n    If the string is empty, returns 0.\n    If the string has all identical characters, returns 0.\n    Otherwise, returns the length of the string.\n    \"\"\"\n    if not s:\n        return 0\n    if len(set(s)) == 1:\n        return 0\n    return len(s)",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 10,
+   "ok": true,
+   "sec": 2.87,
+   "tok": 92,
+   "ptok": 5944,
+   "code": "import heapq\n\ndef small_nnum(data, n):\n    \"\"\"\n    Get the n smallest items from a dataset.\n    \n    Args:\n        data: An iterable of comparable items.\n        n: The number of smallest items to return.\n        \n    Returns:\n        A list of the n smallest items, sorted in ascending order.\n    \"\"\"\n    return heapq.nsmallest(n, data)",
+   "err": null
+  },
+  {
+   "task": 11,
+   "ok": true,
+   "sec": 4.51,
+   "tok": 227,
+   "ptok": 5949,
+   "code": "def remove_Occ(s: str, char: str) -> str:\n    if not s or not char:\n        return s\n    \n    # Find first occurrence\n    first_idx = s.find(char)\n    # Find last occurrence\n    last_idx = s.rfind(char)\n    \n    if first_idx == -1:\n        return s\n    \n    # If first and last are the same, remove only that one\n    if first_idx == last_idx:\n        return s[:first_idx] + s[first_idx + 1:]\n    \n   ",
+   "err": null
+  },
+  {
+   "task": 12,
+   "ok": true,
+   "sec": 2.76,
+   "tok": 81,
+   "ptok": 5949,
+   "code": "def sort_matrix(matrix):\n    \"\"\"\n    Sorts a given matrix in ascending order according to the sum of its rows.\n    \n    Args:\n        matrix: A list of lists representing the matrix.\n        \n    Returns:\n        A new matrix with rows sorted by their sum in ascending order.\n    \"\"\"\n    return sorted(matrix, key=sum)",
+   "err": null
+  },
+  {
+   "task": 13,
+   "ok": false,
+   "sec": 3.2,
+   "tok": 123,
+   "ptok": 5943,
+   "code": "def count_common(word_dict):\n    \"\"\"\n    Count the most common words in a dictionary.\n    \n    Args:\n        word_dict: A dictionary where keys are words and values are their counts.\n        \n    Returns:\n        A list of tuples (word, count) sorted by count in descending order.\n    \"\"\"\n    if not word_dict:\n        return []\n    \n    # Sort items by count in descending order\n    sorted_items = s",
+   "err": "line 19, in <module>\n  File \"<string>\", line 15, in count_common\nAttributeError: 'list' object has no attribute 'items'\n"
+  },
+  {
+   "task": 14,
+   "ok": true,
+   "sec": 3.02,
+   "tok": 111,
+   "ptok": 5944,
+   "code": "def find_Volume(base, height, length):\n    \"\"\"\n    Calculate the volume of a triangular prism.\n    \n    Parameters:\n    base (float): The base of the triangular face.\n    height (float): The height of the triangular face.\n    length (float): The length of the prism (distance between the two triangular faces).\n    \n    Returns:\n    float: The volume of the triangular prism.\n    \"\"\"\n    return 0.5 *",
+   "err": null
+  },
+  {
+   "task": 15,
+   "ok": false,
+   "sec": 3.76,
+   "tok": 153,
+   "ptok": 5942,
+   "code": "import re\n\ndef split_lowerstring(s: str) -> list:\n    \"\"\"\n    Split a string at lowercase letters.\n    \n    This function splits the input string at each lowercase letter,\n    returning a list of substrings that contain only non-lowercase characters.\n    \n    Args:\n        s: The input string to split.\n        \n    Returns:\n        A list of substrings split at lowercase letters.\n    \"\"\"\n    # Spl",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 21, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 16,
+   "ok": false,
+   "sec": 3.2,
+   "tok": 109,
+   "ptok": 5946,
+   "code": "import re\n\ndef text_lowercase_underscore(text):\n    \"\"\"\n    Find sequences of lowercase letters joined with an underscore.\n    \n    Args:\n        text: Input string to search\n        \n    Returns:\n        List of matches where each match is a sequence of lowercase letters \n        separated by underscores (e.g., 'hello_world', 'foo_bar_baz')\n    \"\"\"\n    pattern = r'[a-z]+(?:_[a-z]+)*'\n    return r",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 17, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 17,
+   "ok": true,
+   "sec": 2.0,
+   "tok": 19,
+   "ptok": 5942,
+   "code": "def square_perimeter(side):\n    return 4 * side",
+   "err": null
+  },
+  {
+   "task": 18,
+   "ok": true,
+   "sec": 3.23,
+   "tok": 132,
+   "ptok": 5949,
+   "code": "def remove_dirty_chars(s1: str, s2: str) -> str:\n    \"\"\"\n    Remove characters from the first string which are present in the second string.\n    \n    Args:\n        s1: The first string from which characters will be removed.\n        s2: The second string containing characters to be removed from s1.\n        \n    Returns:\n        A new string with all characters from s2 removed from s1.\n    \"\"\"\n    c",
+   "err": null
+  },
+  {
+   "task": 19,
+   "ok": true,
+   "sec": 2.66,
+   "tok": 75,
+   "ptok": 5946,
+   "code": "def test_duplicate(arr):\n    \"\"\"\n    Check if the given array of integers contains any duplicate element.\n    \n    Args:\n        arr: A list of integers.\n        \n    Returns:\n        True if there is at least one duplicate, False otherwise.\n    \"\"\"\n    return len(arr) != len(set(arr))",
+   "err": null
+  },
+  {
+   "task": 20,
+   "ok": false,
+   "sec": 6.97,
+   "tok": 434,
+   "ptok": 5947,
+   "code": "def is_woodall(n: int) -> bool:\n    \"\"\"\n    Check if a number is a Woodall number.\n    Woodall numbers are of the form n * 2^(n+1) - 1 for n >= 0.\n    \"\"\"\n    if n < 0:\n        return False\n    # Check if n is a Woodall number by iterating through possible indices\n    # Woodall numbers: W_k = k * 2^(k+1) - 1\n    # We need to find if there exists k such that k * 2^(k+1) - 1 == n\n    \n    # For larg",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 21,
+   "ok": false,
+   "sec": 2.14,
+   "tok": 33,
+   "ptok": 5943,
+   "code": "def multiples_of_num(n, m):\n    return [n * i for i in range(1, m + 1)]",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 22,
+   "ok": false,
+   "sec": 2.28,
+   "tok": 46,
+   "ptok": 5947,
+   "code": "def find_first_duplicate(arr):\n    seen = set()\n    for num in arr:\n        if num in seen:\n            return num\n        seen.add(num)\n    return None",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 23,
+   "ok": true,
+   "sec": 3.17,
+   "tok": 121,
+   "ptok": 5950,
+   "code": "def maximum_Sum(lst):\n    \"\"\"\n    Find the maximum sum of elements in a list of lists.\n    \n    Args:\n        lst: A list of lists containing numeric elements.\n        \n    Returns:\n        The maximum sum among all sublists.\n    \"\"\"\n    if not lst:\n        return 0\n    \n    max_sum = float('-inf')\n    for sublist in lst:\n        current_sum = sum(sublist)\n        if current_sum > max_sum:\n       ",
+   "err": null
+  },
+  {
+   "task": 24,
+   "ok": true,
+   "sec": 3.57,
+   "tok": 150,
+   "ptok": 5945,
+   "code": "def binary_to_decimal(binary_number):\n    \"\"\"\n    Convert a binary number (as a string or integer) to its decimal equivalent.\n    \n    Args:\n        binary_number: A string or integer representing a binary number\n        \n    Returns:\n        The decimal equivalent as an integer\n    \"\"\"\n    # Convert to string if it's not already\n    binary_str = str(binary_number)\n    \n    # Remove any leading '0",
+   "err": null
+  },
+  {
+   "task": 25,
+   "ok": false,
+   "sec": 2.44,
+   "tok": 57,
+   "ptok": 5948,
+   "code": "def find_Product(arr):\n    from collections import Counter\n    counts = Counter(arr)\n    product = 1\n    for num, count in counts.items():\n        if count == 1:\n            product *= num\n    return product",
+   "err": "l last):\n  File \"<string>\", line 10, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "ok": false,
+   "sec": 2.9,
+   "tok": 99,
+   "ptok": 5946,
+   "code": "def check_k_elements(tuple_list, k):\n    \"\"\"\n    Check if the given tuple list has all k elements.\n    \n    Args:\n        tuple_list: A list of tuples.\n        k: The number of elements each tuple should have.\n    \n    Returns:\n        True if all tuples in the list have exactly k elements, False otherwise.\n    \"\"\"\n    return all(len(t) == k for t in tuple_list)",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 27,
+   "ok": true,
+   "sec": 2.13,
+   "tok": 31,
+   "ptok": 5943,
+   "code": "def remove(strings):\n    return [\"\".join(ch for ch in s if not ch.isdigit()) for s in strings]",
+   "err": null
+  },
+  {
+   "task": 28,
+   "ok": true,
+   "sec": 2.67,
+   "tok": 79,
+   "ptok": 5943,
+   "code": "def binomial_Coeff(n, k):\n    if k < 0 or k > n:\n        return 0\n    k = min(k, n - k)\n    result = 1\n    for i in range(k):\n        result = result * (n - i) // (i + 1)\n    return result",
+   "err": null
+  },
+  {
+   "task": 29,
+   "ok": false,
+   "sec": 3.01,
+   "tok": 104,
+   "ptok": 5948,
+   "code": "def get_Odd_Occurrence(lst):\n    \"\"\"\n    Find the element that occurs an odd number of times in the list.\n    Assumes there is exactly one such element.\n    \"\"\"\n    count = {}\n    for num in lst:\n        count[num] = count.get(num, 0) + 1\n    \n    for num, freq in count.items():\n        if freq % 2 != 0:\n            return num\n    \n    return None",
+   "err": "):\n  File \"<string>\", line 16, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "ok": true,
+   "sec": 5.62,
+   "tok": 309,
+   "ptok": 5954,
+   "code": "def count_Substring_With_Equal_Ends(s: str) -> int:\n    \"\"\"\n    Count all substrings that start and end with the same character.\n    \n    A substring is defined by its start and end indices (i, j) where i <= j.\n    The substring s[i:j+1] starts with s[i] and ends with s[j].\n    We count all pairs (i, j) such that s[i] == s[j].\n    \n    This is equivalent to counting, for each character c, the numb",
+   "err": null
+  },
+  {
+   "task": 31,
+   "ok": false,
+   "sec": 4.41,
+   "tok": 211,
+   "ptok": 5955,
+   "code": "import heapq\nfrom collections import Counter\n\ndef func(lists, k):\n    \"\"\"\n    Find the top k integers that occur most frequently across all given lists.\n    \n    Args:\n        lists: A list of lists, each containing sorted and distinct integers.\n        k: The number of top frequent integers to return.\n        \n    Returns:\n        A list of the top k most frequent integers.\n    \"\"\"\n    # Count fr",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 32,
+   "ok": true,
+   "sec": 3.52,
+   "tok": 150,
+   "ptok": 5948,
+   "code": "def max_Prime_Factors(n):\n    if n <= 1:\n        return None\n    largest = None\n    # Divide out all factors of 2\n    while n % 2 == 0:\n        largest = 2\n        n //= 2\n    # Check odd factors from 3 onwards\n    i = 3\n    while i * i <= n:\n        while n % i == 0:\n            largest = i\n            n //= i\n        i += 2\n    # If n is still greater than 1, then it's a prime factor\n    if n > ",
+   "err": null
+  },
+  {
+   "task": 33,
+   "ok": false,
+   "sec": 2.82,
+   "tok": 91,
+   "ptok": 5945,
+   "code": "def decimal_To_Binary(n):\n    if n == 0:\n        return \"0\"\n    bits = []\n    negative = n < 0\n    n = abs(n)\n    while n:\n        bits.append(str(n % 2))\n        n //= 2\n    bits.reverse()\n    result = ''.join(bits)\n    return '-' + result if negative else result",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 34,
+   "ok": false,
+   "sec": 5.58,
+   "tok": 295,
+   "ptok": 5944,
+   "code": "def find_missing(arr):\n    \"\"\"\n    Find the missing number in a sorted array of consecutive integers.\n    Assumes exactly one number is missing from the sequence.\n    \"\"\"\n    if not arr:\n        return None\n    \n    n = len(arr)\n    # Expected sum if no number was missing: sum of first (n+1) numbers starting from arr[0]\n    # But we don't know the start. Instead, use the fact that in a sorted arra",
+   "err": "l last):\n  File \"<string>\", line 31, in <module>\nTypeError: find_missing() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 35,
+   "ok": true,
+   "sec": 2.55,
+   "tok": 59,
+   "ptok": 5942,
+   "code": "def find_rect_num(n):\n    \"\"\"\n    Find the n-th rectangular number.\n    A rectangular number is a product of two consecutive integers: n * (n + 1)\n    \"\"\"\n    return n * (n + 1)",
+   "err": null
+  },
+  {
+   "task": 36,
+   "ok": true,
+   "sec": 5.33,
+   "tok": 306,
+   "ptok": 5951,
+   "code": "def find_Nth_Digit(numerator: int, denominator: int, n: int) -> int:\n    \"\"\"\n    Find the nth digit in the decimal representation of the proper fraction numerator/denominator.\n    \n    Args:\n        numerator: The numerator of the fraction (must be less than denominator for proper fraction)\n        denominator: The denominator of the fraction (must be positive)\n        n: The position of the digit",
+   "err": null
+  },
+  {
+   "task": 37,
+   "ok": true,
+   "sec": 2.96,
+   "tok": 100,
+   "ptok": 5946,
+   "code": "def sort_mixed_list(lst):\n    \"\"\"\n    Sorts a mixed list of integers and strings.\n    Integers are sorted numerically, strings are sorted lexicographically.\n    Integers come before strings in the final sorted list.\n    \"\"\"\n    integers = sorted([x for x in lst if isinstance(x, int)])\n    strings = sorted([x for x in lst if isinstance(x, str)])\n    return integers + strings",
+   "err": null
+  },
+  {
+   "task": 38,
+   "ok": true,
+   "sec": 3.96,
+   "tok": 195,
+   "ptok": 5949,
+   "code": "def div_even_odd(lst):\n    \"\"\"\n    Find the division of the first even number and the first odd number in the list.\n    \n    Args:\n        lst: A list of numbers.\n        \n    Returns:\n        The result of dividing the first even number by the first odd number.\n        Returns None if either the first even or first odd number is not found.\n    \"\"\"\n    first_even = None\n    first_odd = None\n    \n ",
+   "err": null
+  },
+  {
+   "task": 39,
+   "ok": false,
+   "sec": 3.34,
+   "tok": 131,
+   "ptok": 5960,
+   "code": "def rearange_string(s: str) -> bool:\n    from collections import Counter\n    \n    if not s:\n        return True\n    \n    counts = Counter(s)\n    n = len(s)\n    max_freq = max(counts.values())\n    \n    # The most frequent character can be placed in positions 0, 2, 4, ...\n    # The number of such positions is (n + 1) // 2\n    # So we need max_freq <= (n + 1) // 2\n    return max_freq <= (n + 1) // 2",
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "ok": true,
+   "sec": 3.12,
+   "tok": 108,
+   "ptok": 5949,
+   "code": "from collections import Counter\n\ndef freq_element(lst):\n    \"\"\"\n    Find the frequency of elements in a given list of lists.\n    \n    Args:\n        lst: A list of lists containing elements.\n        \n    Returns:\n        A Counter object with frequencies of all elements.\n    \"\"\"\n    # Flatten the list of lists\n    flat_list = [element for sublist in lst for element in sublist]\n    \n    # Count freq",
+   "err": null
+  }
+ ]
+}
