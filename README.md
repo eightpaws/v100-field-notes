@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **171** - 31 positive, 92 mixed, 41 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **172** - 31 positive, 93 mixed, 41 negative, 7 with a measured result but no pass/fail verdict. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -213,6 +213,7 @@ Read this before quoting a number.
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | Card controller: Qwen2.5-VL-3B calls everything good | **Negative.** Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding. |
 | [V100-163](results/V100-163.md) | CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed | **Negative.** A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release. |
 | [V100-166](results/V100-166.md) | Acceptance gate on 200 real fix commits: 0 of 228 patches correct, 30.5 % of real fixes rejected | **Negative.** A gate of ruff, mypy and the repository's own tests accepted 30.3 % of the model's patches and every accepted one was wrong, while rejecting 30.5 % of the real fix commits. |
+| [V100-171-hard](results/V100-171-hard.md) | Russian instruction following on a hard constraint set: 7 configs, 24 tasks, 8 kinds | **Mixed.** Numbers 0.92 and refusals 0.86 are solved by almost everyone, contradictory instructions are noticed by almost no one (0.23); qwen3-30b-a3b lands last at 0.57 with JSON at 0.24. |
 
 ## Follow-ups in progress
 
