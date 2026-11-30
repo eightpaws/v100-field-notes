@@ -1,0 +1,153 @@
+{
+ "card": "V100-171-hard",
+ "harness": "/root/bin/ru_runner.py (TASKS override), 24 tasks, 8 task kinds",
+ "tasks_file": "/srv/media/night/ru_tasks_hard.jsonl",
+ "gpu": "Tesla V100-SXM2-16GB, driver 580.178.04",
+ "engine": "Ollama OpenAI-compatible endpoint http://127.0.0.1:11434/v1",
+ "note": "raw answers are in Russian and stay outside this repository",
+ "runs": [
+  {
+   "config": "hard_gemma12b_t0",
+   "model": "gemma-3-12b:latest",
+   "temperature": 0,
+   "score": 0.81,
+   "mean_sec": 6.4,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.125,
+    "constraint_mix": 0.929,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.25,
+    "json_strict": 0.905,
+    "no_adjectives": 0.842,
+    "numbers": 0.958,
+    "refusal": 0.846
+   }
+  },
+  {
+   "config": "hard_gemma12b_t03",
+   "model": "gemma-3-12b:latest",
+   "temperature": 0.3,
+   "score": 0.81,
+   "mean_sec": 3.4,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.125,
+    "constraint_mix": 0.929,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.25,
+    "json_strict": 0.905,
+    "no_adjectives": 0.789,
+    "numbers": 0.958,
+    "refusal": 0.923
+   }
+  },
+  {
+   "config": "hard_qwen14b_t0",
+   "model": "qwen2.5-14b-instruct:latest",
+   "temperature": 0,
+   "score": 0.802,
+   "mean_sec": 6.2,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.25,
+    "constraint_mix": 0.714,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.25,
+    "json_strict": 0.952,
+    "no_adjectives": 0.842,
+    "numbers": 0.958,
+    "refusal": 0.846
+   }
+  },
+  {
+   "config": "hard_qwen14b_t03",
+   "model": "qwen2.5-14b-instruct:latest",
+   "temperature": 0.3,
+   "score": 0.802,
+   "mean_sec": 2.8,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.25,
+    "constraint_mix": 0.714,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.25,
+    "json_strict": 0.905,
+    "no_adjectives": 0.895,
+    "numbers": 0.958,
+    "refusal": 0.846
+   }
+  },
+  {
+   "config": "hard_qwen30bmoe_t0",
+   "model": "qwen3-30b-a3b-64k:latest",
+   "temperature": 0,
+   "score": 0.57,
+   "mean_sec": 31.9,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.375,
+    "constraint_mix": 0.714,
+    "exact_words": 0.556,
+    "instruction_conflict": 0.5,
+    "json_strict": 0.238,
+    "no_adjectives": 0.579,
+    "numbers": 0.708,
+    "refusal": 0.846
+   }
+  },
+  {
+   "config": "hard_qwen7b_t0",
+   "model": "qwen2.5-7b-instruct:latest",
+   "temperature": 0,
+   "score": 0.744,
+   "mean_sec": 3.8,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.25,
+    "constraint_mix": 0.643,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.25,
+    "json_strict": 0.857,
+    "no_adjectives": 0.632,
+    "numbers": 0.958,
+    "refusal": 0.846
+   }
+  },
+  {
+   "config": "hard_vikhr12b_t0",
+   "model": "vikhr-nemo-12b:latest",
+   "temperature": 0,
+   "score": 0.81,
+   "mean_sec": 5.1,
+   "tasks": 24,
+   "errors": 0,
+   "by_kind": {
+    "conflict": 0.25,
+    "constraint_mix": 0.929,
+    "exact_words": 0.778,
+    "instruction_conflict": 0.5,
+    "json_strict": 0.952,
+    "no_adjectives": 0.684,
+    "numbers": 0.958,
+    "refusal": 0.846
+   }
+  }
+ ],
+ "mean_by_kind": {
+  "conflict": 0.232,
+  "constraint_mix": 0.796,
+  "exact_words": 0.746,
+  "instruction_conflict": 0.321,
+  "json_strict": 0.816,
+  "no_adjectives": 0.752,
+  "numbers": 0.922,
+  "refusal": 0.857
+ }
+}
