@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **183** — 31 positive, 93 mixed,
+Closed experiments: **184** — 31 positive, 93 mixed,
 41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
@@ -121,6 +121,7 @@ Read this before quoting a number.
 | [V100-158](results/V100-158.md) | Abliteration and code quality: two builds of one model at the same size and quant | **Positive.** Abliteration did not cost coding quality and did remove refusals. The base build passed 25 of 40 MBPP tasks (pass@1 0.625) at 32.2 tok/s, the abliterated build of identical size and… |
 | [V100-159](results/V100-159.md) | 19.87 GB Q5_K_M over GGML_RPC: what the second card adds | **Positive.** Full offload of all 65 layers works in every split tried: the server loads, answers, and V100 VRAM goes from 5,821 MiB (most layers on the second card) to 14,841 MiB (most layers on… |
 | [V100-161](results/V100-161.md) | Diff review: 200 real commits, five planted defects each | **Mixed.** The 27B model found 1 178 of 2 000 planted defects at 0.925 precision, with 96 false findings over 400 records. Its recall of 0.589 misses the card's 0.6 criterion by 0.011, and the… |
+| [V100-162](results/V100-162.md) | Do generated tests actually kill mutants? | Valid generated tests are at least as sharp as the reference ones (0.963 against 0.918). The problem is yield, not quality: three suites in ten do not even run on correct code, so a… |
 | [V100-163](results/V100-163.md) | CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed | **Negative.** The model named the exact CWE class once in four fragments (31 of 121) and only 7 of 34 times on the MITRE Top 25 classes, so the card's 0.5 bar is missed by half. The failure is… |
 | [V100-164](results/V100-164.md) | Coder ranking on 200 tasks: 27B, 30B MoE and DeepSeek-Coder-V2-Lite | The 30B MoE coder wins on both accuracy and throughput. The 27B dense model matches a 14B coder while running three times slower on one card, so it has no place in a code loop here. |
 | [V100-166](results/V100-166.md) | Acceptance gate on 200 real fix commits: ruff, mypy, pytest | **Negative.** On 200 real fix commits the model reproduced none of the fixes: 0 of 228 measurable patches matched, 118 patches never applied because the search block did not match the file, and 12… |

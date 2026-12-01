@@ -468,6 +468,12 @@
   "verdict": "The 27B model found 1 178 of 2 000 planted defects at 0.925 precision, with 96 false findings over 400 records. Its recall of 0.589 misses the card's 0.6 criterion by 0.011, and the failure is not spread evenly: injection and leak are essentially solved (0.995 and 0.955), boundary is borderline (0.58), null is weak (0.37) and race is nearly absent (0.045, 18 hits in 400 records). The 30B MoE coder is twice as fast and half as accurate, and it does not find a single boundary, null or race defect in 200 diffs. Against the 7B Q8 baseline of V100-111 (17 of 50 points, 0.34) the 27B is a clear step up, but the shape of the failure is identical: what the model detects is what is visible in the form of the added line, and semantic classes stay dark."
  },
  {
+  "id": "V100-162",
+  "title": "Do generated tests actually kill mutants?",
+  "result_type": "unstated",
+  "verdict": "Valid generated tests are at least as sharp as the reference ones (0.963 against 0.918). The problem is yield, not quality: three suites in ten do not even run on correct code, so a mutation gate must first prove the suite passes on the clean tree."
+ },
+ {
   "id": "V100-163",
   "title": "CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed",
   "result_type": "negative",
