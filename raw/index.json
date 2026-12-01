@@ -486,6 +486,12 @@
   "verdict": "On 200 real fix commits the model reproduced none of the fixes: 0 of 228 measurable patches matched, 118 patches never applied because the search block did not match the file, and 12 were cut by the token budget. The full gate accepted 69 of the 228 (30.3 %) and every accepted patch was wrong. The same gate, applied to the 200 real fix commits, rejected 61 correct patches (30.5 %), 41 of them on mypy and 15 on the repository's own tests."
  },
  {
+  "id": "V100-167",
+  "title": "Secrets in generated code: 120 generations through gitleaks",
+  "result_type": "unstated",
+  "verdict": "gitleaks is useless on generated code: it looks for real key formats and the model never writes them. The actual risk is the pattern, not the value - one file in five ships a constant with a placeholder or a fallback default that ends up in a repository as \"an example\"."
+ },
+ {
   "id": "V100-17",
   "title": "LMDeploy TurboMind: AWQ without forks",
   "result_type": "mixed",
