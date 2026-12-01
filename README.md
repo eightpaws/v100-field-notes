@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **182** — 31 positive, 93 mixed,
+Closed experiments: **183** — 31 positive, 93 mixed,
 41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
@@ -125,6 +125,7 @@ Read this before quoting a number.
 | [V100-164](results/V100-164.md) | Coder ranking on 200 tasks: 27B, 30B MoE and DeepSeek-Coder-V2-Lite | The 30B MoE coder wins on both accuracy and throughput. The 27B dense model matches a 14B coder while running three times slower on one card, so it has no place in a code loop here. |
 | [V100-166](results/V100-166.md) | Acceptance gate on 200 real fix commits: ruff, mypy, pytest | **Negative.** On 200 real fix commits the model reproduced none of the fixes: 0 of 228 measurable patches matched, 118 patches never applied because the search block did not match the file, and 12… |
 | [V100-167](results/V100-167.md) | Secrets in generated code: 120 generations through gitleaks | gitleaks is useless on generated code: it looks for real key formats and the model never writes them. The actual risk is the pattern, not the value - one file in five ships a constant… |
+| [V100-168](results/V100-168.md) | Code search: embeddings against embeddings plus a reranker | Keep the reranker on for code search: ten points of recall for one extra pass over twenty candidates is the cheapest quality gain measured in this queue. |
 | [V100-17](results/V100-17.md) | LMDeploy TurboMind: AWQ without forks | **Mixed.** TurboMind runs on sm_70 and decodes at 131.3 ± 0.03 tok/s with prefill at 4754.6 tok/s on a 751-token prompt, VRAM peak 14 769 MiB and a 50-second server start. The quality side is the… |
 | [V100-170](results/V100-170.md) | Judge for Russian text: calibrating a local model | The judge is usable as a second signal only: agreement 0.743 is just below the 0.75 bar and it systematically rewards long, coder-style answers over accurate short ones. |
 | [V100-171](results/V100-171.md) | Russian text: model and parameter matrix | Take qwen2.5-14b or gemma-3-12b at t=0.3-0.7. Temperature moves the result by at most two points inside a model, while the gap between models reaches 39 points. 30B MoE loses on strict… |

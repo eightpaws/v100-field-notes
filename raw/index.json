@@ -492,6 +492,12 @@
   "verdict": "gitleaks is useless on generated code: it looks for real key formats and the model never writes them. The actual risk is the pattern, not the value - one file in five ships a constant with a placeholder or a fallback default that ends up in a repository as \"an example\"."
  },
  {
+  "id": "V100-168",
+  "title": "Code search: embeddings against embeddings plus a reranker",
+  "result_type": "unstated",
+  "verdict": "Keep the reranker on for code search: ten points of recall for one extra pass over twenty candidates is the cheapest quality gain measured in this queue."
+ },
+ {
   "id": "V100-17",
   "title": "LMDeploy TurboMind: AWQ without forks",
   "result_type": "mixed",
