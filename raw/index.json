@@ -474,6 +474,12 @@
   "verdict": "The model named the exact CWE class once in four fragments (31 of 121) and only 7 of 34 times on the MITRE Top 25 classes, so the card's 0.5 bar is missed by half. The failure is concentrated exactly where it hurts: every XSS, SQL injection, command injection, code injection and path traversal fragment was labelled with something else, and XML external entity (CWE-611) went 0 for 6, the model preferring CWE-913 or CWE-917 each time. Two families are effectively solved - deserialization (4/4) and hard-coded credentials (2/2) - and open redirect, certificate checks and signature verification scored 12 of 13 together, which is consistent with classes that are visible from a single API call or a missing check. Seven fragments were answered `CWE-NONE`, that is, declared safe while carrying a labelled weakness. All 40 identifiers the model produced exist in the MITRE catalogue, so the misses are wrong classes rather than invented ones. Per request cost was 2.19 s; the whole 242-request batch took 531 s of a 16 GB card."
  },
  {
+  "id": "V100-164",
+  "title": "Coder ranking on 200 tasks: 27B, 30B MoE and DeepSeek-Coder-V2-Lite",
+  "result_type": "unstated",
+  "verdict": "The 30B MoE coder wins on both accuracy and throughput. The 27B dense model matches a 14B coder while running three times slower on one card, so it has no place in a code loop here."
+ },
+ {
   "id": "V100-166",
   "title": "Acceptance gate on 200 real fix commits: ruff, mypy, pytest",
   "result_type": "negative",
