@@ -615,7 +615,7 @@
   "id": "V100-184",
   "title": "Final block table: which model for which task",
   "result_type": "unstated",
-  "verdict": "Eight tasks are consolidated into a single table below, following the publication fields. The ceiling on this map is held by SDXL: 4.99s per frame at 1024 resolution with 30 steps and 2/5 precision. The higher class is 2.8-3.1 times more expensive (Klein 4B 13.81s on 4060 Ti, schnell 15.57s) and has worse text quality (1/5). Editing other people's photos only works with the combination: Qwen-Image-Edit 2509 cfg 2.5 sets a background of 253.5-254.2 out of 255, composite by mask returns the product with dE 0.00 and SSIM 0.999 in 31-33 ms. Printing goes through an upscaler: Real-ESRGAN x4plus gives dE 1.96 and sharpness x4.9 in 1.78s, while the hires pass repaints the product (dE 11.49). Can sell SDXL, FLUX schnell, Klein 4B, and Qwen-Edit."
+  "verdict": "Eight tasks are consolidated into a single table at the end of this card. The ceiling on this V100 holds SDXL: 4.99 s per frame at 1024 resolution with 30 steps and 2/5 precision text. The higher class is 2.8-3.1 times more expensive (Klein 4B 13.81 s on 4060 Ti, schnell 15.57 s) and has worse text quality (1/5). Editing someone else's photo only works with the combination: Qwen-Image-Edit 2509 cfg 2.5 sets the background to 253.5-254.2 out of 255, composite by mask returns the product with dE 0.00 and SSIM 0.999 in 31-33 ms. Printing goes through an upscaler: Real-ESRGAN x4plus gives dE 1.96 and sharpness x4.9 in 1.78 s, while the hires pass repaints the product (dE 11.49). Can sell SDXL, FLUX schnell, Klein 4B, and Qwen-Edit."
  },
  {
   "id": "V100-20",
