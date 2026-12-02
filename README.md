@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **191** — 30 positive, 53 mixed,
+Closed experiments: **192** — 30 positive, 53 mixed,
 39 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
@@ -145,6 +145,7 @@ Read this before quoting a number.
 | [V100-181](results/V100-181.md) | FLUX on 16GB: ComfyUI and GGUF instead of fp8 | FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors… |
 | [V100-182](results/V100-182.md) | Printing without SUPIR: refiner and UltraSharp, ΔE per item | Average ΔE passed the product mask threshold, tail did not. 10 frames 640 px, upscale x4 to 2560: Real-ESRGAN x4plus - ΔE 1.96 (p95 4.54, max 36.6), 4x-UltraSharp - 1.54 (p95 3.58, max… |
 | [V100-183](results/V100-183.md) | Product 1:1: composite by mask over edit | Composite preserves item exactly: dE at **0.00** mask and SSIM **0.999-1.000** across all 6 frames, while editing itself gave dE of 13.8-39.2 and SSIM of 0.48-0.51. Takes **31-33 ms**… |
+| [V100-184](results/V100-184.md) | Final block table: which model for which task | Summary of Eight Tasks:** | Task | Model | Reason (Figure) | Source | |---|---|---|---| | Text on Packaging | None taken: SDXL is the best among measured | Precise labels 2/5 for SDXL vs… |
 | [V100-20](results/V100-20.md) | fni8: int8 dp4a for DiT | Rejected along with V100-22: This is the same family of packages fni8 (int8 dp4a for DiT in ComfyUI). The author himself writes that the acceleration was measured on a CMP 100-210 park… |
 | [V100-21](results/V100-21.md) | Tachyon, Ninfer, Lapilli | **Negative.** Tachyon builds for Volta but does not know any of our models, and NInfer waits for its own weight format, so none of the three engines can be benchmarked against patched llama.cpp on… |
 | [V100-22](results/V100-22.md) | FN8 for LLM: int8 dp4a instead of tensor cores | Rejected based on author documentation. fni8 (jajmangold/fni8, ComfyUI-fni8 package) is an int8 dp4a path through CUDA cores designed for cards with **truncated fp16 tensor cores**: CMP… |
