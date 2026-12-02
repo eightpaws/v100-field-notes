@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **189** — 30 positive, 53 mixed,
+Closed experiments: **190** — 30 positive, 53 mixed,
 39 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
@@ -139,6 +139,7 @@ Read this before quoting a number.
 | [V100-176](results/V100-176.md) | Data: CSV cleaning and aggregation written as code | Writing table code works for mechanical filtering and sorting, and breaks where the output format must be guessed: grouping and date reformatting need an example in the prompt. |
 | [V100-177](results/V100-177.md) | Prompt frame: system prompt and few-shot against a bare request | Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all. |
 | [V100-178](results/V100-178.md) | Class above SDXL 16GB: Klein 4B, schnell, Z-Image | Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps… |
+| [V100-179](results/V100-179.md) | Client photo, not generation: edit-models | Qwen-Image-Edit 2509 Q4_K_M (13.07 GB) running on V100 16 GB in ComfyUI 0.47 without offloading: 12,568 MB of weights loaded entirely into the card, a frame of 1024x1024 - **380.9 s on… |
 | [V100-18](results/V100-18.md) | xllama.cpp: Compression of KV instead of q8 | Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA… |
 | [V100-180](results/V100-180.md) | Order specifications: TZ, formats, and acceptance of a set | Package "5 Frames + 7 Slides" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL,… |
 | [V100-181](results/V100-181.md) | FLUX on 16GB: ComfyUI and GGUF instead of fp8 | FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors… |
