@@ -570,6 +570,12 @@
   "verdict": "Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all."
  },
  {
+  "id": "V100-178",
+  "title": "Class above SDXL 16GB: Klein 4B, schnell, Z-Image",
+  "result_type": "unstated",
+  "verdict": "Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps (V100-181), i.e., 3.1 times more expensive than SDXL; Klein 4B on V100 does not scale (diffusers 0.39 vs 0.43, NumPy conflict), measured only on 4060 Ti - 13.81 s at 1024; Z-Image excluded during testing (9.08 s). The criterion \"higher class not more than twice as expensive\" not met, the ceiling on this card remains with SDXL."
+ },
+ {
   "id": "V100-18",
   "title": "xllama.cpp: Compression of KV instead of q8",
   "result_type": "unstated",
