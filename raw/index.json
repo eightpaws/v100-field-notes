@@ -104,8 +104,8 @@
  {
   "id": "V100-06",
   "title": "SUPIR vs Real-ESRGAN in print",
-  "result_type": "mixed",
-  "verdict": "**Verdict.** Real part measured, diffusion stuck in channel."
+  "result_type": "negative",
+  "verdict": "**Verdict.** No: 331 s per frame against 1.76 s for Real-ESRGAN, and neither sharper (19.4 vs 20.7) nor closer in colour (dE 2.04 vs 1.92); print stays on ESRGAN."
  },
  {
   "id": "V100-07",
