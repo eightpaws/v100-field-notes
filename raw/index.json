@@ -618,6 +618,18 @@
   "verdict": "Eight tasks are consolidated into a single table at the end of this card. The ceiling on this V100 holds SDXL: 4.99 s per frame at 1024 resolution with 30 steps and 2/5 precision text. The higher class is 2.8-3.1 times more expensive (Klein 4B 13.81 s on 4060 Ti, schnell 15.57 s) and has worse text quality (1/5). Editing someone else's photo only works with the combination: Qwen-Image-Edit 2509 cfg 2.5 sets the background to 253.5-254.2 out of 255, composite by mask returns the product with dE 0.00 and SSIM 0.999 in 31-33 ms. Printing goes through an upscaler: Real-ESRGAN x4plus gives dE 1.96 and sharpness x4.9 in 1.78 s, while the hires pass repaints the product (dE 11.49). Can sell SDXL, FLUX schnell, Klein 4B, and Qwen-Edit."
  },
  {
+  "id": "V100-185",
+  "title": "Final batch: 8 SKUs of 6 seeds each, SDXL 832x1216",
+  "result_type": "unstated",
+  "verdict": "48 frames in 272.6 seconds, average 5.07 seconds per frame (4.99-5.12, p95 5.11), that's 710 frames per hour at 832x1216; peak VRAM 12,253 MiB, server load 12.0s. No metadata in any file (0 out of 48). OCR: no frames with two or more words and none with 80% confidence or higher; 6 frames yielded one 4-letter false positive on leaf texture (61-74% confidence), 2 of which pass the 70% threshold. Time criterion taken with a 1.4s margin, text - with a note: no readable text, single false words recorded as is."
+ },
+ {
+  "id": "V100-186",
+  "title": "Accurate mask instead of grabCut: BiRefNet on 10 client frames",
+  "result_type": "unstated",
+  "verdict": "BiRefNet on V100 processes a frame in 0.17s compared to 19.46s for grabCut, making it 115 times faster (grabCut: 3.6-38.6s, BiRefNet: 0.13-0.15s). Model loading takes 5.0s. Masks differ: average IoU is 0.623 (ranging from 0.141 on interior 06 to 0.996 on white 00), with BiRefNet having a smaller mask area in all 10 frames (0.071-0.29 vs 0.24-0.42), indicating grabCut captures more background. Ring brightness outside the mask in the composite is almost identical: 246.1 for BiRefNet vs 247.3 for grabCut (whites: 250.4 vs 253.1), making methods indistinguishable by this metric. The distinguishing factor: on white frames 01 and 02, average brightness inside grabCut's mask is 225 and 248 out of 255, indicating background inclusion, while BiRefNet has 173 and 174. SSIM of original and composite for grabCut is higher (0.83-0.999 vs 0.82-0.996) due to retaining more original background, not better accuracy."
+ },
+ {
   "id": "V100-20",
   "title": "fni8: int8 dp4a for DiT",
   "result_type": "unstated",
