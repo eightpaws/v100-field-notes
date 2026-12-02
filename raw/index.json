@@ -606,6 +606,12 @@
   "verdict": "Average ΔE passed the product mask threshold, tail did not. 10 frames 640 px, upscale x4 to 2560: Real-ESRGAN x4plus - ΔE 1.96 (p95 4.54, max 36.6), 4x-UltraSharp - 1.54 (p95 3.58, max 27.5); sharpness on 1:1 crop increased from 3.4 to 16.7 and 14.9, i.e. by 4.9 and 4.4 times at a threshold of 3; time 1.78 and 1.73 s per frame, peak VRAM 9.1 GiB by torch and 14.1 GiB by nvidia-smi, halo immediately behind the contour 2.97 and 2.37 RGB units against 0.57 of LANCZOS."
  },
  {
+  "id": "V100-183",
+  "title": "Product 1:1: composite by mask over edit",
+  "result_type": "unstated",
+  "verdict": "Composite preserves item exactly: dE at **0.00** mask and SSIM **0.999-1.000** across all 6 frames, while editing itself gave dE of 13.8-39.2 and SSIM of 0.48-0.51. Takes **31-33 ms** per frame on top of 380.9 s generation time and doesn't occupy the map. The seam is no coarser than the natural edge: gradient ratio at the boundary to gradient in the body is 2.74-3.89 vs 2.42-3.75 in the original, i.e., from 1.04 to 1.21 times at a threshold of 1.5; no dark halo (strip at the boundary lighter than the item's body - L 160-180 vs 129-139). 20 steps redraw doesn't remove: **611.2 and 608.5 s** per frame (1.6 times more expensive than 12 steps), SSIM at mask 0.476 and 0.503 vs 0.51 on 12 - hypothesis \"steps improve preservation\" rejected. Background is inherited from the model: cfg 2.5 gives edge 253.5-254.2 (white 96-100%), cfg 1.0 - 224-234 (white 0%), therefore for white catalog working pair is 12 steps cfg 2.5 plus composite."
+ },
+ {
   "id": "V100-20",
   "title": "fni8: int8 dp4a for DiT",
   "result_type": "unstated",
