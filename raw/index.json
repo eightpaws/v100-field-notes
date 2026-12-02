@@ -633,7 +633,7 @@
   "id": "V100-187",
   "title": "Klein img2img with mask: background from Klein, product from source",
   "result_type": "unstated",
-  "verdict": "Klein does not preserve: SSIM to source 0.265 on white, -0.081 on interior, 0.377 on flat-lee (recalculation using saved PNG 02.12 19:05 gave the same numbers). White background 599.6 s per frame, edge 247.1 out of 255 - below 253.5-254.2 in Qwen-Edit cfg 2.5; interior 117 s, flat-lee 40 s. Worse than Qwen-Edit (SSIM 0.51 by mask, 380.9 s per frame) in both preservation and whiteness; only wins on flat-lee in time."
+  "verdict": "Klein does not preserve: SSIM to the original 0.265 on white, -0.081 on interior, 0.377 on flat-lee (recalculation using saved PNG 02.12 19:05 gave the same numbers). White background 599.6 s per frame, edge 247.1 out of 255 - below 253.5-254.2 in Qwen-Edit cfg 2.5; interior 117 s, flat-lee 40 s. Worse than Qwen-Edit (SSIM 0.51 by mask, 380.9 s per frame) in both preservation and whiteness; only wins on flat-lee in time."
  },
  {
   "id": "V100-20",
