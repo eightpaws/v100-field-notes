@@ -105,7 +105,7 @@
   "id": "V100-06",
   "title": "SUPIR vs Real-ESRGAN in print",
   "result_type": "negative",
-  "verdict": "**Verdict.** No: 331 s per frame against 1.76 s for Real-ESRGAN, and neither sharper (19.4 vs 20.7) nor closer in colour (dE 2.04 vs 1.92); print stays on ESRGAN."
+  "verdict": "Five frames 640 px upscaled x4 to 2560, 25 diffusion steps; colour measured on the item mask only. | Method | s/frame | peak VRAM, MiB | Sharpness 1:1 | dE on item mask | dE p95 | Halo | |---|---|---|---|---|---|---| | SUPIR v0Q fp16 | 331.3 | 15 385 | 19.4 | 2.04 | 4.74 | 2.58 | | Real-ESRGAN x4plus | 1.76 | 2 722 | 20.7 | 1.92 | 4.63 | 2.84 | | 4x-UltraSharp | 1.81 | 2 722 | 17.9 | 1.57 | 3.81 | 2.33 |"
  },
  {
   "id": "V100-07",
@@ -570,10 +570,28 @@
   "verdict": "Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all."
  },
  {
+  "id": "V100-178",
+  "title": "Class above SDXL 16GB: Klein 4B, schnell, Z-Image",
+  "result_type": "unstated",
+  "verdict": "Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps (V100-181), i.e., 3.1 times more expensive than SDXL; Klein 4B on V100 does not scale (diffusers 0.39 vs 0.43, NumPy conflict), measured only on 4060 Ti - 13.81 s at 1024; Z-Image excluded during testing (9.08 s). The criterion \"higher class not more than twice as expensive\" not met, the ceiling on this card remains with SDXL."
+ },
+ {
   "id": "V100-18",
   "title": "xllama.cpp: Compression of KV instead of q8",
   "result_type": "unstated",
   "verdict": "Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA 12.9.41, model Qwen2.5-Coder-14B Q4_K_M, `-ngl 99 -fa 1`, one slot. Initial short tests (pp256/tg64): | KV Type | Prefill | Decode | |---|---|---| | f16 | 1183 | 68.1 | | turbo3 | 1098 | 51.3 | | planar3 | 894 | 47.5 | | iso3 | 654 | 44.1 | Compression is 20-45% speed on short prompt. Further, the main point visible only on real long prompt (12k tokens): | Configuration | VRAM | Prefill | Decode | |---|---|---|---| | f16, 32k | 15.3 GB | **8446 ms** (1426 tok/s) | 52.0 | | planar3, 64k | 11.6 GB | **63936 ms** (188 tok/s) | 33.9 | So planar3 saves 3.7 GB and allows increasing context from 32k to 64k, but decoding prompt becomes **7.6x slower** - minute for 12k tokens vs 8.4 seconds. For docsearch and RAG this config is unsuitable: 60k tokens prefill will take minutes. Additionally: f16 on 64k doesn't start (segfault on load), so \"64k on 16GB\" is possible only with compressed KV - but paying for it with minutes of waiting. Quality: model didn't respond meaningfully on 12k prompt (\"?????????\"), trained on 32k, server warned `n_ctx_seq (65536) > n_ctx_train (32768)`. No RoPE scaling, can't go beyond 32k. Conclusion: rejected in current form. Compressed KV idea is correct for memory, but on V100 dequantization in kernels eats all prefetch win. Recheck makes sense when upstream llama.cpp implements Hadamard rotation KV (PR #21038 and kernels #23615) - there dequant in matmul, not separate pass. Artifacts: `/srv/media/night/v100_18_server.log` (planar3), `/srv/media/night/v100_18_f16.log` (f16 32k)."
+ },
+ {
+  "id": "V100-180",
+  "title": "Order specifications: TZ, formats, and acceptance of a set",
+  "result_type": "unstated",
+  "verdict": "Package \"5 Frames + 7 Slides\" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL, VRAM peak 13,363 MiB. Platform checklist: 12/12; aspect ratio 3:4 and exactly 900x1200, PNG files 41-1056 KB with a limit of 10 MB, 12 files with a limit of 30, cover on white 255.0 ± 0.0, product 50.9% of frame, no tEXt/iTXt/zTXt/eXIf in any file, slide text contrast 12.8:1, OCR found no words on 5/5 frames (no pseudo-text: flowers without packaging)."
+ },
+ {
+  "id": "V100-181",
+  "title": "FLUX on 16GB: ComfyUI and GGUF instead of fp8",
+  "result_type": "unstated",
+  "verdict": "FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors in the log). 1024x1024, 12 commercial prompts: **4 steps - 15.57 s/frame** (13.81-16.10), peak VRAM **13,649 MiB**; **12 steps - 28.86 s** (27.13-29.56), at 12 steps normal decode goes into OOM and tile decode is enabled. Step price 1.65 s, fixed part (T5+CLIP+VAE) around 9 s, so 4 steps - reasonable limit. Criterion 'frame not longer than 15 s' not met by 0.57 s; VRAM normal. Compared to SDXL on the same card (4.99 s, 30 steps, V100-178) FLUX is 3.1 times more time-consuming. Sharpness by Laplace on the same 12 prompts: FLUX 11.47 (4.41-22.41), SDXL 11.85 (9.21-16.48). Labels on 5 prompts with text on packaging: OCR gave exact match in FLUX 1/5, in SDXL 2/5 (in FLUX 'PEAONY' instead of 'PEONY', in SDXL 'GARDE' instead of 'GARDEN') - criterion 'readable in 4 out of 5 cases' not met."
  },
  {
   "id": "V100-182",

@@ -4,8 +4,8 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **186** — 30 positive, 54 mixed,
-38 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **189** — 30 positive, 53 mixed,
+39 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -60,7 +60,7 @@ Read this before quoting a number.
 | [V100-03](results/V100-03.md) | Importance matrix for Q4_K on a Russian corpus | **Mixed.** Held-out perplexity is consistently 0.57-0.64 % lower with the matrix (mean −0.61 %, Δ −0.107), and the direction holds on all three slices. The file sizes are identical to within 192… |
 | [V100-04](results/V100-04.md) | VLM as a card defect controller | Qwen2.5-VL-3B-Instruct (fp16, `device_map=cuda`) on 24 generated cards 640x640 produced **24 out of 24 "good"**, **1.8 sec per image** (45.4 sec per batch), peak VRAM **7,634 MiB**.… |
 | [V100-05](results/V100-05.md) | IC-Light relighting: the product colour moves by 24-37 dE | **Negative.** | Metric | Value | Unit | |---|---|---| | pairs with a coloured scene | 30 | pairs | | dE mean, coloured scenes | 37.5 | dE76 | | dE max, coloured scenes | 65.9 | dE76 | | dE mean,… |
-| [V100-06](results/V100-06.md) | SUPIR vs Real-ESRGAN in print | **Negative.** No: 331 s per frame against 1.76 s for Real-ESRGAN, and neither sharper (19.4 vs 20.7) nor closer in color (dE 2.04 vs 1.92); print stays on ESRGAN. |
+| [V100-06](results/V100-06.md) | SUPIR vs Real-ESRGAN in print | **Negative.** Five frames 640 px upscaled x4 to 2560, 25 diffusion steps; colour measured on the item mask only. | Method | s/frame | peak VRAM, MiB | Sharpness 1:1 | dE on item mask | dE p95 | Halo |… |
 | [V100-07](results/V100-07.md) | Chatterbox Multilingual on a V100: expressiveness for free, 40-second ceiling | **Mixed.** Mixed: Chatterbox Multilingual speaks Russian intelligibly (WER 2-11 % on a 92-word paragraph, 0 % on a short phrase), carries emotion through `exaggeration`, and clones the reference… |
 | [V100-08](results/V100-08.md) | Text-to-SFX on a V100: Stable Audio Open vs the open alternative | **Mixed.** Mixed: text-to-SFX on this card is real and cheap (one second of audio per 0.93 s, 2.9 GB VRAM, so a whole video's ambience layer costs seconds), but AudioLDM2 tops out at **16 kHz… |
 | [V100-09](results/V100-09.md) | 360° Product: Photogrammetry or Splines | **Mixed.** | Configuration | Gaussians | ms/iteration | iterations/s | VRAM peak, MiB | |---|---|---|---|---| | 480x640, kernels built in this run | 200 000 | 7.0 | 143 | 98 | | 480x640, kernels… |
@@ -138,7 +138,10 @@ Read this before quoting a number.
 | [V100-175](results/V100-175.md) | Data: extracting Russian document fields into a strict schema | Solved at 12B: extraction into a fixed schema needs no bigger model, and 1000 of 1000 documents came out both valid and exact. |
 | [V100-176](results/V100-176.md) | Data: CSV cleaning and aggregation written as code | Writing table code works for mechanical filtering and sorting, and breaks where the output format must be guessed: grouping and date reformatting need an example in the prompt. |
 | [V100-177](results/V100-177.md) | Prompt frame: system prompt and few-shot against a bare request | Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all. |
+| [V100-178](results/V100-178.md) | Class above SDXL 16GB: Klein 4B, schnell, Z-Image | Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps… |
 | [V100-18](results/V100-18.md) | xllama.cpp: Compression of KV instead of q8 | Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA… |
+| [V100-180](results/V100-180.md) | Order specifications: TZ, formats, and acceptance of a set | Package "5 Frames + 7 Slides" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL,… |
+| [V100-181](results/V100-181.md) | FLUX on 16GB: ComfyUI and GGUF instead of fp8 | FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors… |
 | [V100-182](results/V100-182.md) | Printing without SUPIR: refiner and UltraSharp, ΔE per item | Average ΔE passed the product mask threshold, tail did not. 10 frames 640 px, upscale x4 to 2560: Real-ESRGAN x4plus - ΔE 1.96 (p95 4.54, max 36.6), 4x-UltraSharp - 1.54 (p95 3.58, max… |
 | [V100-20](results/V100-20.md) | fni8: int8 dp4a for DiT | Rejected along with V100-22: This is the same family of packages fni8 (int8 dp4a for DiT in ComfyUI). The author himself writes that the acceleration was measured on a CMP 100-210 park… |
 | [V100-21](results/V100-21.md) | Tachyon, Ninfer, Lapilli | **Negative.** Tachyon builds for Volta but does not know any of our models, and NInfer waits for its own weight format, so none of the three engines can be benchmarked against patched llama.cpp on… |
