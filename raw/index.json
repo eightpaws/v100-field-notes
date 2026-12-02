@@ -582,6 +582,12 @@
   "verdict": "Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA 12.9.41, model Qwen2.5-Coder-14B Q4_K_M, `-ngl 99 -fa 1`, one slot. Initial short tests (pp256/tg64): | KV Type | Prefill | Decode | |---|---|---| | f16 | 1183 | 68.1 | | turbo3 | 1098 | 51.3 | | planar3 | 894 | 47.5 | | iso3 | 654 | 44.1 | Compression is 20-45% speed on short prompt. Further, the main point visible only on real long prompt (12k tokens): | Configuration | VRAM | Prefill | Decode | |---|---|---|---| | f16, 32k | 15.3 GB | **8446 ms** (1426 tok/s) | 52.0 | | planar3, 64k | 11.6 GB | **63936 ms** (188 tok/s) | 33.9 | So planar3 saves 3.7 GB and allows increasing context from 32k to 64k, but decoding prompt becomes **7.6x slower** - minute for 12k tokens vs 8.4 seconds. For docsearch and RAG this config is unsuitable: 60k tokens prefill will take minutes. Additionally: f16 on 64k doesn't start (segfault on load), so \"64k on 16GB\" is possible only with compressed KV - but paying for it with minutes of waiting. Quality: model didn't respond meaningfully on 12k prompt (\"?????????\"), trained on 32k, server warned `n_ctx_seq (65536) > n_ctx_train (32768)`. No RoPE scaling, can't go beyond 32k. Conclusion: rejected in current form. Compressed KV idea is correct for memory, but on V100 dequantization in kernels eats all prefetch win. Recheck makes sense when upstream llama.cpp implements Hadamard rotation KV (PR #21038 and kernels #23615) - there dequant in matmul, not separate pass. Artifacts: `/srv/media/night/v100_18_server.log` (planar3), `/srv/media/night/v100_18_f16.log` (f16 32k)."
  },
  {
+  "id": "V100-180",
+  "title": "Order specifications: TZ, formats, and acceptance of a set",
+  "result_type": "unstated",
+  "verdict": "Package \"5 Frames + 7 Slides\" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL, VRAM peak 13,363 MiB. Platform checklist: 12/12; aspect ratio 3:4 and exactly 900x1200, PNG files 41-1056 KB with a limit of 10 MB, 12 files with a limit of 30, cover on white 255.0 ± 0.0, product 50.9% of frame, no tEXt/iTXt/zTXt/eXIf in any file, slide text contrast 12.8:1, OCR found no words on 5/5 frames (no pseudo-text: flowers without packaging)."
+ },
+ {
   "id": "V100-181",
   "title": "FLUX on 16GB: ComfyUI and GGUF instead of fp8",
   "result_type": "unstated",
