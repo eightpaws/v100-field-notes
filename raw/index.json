@@ -630,6 +630,12 @@
   "verdict": "BiRefNet on V100 processes a frame in 0.17s compared to 19.46s for grabCut, making it 115 times faster (grabCut: 3.6-38.6s, BiRefNet: 0.13-0.15s). Model loading takes 5.0s. Masks differ: average IoU is 0.623 (ranging from 0.141 on interior 06 to 0.996 on white 00), with BiRefNet having a smaller mask area in all 10 frames (0.071-0.29 vs 0.24-0.42), indicating grabCut captures more background. Ring brightness outside the mask in the composite is almost identical: 246.1 for BiRefNet vs 247.3 for grabCut (whites: 250.4 vs 253.1), making methods indistinguishable by this metric. The distinguishing factor: on white frames 01 and 02, average brightness inside grabCut's mask is 225 and 248 out of 255, indicating background inclusion, while BiRefNet has 173 and 174. SSIM of original and composite for grabCut is higher (0.83-0.999 vs 0.82-0.996) due to retaining more original background, not better accuracy."
  },
  {
+  "id": "V100-187",
+  "title": "Klein img2img with mask: background from Klein, product from source",
+  "result_type": "unstated",
+  "verdict": "Klein does not preserve: SSIM to source 0.265 on white, -0.081 on interior, 0.377 on flat-lee (recalculation using saved PNG 02.12 19:05 gave the same numbers). White background 599.6 s per frame, edge 247.1 out of 255 - below 253.5-254.2 in Qwen-Edit cfg 2.5; interior 117 s, flat-lee 40 s. Worse than Qwen-Edit (SSIM 0.51 by mask, 380.9 s per frame) in both preservation and whiteness; only wins on flat-lee in time."
+ },
+ {
   "id": "V100-20",
   "title": "fni8: int8 dp4a for DiT",
   "result_type": "unstated",
