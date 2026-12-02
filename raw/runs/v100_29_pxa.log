@@ -636,7 +636,7 @@ INFO [   launch_slot_with_task] slot is processing task | tid="138242628673536" 
 Common part does not match fully
 cache : assistant
 <think>
-We need answer in Russian likely. User asks: "Напиши функцию на Python: считает сумму по колонке amount из CSV
+We need answer in Russian likely. User asks: "Napishi funktsiyu na Python: schitaet summu po kolonke amount iz CSV
 prompt: assistant
 <think>
 
@@ -686,11 +686,11 @@ INFO [   launch_slot_with_task] slot is processing task | tid="138242628673536" 
 Common part does not match fully
 cache : 
 <|im_start|>user
-Напиши функцию на Python: считает сумму по колонке amount из CSV, пропускает битые строки.<|im_end|>
+Napishi funktsiyu na Python: schitaet summu po kolonke amount iz CSV, propuskaet bitye stroki.<|im_end|>
 <|im_start|>
 prompt: 
 <|im_start|>user
-Скажи одним словом: столица Франции?<|im_end|>
+Skazhi odnim slovom: stolitsa Frantsii?<|im_end|>
 <|im_start|>assistant
 <think>
 
@@ -752,13 +752,13 @@ INFO [   launch_slot_with_task] slot is processing task | tid="138242628673536" 
 Common part does not match fully
 cache : 
 <|im_start|>user
-Скажи одним словом: столица Франции?<|im_end|>
+Skazhi odnim slovom: stolitsa Frantsii?<|im_end|>
 <|im_start|>assistant
 <think>
-We need to respond to user: "С
+We need to respond to user: "S
 prompt: 
 <|im_start|>user
-Напиши функцию на Python: читает CSV, считает сумму по колонке amount, пропускает битые строки и пуст
+Napishi funktsiyu na Python: chitaet CSV, schitaet summu po kolonke amount, propuskaet bitye stroki i pust
 slot apply_checkp: id  0 | task 131 | n_past = 45, slot.prompt.tokens.size() = 122, seq_id = 0, pos_min = 121, state_pos = 121
 slot apply_checkp: id  0 | task 131 | forcing full prompt re-processing due to lack of cache data (likely due to SWA, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
 slot apply_checkp: id  0 | task 131 | erased invalidated context checkpoint (pos_min = 121, pos_max = 121, size = 149.628 MiB)
