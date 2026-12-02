@@ -576,6 +576,12 @@
   "verdict": "Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps (V100-181), i.e., 3.1 times more expensive than SDXL; Klein 4B on V100 does not scale (diffusers 0.39 vs 0.43, NumPy conflict), measured only on 4060 Ti - 13.81 s at 1024; Z-Image excluded during testing (9.08 s). The criterion \"higher class not more than twice as expensive\" not met, the ceiling on this card remains with SDXL."
  },
  {
+  "id": "V100-179",
+  "title": "Client photo, not generation: edit-models",
+  "result_type": "unstated",
+  "verdict": "Qwen-Image-Edit 2509 Q4_K_M (13.07 GB) running on V100 16 GB in ComfyUI 0.47 without offloading: 12,568 MB of weights loaded entirely into the card, a frame of 1024x1024 - **380.9 s on average** (379.7-385.6) at 12 steps, that is 28.7 s per step, peak VRAM **15,789 MiB**. Background sets: on a white scene edges 253.5-254.2 out of 255 in 4 frames out of 4, rearranges interior and flat lay. The product is redrawn: SSIM by mask 0.30-0.71 (average **0.51** at threshold 0.85), dE by mask 13.7-45.2 (average **32.7**, p95 62-80). The \"7 out of 10 without editing\" criterion by SSIM is not met; local VLM qwen2.5vl:7b found 12 pairs out of 12 to be acceptable, but in its descriptions \"flowers added\" and \"packaging changed\", it is not suitable for acceptance."
+ },
+ {
   "id": "V100-18",
   "title": "xllama.cpp: Compression of KV instead of q8",
   "result_type": "unstated",
