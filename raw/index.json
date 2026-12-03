@@ -572,14 +572,14 @@
  {
   "id": "V100-178",
   "title": "Class above SDXL 16GB: Klein 4B, schnell, Z-Image",
-  "result_type": "unstated",
-  "verdict": "Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps (V100-181), i.e., 3.1 times more expensive than SDXL; Klein 4B on V100 does not scale (diffusers 0.39 vs 0.43, NumPy conflict), measured only on 4060 Ti - 13.81 s at 1024; Z-Image excluded during testing (9.08 s). The criterion \"higher class not more than twice as expensive\" not met, the ceiling on this card remains with SDXL."
+  "result_type": "mixed",
+  "verdict": "Mixed. The class above SDXL costs 2.8-3.1x more per frame and reads packaging labels worse, so SDXL stays the throughput ceiling on this card."
  },
  {
   "id": "V100-179",
   "title": "Client photo, not generation: edit-models",
-  "result_type": "unstated",
-  "verdict": "Qwen-Image-Edit 2509 Q4_K_M (13.07 GB) running on V100 16 GB in ComfyUI 0.47 without offloading: 12,568 MB of weights loaded entirely into the card, a frame of 1024x1024 - **380.9 s on average** (379.7-385.6) at 12 steps, that is 28.7 s per step, peak VRAM **15,789 MiB**. Background sets: on a white scene edges 253.5-254.2 out of 255 in 4 frames out of 4, rearranges interior and flat lay. The product is redrawn: SSIM by mask 0.30-0.71 (average **0.51** at threshold 0.85), dE by mask 13.7-45.2 (average **32.7**, p95 62-80). The \"7 out of 10 without editing\" criterion by SSIM is not met; local VLM qwen2.5vl:7b found 12 pairs out of 12 to be acceptable, but in its descriptions \"flowers added\" and \"packaging changed\", it is not suitable for acceptance."
+  "result_type": "negative",
+  "verdict": "Negative. Qwen-Image-Edit whitens the background to 253-255 out of 255 but repaints the product (SSIM 0.51 against a 0.85 threshold), so it cannot serve as a product-preserving editor on its own."
  },
  {
   "id": "V100-18",
@@ -590,50 +590,50 @@
  {
   "id": "V100-180",
   "title": "Order specifications: TZ, formats, and acceptance of a set",
-  "result_type": "unstated",
-  "verdict": "Package \"5 Frames + 7 Slides\" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL, VRAM peak 13,363 MiB. Platform checklist: 12/12; aspect ratio 3:4 and exactly 900x1200, PNG files 41-1056 KB with a limit of 10 MB, 12 files with a limit of 30, cover on white 255.0 ± 0.0, product 50.9% of frame, no tEXt/iTXt/zTXt/eXIf in any file, slide text contrast 12.8:1, OCR found no words on 5/5 frames (no pseudo-text: flowers without packaging)."
+  "result_type": "positive",
+  "verdict": "Positive. A five-frame plus seven-slide marketplace set is produced in 92 s and passes all 12 platform checks once the cover is cut by mask."
  },
  {
   "id": "V100-181",
   "title": "FLUX on 16GB: ComfyUI and GGUF instead of fp8",
-  "result_type": "unstated",
-  "verdict": "FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors in the log). 1024x1024, 12 commercial prompts: **4 steps - 15.57 s/frame** (13.81-16.10), peak VRAM **13,649 MiB**; **12 steps - 28.86 s** (27.13-29.56), at 12 steps normal decode goes into OOM and tile decode is enabled. Step price 1.65 s, fixed part (T5+CLIP+VAE) around 9 s, so 4 steps - reasonable limit. Criterion 'frame not longer than 15 s' not met by 0.57 s; VRAM normal. Compared to SDXL on the same card (4.99 s, 30 steps, V100-178) FLUX is 3.1 times more time-consuming. Sharpness by Laplace on the same 12 prompts: FLUX 11.47 (4.41-22.41), SDXL 11.85 (9.21-16.48). Labels on 5 prompts with text on packaging: OCR gave exact match in FLUX 1/5, in SDXL 2/5 (in FLUX 'PEAONY' instead of 'PEONY', in SDXL 'GARDE' instead of 'GARDEN') - criterion 'readable in 4 out of 5 cases' not met."
+  "result_type": "negative",
+  "verdict": "Negative. FLUX.1-schnell Q4 runs at 15.57 s per frame on the V100, 3.1x slower than SDXL, with worse label legibility (1/5 against 2/5), so it is not taken into the pipeline."
  },
  {
   "id": "V100-182",
   "title": "Printing without SUPIR: refiner and UltraSharp, ΔE per item",
-  "result_type": "unstated",
-  "verdict": "Average ΔE passed the product mask threshold, tail did not. 10 frames 640 px, upscale x4 to 2560: Real-ESRGAN x4plus - ΔE 1.96 (p95 4.54, max 36.6), 4x-UltraSharp - 1.54 (p95 3.58, max 27.5); sharpness on 1:1 crop increased from 3.4 to 16.7 and 14.9, i.e. by 4.9 and 4.4 times at a threshold of 3; time 1.78 and 1.73 s per frame, peak VRAM 9.1 GiB by torch and 14.1 GiB by nvidia-smi, halo immediately behind the contour 2.97 and 2.37 RGB units against 0.57 of LANCZOS."
+  "result_type": "positive",
+  "verdict": "Positive. Real-ESRGAN x4plus holds dE 1.96 on the product mask with a 4.9x sharpness gain in 1.78 s, so print upscaling needs no diffusion model."
  },
  {
   "id": "V100-183",
   "title": "Product 1:1: composite by mask over edit",
-  "result_type": "unstated",
-  "verdict": "Composite preserves item exactly: dE at **0.00** mask and SSIM **0.999-1.000** across all 6 frames, while editing itself gave dE of 13.8-39.2 and SSIM of 0.48-0.51. Takes **31-33 ms** per frame on top of 380.9 s generation time and doesn't occupy the map. The seam is no coarser than the natural edge: gradient ratio at the boundary to gradient in the body is 2.74-3.89 vs 2.42-3.75 in the original, i.e., from 1.04 to 1.21 times at a threshold of 1.5; no dark halo (strip at the boundary lighter than the item's body - L 160-180 vs 129-139). 20 steps redraw doesn't remove: **611.2 and 608.5 s** per frame (1.6 times more expensive than 12 steps), SSIM at mask 0.476 and 0.503 vs 0.51 on 12 - hypothesis \"steps improve preservation\" rejected. Background is inherited from the model: cfg 2.5 gives edge 253.5-254.2 (white 96-100%), cfg 1.0 - 224-234 (white 0%), therefore for white catalog working pair is 12 steps cfg 2.5 plus composite."
+  "result_type": "positive",
+  "verdict": "Positive. Compositing the product from the original photo through a mask returns dE 0.00 and SSIM 0.999-1.000 on top of the edit for 31-33 ms, which removes the repaint defect by construction."
  },
  {
   "id": "V100-184",
   "title": "Final block table: which model for which task",
   "result_type": "unstated",
-  "verdict": "Eight tasks are consolidated into a single table at the end of this card. The ceiling on this V100 holds SDXL: 4.99 s per frame at 1024 resolution with 30 steps and 2/5 precision text. The higher class is 2.8-3.1 times more expensive (Klein 4B 13.81 s on 4060 Ti, schnell 15.57 s) and has worse text quality (1/5). Editing someone else's photo only works with the combination: Qwen-Image-Edit 2509 cfg 2.5 sets the background to 253.5-254.2 out of 255, composite by mask returns the product with dE 0.00 and SSIM 0.999 in 31-33 ms. Printing goes through an upscaler: Real-ESRGAN x4plus gives dE 1.96 and sharpness x4.9 in 1.78 s, while the hires pass repaints the product (dE 11.49). Can sell SDXL, FLUX schnell, Klein 4B, and Qwen-Edit."
+  "verdict": "Unstated. Summary card across eight tasks: every row cites a measured card and no new run was executed."
  },
  {
   "id": "V100-185",
   "title": "Final batch: 8 SKUs of 6 seeds each, SDXL 832x1216",
-  "result_type": "unstated",
-  "verdict": "48 frames in 272.6 seconds, average 5.07 seconds per frame (4.99-5.12, p95 5.11), that's 710 frames per hour at 832x1216; peak VRAM 12,253 MiB, server load 12.0s. No metadata in any file (0 out of 48). OCR: no frames with two or more words and none with 80% confidence or higher; 6 frames yielded one 4-letter false positive on leaf texture (61-74% confidence), 2 of which pass the 70% threshold. Time criterion taken with a 1.4s margin, text - with a note: no readable text, single false words recorded as is."
+  "result_type": "positive",
+  "verdict": "Positive. 48 frames at 832x1216 take 272.6 s (5.07 s each, 710 cards per hour) with no metadata and no readable label text."
  },
  {
   "id": "V100-186",
   "title": "Accurate mask instead of grabCut: BiRefNet on 10 client frames",
-  "result_type": "unstated",
-  "verdict": "BiRefNet on V100 processes a frame in 0.17s compared to 19.46s for grabCut, making it 115 times faster (grabCut: 3.6-38.6s, BiRefNet: 0.13-0.15s). Model loading takes 5.0s. Masks differ: average IoU is 0.623 (ranging from 0.141 on interior 06 to 0.996 on white 00), with BiRefNet having a smaller mask area in all 10 frames (0.071-0.29 vs 0.24-0.42), indicating grabCut captures more background. Ring brightness outside the mask in the composite is almost identical: 246.1 for BiRefNet vs 247.3 for grabCut (whites: 250.4 vs 253.1), making methods indistinguishable by this metric. The distinguishing factor: on white frames 01 and 02, average brightness inside grabCut's mask is 225 and 248 out of 255, indicating background inclusion, while BiRefNet has 173 and 174. SSIM of original and composite for grabCut is higher (0.83-0.999 vs 0.82-0.996) due to retaining more original background, not better accuracy."
+  "result_type": "mixed",
+  "verdict": "Mixed. BiRefNet masks 115x faster than grabCut (0.17 s against 19.46 s) but covers less (IoU 0.62); fringe quality is equal and grabCut pulls background inward on white frames."
  },
  {
   "id": "V100-187",
   "title": "Klein img2img with mask: background from Klein, product from source",
-  "result_type": "unstated",
-  "verdict": "Klein does not preserve: SSIM to the original 0.265 on white, -0.081 on interior, 0.377 on flat-lee (recalculation using saved PNG 02.12 19:05 gave the same numbers). White background 599.6 s per frame, edge 247.1 out of 255 - below 253.5-254.2 in Qwen-Edit cfg 2.5; interior 117 s, flat-lee 40 s. Worse than Qwen-Edit (SSIM 0.51 by mask, 380.9 s per frame) in both preservation and whiteness; only wins on flat-lee in time."
+  "result_type": "negative",
+  "verdict": "Negative. Klein img2img does not preserve the product (SSIM 0.265 / -0.081 / 0.377) and its white reaches 247 against 253-254 for Qwen-Edit."
  },
  {
   "id": "V100-20",

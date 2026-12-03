@@ -1,0 +1,24 @@
+{
+ "card": "V100-186",
+ "log_lines": 19,
+ "log_sha256": "ce671046b73f44c264ff4a86eceb41d5b222163109c2b77932d0725117b78b92",
+ "log_path": "/root/runs/V100-186/run.log",
+ "note": "Full log stays on the rig; the excerpt below is the ASCII part of it.",
+ "excerpt": [
+  "device: cuda",
+  "",
+  "Loading weights:   0%|          | 0/754 [00:00<?, ?it/s]",
+  "model loaded 5.0 s",
+  "{\"file\": \"00_white.png\", \"grabcut_s\": 3.57, \"birefnet_s\": 0.45, \"iou\": 0.9963, \"grab_frac\": 0.29, \"biref_frac\": 0.29, \"ring_dark_grab\": 244.86, \"ring_dark_biref\": 236.49, \"inner_grab\": 179.78, \"inner_biref\": 179.23}",
+  "{\"file\": \"01_white.png\", \"grabcut_s\": 4.04, \"birefnet_s\": 0.13, \"iou\": 0.7795, \"grab_frac\": 0.3, \"biref_frac\": 0.233, \"ring_dark_grab\": 253.25, \"ring_dark_biref\": 222.64, \"inner_grab\": 225.07, \"inner_biref\": 172.74}",
+  "{\"file\": \"02_white.png\", \"grabcut_s\": 4.42, \"birefnet_s\": 0.13, \"iou\": 0.6394, \"grab_frac\": 0.247, \"biref_frac\": 0.158, \"ring_dark_grab\": 253.99, \"ring_dark_biref\": 232.95, \"inner_grab\": 247.76, \"inner_biref\": 173.9}",
+  "{\"file\": \"03_white.png\", \"grabcut_s\": 25.7, \"birefnet_s\": 0.14, \"iou\": 0.8772, \"grab_frac\": 0.24, \"biref_frac\": 0.212, \"ring_dark_grab\": 240.06, \"ring_dark_biref\": 238.68, \"inner_grab\": 217.03, \"inner_biref\": 207.33}",
+  "{\"file\": \"04_interior.png\", \"grabcut_s\": 38.57, \"birefnet_s\": 0.14, \"iou\": 0.1875, \"grab_frac\": 0.417, \"biref_frac\": 0.079, \"ring_dark_grab\": 161.66, \"ring_dark_biref\": 160.19, \"inner_grab\": 176.22, \"inner_biref\": 137.27}",
+  "{\"file\": \"05_interior.png\", \"grabcut_s\": 18.82, \"birefnet_s\": 0.14, \"iou\": 0.4996, \"grab_frac\": 0.301, \"biref_frac\": 0.156, \"ring_dark_grab\": 168.55, \"ring_dark_biref\": 201.26, \"inner_grab\": 181.89, \"inner_biref\": 195.49}",
+  "{\"file\": \"06_interior.png\", \"grabcut_s\": 16.61, \"birefnet_s\": 0.14, \"iou\": 0.1406, \"grab_frac\": 0.395, \"biref_frac\": 0.071, \"ring_dark_grab\": 167.86, \"ring_dark_biref\": 188.28, \"inner_grab\": 145.42, \"inner_biref\": 156.33}",
+  "{\"file\": \"07_flatlay.png\", \"grabcut_s\": 15.87, \"birefnet_s\": 0.13, \"iou\": 0.7736, \"grab_frac\": 0.239, \"biref_frac\": 0.185, \"ring_dark_grab\": 214.98, \"ring_dark_biref\": 191.42, \"inner_grab\": 193.28, \"inner_biref\": 162.44}",
+  "{\"file\": \"08_flatlay.png\", \"grabcut_s\": 31.23, \"birefnet_s\": 0.15, \"iou\": 0.7804, \"grab_frac\": 0.347, \"biref_frac\": 0.271, \"ring_dark_grab\": 208.83, \"ring_dark_biref\": 183.8, \"inner_grab\": 178.67, \"inner_biref\": 139.85}",
+  "{\"file\": \"09_flatlay.png\", \"grabcut_s\": 35.8, \"birefnet_s\": 0.14, \"iou\": 0.5574, \"grab_frac\": 0.35, \"biref_frac\": 0.195, \"ring_dark_grab\": 223.4, \"ring_dark_biref\": 193.27, \"inner_grab\": 206.92, \"inner_biref\": 158.32}",
+  "SUMMARY {\"card\": \"V100-186\", \"what\": \"precise mask: BiRefNet vs grabCut on 10 client frames\", \"device\": \"cuda\", \"model_load_s\": 5.0, \"n\": 10, \"avg_iou\": 0.623, \"avg_biref_s\": 0.169, \"avg_grab_s\": 19.463, \"avg_ring_dark_biref\": 204.898, \"avg_ring_dark_grab\": 213.744, \"avg_inner_biref\": 168.29, \"avg_inner_grab\": 195.204, \"torch\": \"2.10.0+cu128\"}"
+ ]
+}
