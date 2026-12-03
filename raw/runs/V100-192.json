@@ -1,0 +1,94 @@
+{
+ "card": "V100-192",
+ "model": "FLUX.2-klein-4B",
+ "steps": 4,
+ "size": 1024,
+ "frames": 10,
+ "sec_mean": 19.26,
+ "sec_min": 16.7,
+ "sec_max": 29.0,
+ "border_mean": 254.0,
+ "border_min": 251.4,
+ "rows": [
+  {
+   "idx": 0,
+   "sec": 29.0,
+   "border_edit": 254.0,
+   "border_comp": 254.0,
+   "mask_frac": 0.306,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 1,
+   "sec": 20.0,
+   "border_edit": 254.6,
+   "border_comp": 254.6,
+   "mask_frac": 0.279,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 2,
+   "sec": 18.9,
+   "border_edit": 253.6,
+   "border_comp": 253.6,
+   "mask_frac": 0.294,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 3,
+   "sec": 18.9,
+   "border_edit": 254.1,
+   "border_comp": 254.1,
+   "mask_frac": 0.443,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 4,
+   "sec": 18.2,
+   "border_edit": 254.6,
+   "border_comp": 254.6,
+   "mask_frac": 0.224,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 5,
+   "sec": 18.5,
+   "border_edit": 253.8,
+   "border_comp": 253.8,
+   "mask_frac": 0.243,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 6,
+   "sec": 18.0,
+   "border_edit": 254.6,
+   "border_comp": 254.6,
+   "mask_frac": 0.251,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 7,
+   "sec": 17.6,
+   "border_edit": 251.4,
+   "border_comp": 251.4,
+   "mask_frac": 0.169,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 8,
+   "sec": 16.8,
+   "border_edit": 254.7,
+   "border_comp": 254.7,
+   "mask_frac": 0.315,
+   "peak_gib": 9.23
+  },
+  {
+   "idx": 9,
+   "sec": 16.7,
+   "border_edit": 254.8,
+   "border_comp": 254.8,
+   "mask_frac": 0.233,
+   "peak_gib": 9.23
+  }
+ ]
+}
