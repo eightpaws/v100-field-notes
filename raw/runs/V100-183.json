@@ -1,0 +1,12 @@
+{
+ "card": "V100-183",
+ "log_lines": 3,
+ "log_sha256": "a7e6283d681b366cdf4558a5348fc25adaf1d16dd28a217c4a5ad3639f8a3167",
+ "log_path": "/root/runs/V100-183/run.log",
+ "note": "Full log stays on the rig; the excerpt below is the ASCII part of it.",
+ "excerpt": [
+  "02_s20 20 steps cfg2.5 dE_comp=0.00 dE_edit=37.56 ssim=0.999 border=254.0 white=1.00 seam=93.3 ratio=2.99 ms=30",
+  "03_s20 20 steps cfg2.5 dE_comp=0.00 dE_edit=39.15 ssim=0.999 border=244.5 white=0.00 seam=106.4 ratio=2.93 ms=33",
+  "RESULT {\"card\": \"V100-183\", \"what\": \"mask composite over Qwen-Image-Edit 2509\", \"feather_sigma\": 1.5, \"note\": \"alpha from grabCut on the original, product pixels from the original, background from the edit\", \"rows\": [{\"tag\": \"02_s20\", \"note\": \"20 steps cfg2.5\", \"edited\": \"/srv/media/night/v100_179/02_white.png\", \"composite\": \"/srv/media/night/v100_183/02_s20.png\", \"composite_ms\": 29.9, \"mask_frac\": 0.296, \"ssim_masked\": 0.999, \"dE_mask_mean_comp\": 0.0, \"dE_mask_p95_comp\": 0.0, \"dE_mask_mean_edit\": 37.56, \"border_mean\": 254.0, \"white_frac\": 1.0, \"ring_mean\": 237.8, \"ring_p5\": 170.0, \"seam_step_comp\": "
+ ]
+}

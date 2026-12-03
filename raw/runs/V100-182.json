@@ -1,0 +1,8 @@
+{
+ "card": "V100-182",
+ "log_lines": 13,
+ "log_sha256": "8da5f9155473d1f79921e240c0ca504ade4b06d44a331c8353a74969ff4525b7",
+ "log_path": "/root/runs/V100-182/run.log",
+ "note": "Full log stays on the rig; the excerpt below is the ASCII part of it.",
+ "excerpt": []
+}

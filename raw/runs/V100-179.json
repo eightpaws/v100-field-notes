@@ -1,0 +1,13 @@
+{
+ "card": "V100-179",
+ "log_lines": 4,
+ "log_sha256": "363a61b0927873b2f3ea172de848a7b9f9f306abe8051f9222a3b6fd7a21da4e",
+ "log_path": "/root/runs/V100-179/run.log",
+ "note": "Full log stays on the rig; the excerpt below is the ASCII part of it.",
+ "excerpt": [
+  "server up",
+  "02 white 611.17 s ssim=0.777 dEmask=37.56 border=254.0 white=1.00 peak=15737",
+  "03 white 608.51 s ssim=0.723 dEmask=39.15 border=244.5 white=0.00 peak=15789",
+  "{\"card\": \"V100-179\", \"model\": \"Qwen-Image-Edit-2509-Q4_K_M.gguf\", \"te\": \"qwen_2.5_vl_7b_fp8_scaled.safetensors\", \"steps\": 20, \"cfg\": 2.5, \"shift\": 3.0, \"side\": 1024, \"total_s\": 1253.4, \"peak_vram_mib\": 15789, \"rows\": [{\"ssim\": 0.7771, \"ssim_masked\": 0.4756, \"dE_mask_mean\": 37.56, \"dE_mask_p95\": 74.0, \"mask_frac\": 0.296, \"border_mean\": 254.0, \"border_sd\": 0.3, \"white_frac\": 1.0, \"ring_mean\": 242.8, \"ring_p5\": 175.0, \"idx\": 2, \"scene\": \"white\", \"sec\": 611.17, \"file\": \"/srv/media/night/v100_179/02_white.png\"}, {\"ssim\": 0.7229, \"ssim_masked\": 0.5032, \"dE_mask_mean\": 39.15, \"dE_mask_p95\": 70.28, \"mask_frac\": 0.445, \"border_mean\": 244.5, \"border_sd\": 2.6, \"white_frac\": 0.0, \"ring_mean\": 244.2, \"ring_p5\": 239.0, \"idx\": 3, \"scene\": \"white\", \"sec\": 608.51, \"file\": \"/srv/media/night/v100_179/03_white.png\"}]}"
+ ]
+}
