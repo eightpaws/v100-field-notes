@@ -1,0 +1,200 @@
+{
+ "card": "V100-140",
+ "run_utc": {
+  "started": "2026-12-03T21:16:06Z",
+  "finished": "2026-12-03T21:17:57Z"
+ },
+ "binary": "/home/hermes/llama-new/build129/bin/llama-server",
+ "build": "version: 1.0.0-dev (build 12359, commit b1b770d90)",
+ "model": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+ "gpu": "Tesla V100-SXM2-16GB, sm_70, driver 580.178.04",
+ "prompt": "Complete this Python function. Return only the code.\n\ndef add(a, b):\n",
+ "temperature": 0.0,
+ "seed": 1234,
+ "max_tokens": 160,
+ "context": 65536,
+ "note": "Four KV-cache configurations on one model and one control prompt, 3 requests each at temperature 0. Requests after the first report prompt_n=1 because the server reuses the cached prefix.",
+ "configs": [
+  {
+   "ctk": "q4_0",
+   "ctv": "q4_0",
+   "clean": 0,
+   "repeats": 3,
+   "dup_adjacent_words": [
+    7,
+    7,
+    7
+   ],
+   "vram_after_load_mib": 5761,
+   "decode_tok_s": [
+    114.2,
+    116.0,
+    116.0
+   ],
+   "load_s": 14.1,
+   "answers": [
+    {
+     "i": 0,
+     "text": "It looks like you're trying trying to define a function named `add` that takes two parameters parameters, `a` and `b`. However common task add operation is to add them numbers together together. Here is how you you can complete the function:\n\n``````python\ndef add(a, b):\n    return a```\n\nIn you you can complete the function:\n\n``````python\ndef add(a``````\n\nThis function will take two arguments,- `a``and `b(a))`, add them together together and return result result.",
+     "http_s": 1.07,
+     "prompt_tokens": 45,
+     "predicted_tokens": 113,
+     "pred_per_s": 114.2,
+     "finish_reason": "stop"
+    },
+    {
+     "i": 1,
+     "text": "It looks like you're trying trying to define a Python function named `add` that takes two parameters,`this` and `b`. However common convention in `this` as the first parameter in Python methods methods,.. However common convention for the second parameter is `b`. Python return. Here's how you might complete to function:\n\n```python\ndef add(a, b, b):\n          return return a + b\n```\n\nThis function takes takes two arguments, `a` and `b`, It then the the the sum of these two arguments and the return.",
+     "http_s": 1.04,
+     "prompt_tokens": 1,
+     "predicted_tokens": 120,
+     "pred_per_s": 116.0,
+     "finish_reason": "stop"
+    },
+    {
+     "i": 2,
+     "text": "It looks like you're trying trying to define a Python function named `add` that takes two parameters,`this` and `b`. However common convention in `this` as the first parameter in Python methods methods,.. However common convention for the second parameter is `b`. Python return. Here's how you might complete to function:\n\n```python\ndef add(a, b, b):\n          return return a + b\n```\n\nThis function takes takes two arguments, `a` and `b`, It then the the the sum of these two arguments and the return.",
+     "http_s": 1.04,
+     "prompt_tokens": 1,
+     "predicted_tokens": 120,
+     "pred_per_s": 116.0,
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  {
+   "ctk": "q8_0",
+   "ctv": "q8_0",
+   "clean": 3,
+   "repeats": 3,
+   "dup_adjacent_words": [
+    0,
+    0,
+    0
+   ],
+   "vram_after_load_mib": 6657,
+   "decode_tok_s": [
+    110.8,
+    115.7,
+    116.2
+   ],
+   "load_s": 2.0,
+   "answers": [
+    {
+     "i": 0,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "http_s": 0.21,
+     "prompt_tokens": 45,
+     "predicted_tokens": 17,
+     "pred_per_s": 110.8,
+     "finish_reason": "stop"
+    },
+    {
+     "i": 1,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "http_s": 0.15,
+     "prompt_tokens": 1,
+     "predicted_tokens": 17,
+     "pred_per_s": 115.7,
+     "finish_reason": "stop"
+    },
+    {
+     "i": 2,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "http_s": 0.15,
+     "prompt_tokens": 1,
+     "predicted_tokens": 17,
+     "pred_per_s": 116.2,
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  {
+   "ctk": "q8_0",
+   "ctv": "q4_0",
+   "clean": 3,
+   "repeats": 3,
+   "dup_adjacent_words": [
+    0,
+    0,
+    0
+   ],
+   "vram_after_load_mib": 6209,
+   "decode_tok_s": [
+    104.5,
+    113.9,
+    113.8
+   ],
+   "load_s": 2.0,
+   "answers": [
+    {
+     "i": 0,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "prompt_tokens": 45,
+     "predicted_tokens": 17,
+     "pred_per_s": 104.5
+    },
+    {
+     "i": 1,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "prompt_tokens": 1,
+     "predicted_tokens": 17,
+     "pred_per_s": 113.9
+    },
+    {
+     "i": 2,
+     "text": "```python\ndef add(a, b):\n    return a + b\n```",
+     "prompt_tokens": 1,
+     "predicted_tokens": 17,
+     "pred_per_s": 113.8
+    }
+   ]
+  },
+  {
+   "ctk": "q4_0",
+   "ctv": "q8_0",
+   "clean": 0,
+   "repeats": 3,
+   "dup_adjacent_words": [
+    3,
+    3,
+    3
+   ],
+   "vram_after_load_mib": 6209,
+   "decode_tok_s": [
+    113.0,
+    114.2,
+    114.1
+   ],
+   "load_s": 2.0,
+   "answers": [
+    {
+     "i": 0,
+     "text": "It seems like you're trying trying to define a function that adds two and b. However, the function definition is you provided is incomplete details but. Here's a completed can complete it:\n\n```python\ndef add(a b b, b):\n       return a + b\n```\n\nThis function takes two arguments, `a`` and returns their sum of `a b..",
+     "prompt_tokens": 45,
+     "predicted_tokens": 79,
+     "pred_per_s": 113.0
+    },
+    {
+     "i": 1,
+     "text": "It seems like you're trying trying to define a function that adds two and b. However, the function definition is you provided is incomplete details. Here'sellow is completing the function:\n\n``````python\ndef add(a(a, b):\n       return a + b\n```\n\nThis function takes two arguments, and b, It then returns the sum of a and b.\n\nYou can call this function like this:\n\n```python\nresult = Add(3,5)\nprint print(resultesult) # Output: 8\n``````",
+     "prompt_tokens": 1,
+     "predicted_tokens": 111,
+     "pred_per_s": 114.2
+    },
+    {
+     "i": 2,
+     "text": "It seems like you're trying trying to define a function that adds two and b. However, the function definition is you provided is incomplete details. Here'sellow is completing the function:\n\n``````python\ndef add(a(a, b):\n       return a + b\n```\n\nThis function takes two arguments, and b, It then returns the sum of a and b.\n\nYou can call this function like this:\n\n```python\nresult = Add(3,5)\nprint print(resultesult) # Output: 8\n``````",
+     "prompt_tokens": 1,
+     "predicted_tokens": 111,
+     "pred_per_s": 114.1
+    }
+   ]
+  }
+ ],
+ "prior_run_2026_11_26": {
+  "source": "card V100-140 as recorded on 26 Nov 2026",
+  "finding": "with -ctk q4_0 -ctv q4_0 the server returned broken text (def add,,b): and quote fragments) on a 45-token prompt; q8_0/q8_0 returned def add(a, b): return a + b",
+  "raw_archived": false
+ }
+}

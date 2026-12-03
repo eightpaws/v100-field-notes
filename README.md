@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **195** — 34 positive, 56 mixed,
+Closed experiments: **195** - 34 positive, 57 mixed,
 41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
@@ -100,7 +100,7 @@ Read this before quoting a number.
 | [V100-132](results/V100-132.md) | Captcha: Local VLM vs Service | **26.11.2026, V100 16 GB, Qwen2.5-VL-7B-Instruct Q4_K_M + mmproj-F16, 200 synthetic CAPTCHAs: distorted text 88/100 (88%), arithmetic 50/50 (100%), "how many figures" grid 15/50 (30%);…** |
 | [V100-139](results/V100-139.md) | Coded contour: entire package in context | **The entire pypa/packaging package (20 files, 12,638 lines) in the context of 65,536 tokens, prompt truncated to 80KB (around 19 thousand tokens). Five tasks, fixed 0. Model returns files…** |
 | [V100-14](results/V100-14.md) | 24B in 16 GB: Mistral-Small-3.1-24B AWQ | **Mistral Small 24B AWQ in 16 GB does not fit through vLLM. The model was downloaded whole (3 shards, 13.4 GB, all tensors loadable), 1Cat-vLLM 1.5.4 built for sm_70 and has separate…** |
-| [V100-140](results/V100-140.md) | Q4_0 KV disrupts generation | **On Qwen2.5-Coder-7B server with -ctk q4_0 -ctv q4_0, it produced incoherent text even for a 45 token prompt: def add,,b):, with fragments of quotes and arrows. After switching to -ctk…** |
+| [V100-140](results/V100-140.md) | Q4_0 KV breaks the key cache, not the value cache | **Badge.** The damage comes from the quantized key cache: -ctk q4_0 corrupts output already at 45 tokens while -ctv q4_0 alone is clean and saves 448 MiB in a 6657 MiB long-context setup, so... |
 | [V100-141](results/V100-141.md) | <!-- curated: do not overwrite --> | **Positive: cuDNN 8 restores the missing convolution path on sm_70, and all three pipelines run with cuDNN enabled. It removes the engine failure, not the memory ceiling - 720p video still…** |
 | [V100-142](results/V100-142.md) | <!-- curated: do not overwrite --> | **Usable as a filter for blur, darkness and pixelisation (24 of 24, zero false rejects), unusable as the only controller: framing crops are missed entirely, and framing is exactly where…** |
 | [V100-143](results/V100-143.md) | <!-- curated: do not overwrite --> | **Mixed, and the useful half is positive: for nine cards the "missing raw" was a naming and search problem, not a lost run. For four it is a genuine loss and the caveat stands until they…** |
