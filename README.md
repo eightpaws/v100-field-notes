@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **196** - 35 positive, 57 mixed, 41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **197** - 35 positive, 58 mixed, 41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -123,6 +123,7 @@ Read this before quoting a number.
 | [V100-162](results/V100-162.md) | <!-- curated: do not overwrite --> | **Valid generated tests are at least as sharp as the reference ones (0.963 against 0.918). The problem is yield, not quality: three suites in ten do not even run on correct code, so a…** |
 | [V100-163](results/V100-163.md) | <!-- curated: do not overwrite --> | **A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release.** |
 | [V100-164](results/V100-164.md) | <!-- curated: do not overwrite --> | **The 30B MoE coder wins on both accuracy and throughput. The 27B dense model matches a 14B coder while running three times slower on one card, so it has no place in a code loop here.** |
+| [V100-165](results/V100-165.md) | Self-review: a 27B model checks its own code, 200 tasks in two passes | **Mixed.** A self-review pass is worth its 1.7x time on a 27B model, but it buys 8 points, not the 10 the criterion asked for, and the rate of repaired failures drops as the sample grows. |
 | [V100-166](results/V100-166.md) | <!-- curated: do not overwrite --> | **The gate in this configuration has no measured discrimination on real fixes: it passed a third of wrong patches and rejected a third of correct ones, so precision 0.7 was not reached and…** |
 | [V100-167](results/V100-167.md) | <!-- curated: do not overwrite --> | **gitleaks is useless on generated code: it looks for real key formats and the model never writes them. The actual risk is the pattern, not the value - one file in five ships a constant…** |
 | [V100-168](results/V100-168.md) | <!-- curated: do not overwrite --> | **Keep the reranker on for code search: ten points of recall for one extra pass over twenty candidates is the cheapest quality gain measured in this queue.** |
