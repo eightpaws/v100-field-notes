@@ -4,8 +4,8 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **195** — 34 positive, 55 mixed,
-42 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **195** — 34 positive, 56 mixed,
+41 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -148,7 +148,7 @@ Read this before quoting a number.
 | [V100-184](results/V100-184.md) | Final block table: which model for which task | **Summary card across eight tasks: every row cites a measured card and no new run was executed.** |
 | [V100-185](results/V100-185.md) | Final batch: 8 SKUs of 6 seeds each, SDXL 832x1216 | **48 frames at 832x1216 take 272.6 s (5.07 s each, 710 cards per hour) with no metadata and no readable label text.** |
 | [V100-186](results/V100-186.md) | Accurate mask instead of grabCut: BiRefNet on 10 client frames | **BiRefNet masks 115x faster than grabCut (0.17 s against 19.46 s) but covers less (IoU 0.62); fringe quality is equal and grabCut pulls background inward on white frames.** |
-| [V100-187](results/V100-187.md) | Klein img2img with mask: background from Klein, product from source | **Klein img2img does not preserve the product (SSIM 0.265 / -0.081 / 0.377) and its white reaches 247 against 253-254 for Qwen-Edit.** |
+| [V100-187](results/V100-187.md) | Klein img2img with mask: background from Klein, product from source | **Klein repaints the product (SSIM 0.265 / -0.081 / 0.377) and cannot replace an editor, but as a background generator on a free card it runs in 25.1 s and reaches 254.4 out of 255.** |
 | [V100-20](results/V100-20.md) | fni8: int8 dp4a for DiT | **Rejected along with V100-22: This is the same family of packages fni8 (int8 dp4a for DiT in ComfyUI). The author himself writes that the acceleration was measured on a CMP 100-210 park…** |
 | [V100-21](results/V100-21.md) | <!-- curated: do not overwrite --> | **Tachyon builds for Volta but does not know any of our models, and NInfer waits for its own weight format, so none of the three engines can be benchmarked against patched llama.cpp on…** |
 | [V100-22](results/V100-22.md) | FN8 for LLM: int8 dp4a instead of tensor cores | **Rejected based on author documentation. fni8 (jajmangold/fni8, ComfyUI-fni8 package) is an int8 dp4a path through CUDA cores designed for cards with truncated fp16 tensor cores: CMP…** |
