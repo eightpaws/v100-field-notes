@@ -373,9 +373,9 @@
   },
   {
     "id": "V100-145",
-    "title": "Gemini 4 26B-A4B in 4 bits: 16-GB sweet spot on Volta",
+    "title": "Gemma 4 26B-A4B in 4 bits: 16-GB sweet spot on Volta",
     "result_type": "mixed",
-    "verdict": "**Verdict.** Fits entirely and fastest among those measured on this map: prefill 2696.3 ± 94.7 tok/s on pp256, decode 124.09 ± 0.53 tok/s on tg64, peak VRAM 15331 MiB at 8k context, server ready in 5s."
+    "verdict": "Fits entirely and is the fastest model measured on this card: 2.4x the decode of the RAM-offloaded Flash-Next MoE (V100-130) at equal or better code quality, because the whole model sits in 15.3 of 16 GB and PCIe takes no part in decode."
   },
   {
     "id": "V100-146",
