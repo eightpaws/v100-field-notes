@@ -1,0 +1,149 @@
+{
+ "commits": 20,
+ "same_verdict": 20,
+ "verdict_agreement": 1.0,
+ "mean_fixed": 89.0,
+ "mean_repo": 51.0,
+ "rows": [
+  {
+   "commit": "6f66281a1d",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "6f205ff422",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "661970d171",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "1190afd14f",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "e50e594529",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "cd90742ed9",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "6e83187b8f",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "84d10f0be8",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "b7b549b545",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "e511bc7277",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "5691f59613",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "2144213c30",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "6404f345e5",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "0b401c76b6",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "86b378d3f6",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "a4f9a5999b",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "3816cfa1ab",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "b684dcb9bb",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "fd628095d7",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  },
+  {
+   "commit": "f7822f7c41",
+   "fixed_violations": 89,
+   "repo_violations": 51,
+   "verdict_fixed": "fail",
+   "verdict_repo": "fail"
+  }
+ ]
+}

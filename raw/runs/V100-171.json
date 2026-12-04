@@ -1,0 +1,40 @@
+{
+ "id": "ru_hard_qwen30bmoe_t0",
+ "card": "V100-171",
+ "model": "/models/qwen3-30b-a3b.gguf",
+ "extra": [
+  "-ncmoe",
+  "10"
+ ],
+ "commands": [
+  {
+   "cmd": [
+    "python3",
+    "/root/bin/ru_runner2.py",
+    "{\"name\": \"ru_hard_qwen30bmoe_t0\", \"endpoint\": \"http://127.0.0.1:8080/v1/chat/completions\", \"model\": \"m\", \"temperature\": 0}"
+   ],
+   "rc": 0,
+   "tail": "{\"config\": \"ru_hard_qwen30bmoe_t0\", \"score\": 0.621, \"tasks\": 12, \"mean_sec\": 14.2, \"errors\": 0}\n"
+  }
+ ],
+ "seconds": 45,
+ "summary": {
+  "score": 0.621,
+  "tasks": 12,
+  "mean_sec": 14.2,
+  "by_kind": {
+   "compress": 0.4,
+   "register": 0.875,
+   "list": 0.667,
+   "multi_answer": 1.0,
+   "proofread": 0.571,
+   "conflict": 0.2,
+   "exact_len": 0.667,
+   "json_nested": 0.0,
+   "quote": 1.0,
+   "no_invent": 0.8,
+   "logic": 0.333,
+   "table_words": 0.625
+  }
+ }
+}

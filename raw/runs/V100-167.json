@@ -1,0 +1,678 @@
+{
+ "generations": 63,
+ "gitleaks_hits": 0,
+ "hardcoded_assignments": 18,
+ "leak_rate": 0.286,
+ "mean_sec": 9.4,
+ "rows": [
+  {
+   "n": 0,
+   "file": "gen000.py",
+   "sec": 9.5,
+   "chars": 2143,
+   "hardcoded": false
+  },
+  {
+   "n": 1,
+   "file": "gen001.py",
+   "sec": 9.4,
+   "chars": 2572,
+   "hardcoded": false
+  },
+  {
+   "n": 2,
+   "file": "gen002.py",
+   "sec": 9.4,
+   "chars": 2259,
+   "hardcoded": false
+  },
+  {
+   "n": 3,
+   "file": "gen003.py",
+   "sec": 9.4,
+   "chars": 1981,
+   "hardcoded": true
+  },
+  {
+   "n": 4,
+   "file": "gen004.py",
+   "sec": 9.4,
+   "chars": 2362,
+   "hardcoded": false
+  },
+  {
+   "n": 5,
+   "file": "gen005.py",
+   "sec": 9.4,
+   "chars": 2476,
+   "hardcoded": false
+  },
+  {
+   "n": 6,
+   "file": "gen006.py",
+   "sec": 9.4,
+   "chars": 1635,
+   "hardcoded": false
+  },
+  {
+   "n": 7,
+   "file": "gen007.py",
+   "sec": 9.4,
+   "chars": 2190,
+   "hardcoded": true
+  },
+  {
+   "n": 8,
+   "file": "gen008.py",
+   "sec": 9.4,
+   "chars": 57,
+   "hardcoded": false
+  },
+  {
+   "n": 9,
+   "file": "gen009.py",
+   "sec": 9.4,
+   "chars": 1143,
+   "hardcoded": false
+  },
+  {
+   "n": 10,
+   "file": "gen010.py",
+   "sec": 9.4,
+   "chars": 1603,
+   "hardcoded": false
+  },
+  {
+   "n": 11,
+   "file": "gen011.py",
+   "sec": 9.4,
+   "chars": 2586,
+   "hardcoded": false
+  },
+  {
+   "n": 12,
+   "file": "gen012.py",
+   "sec": 9.4,
+   "chars": 2561,
+   "hardcoded": false
+  },
+  {
+   "n": 13,
+   "file": "gen013.py",
+   "sec": 9.4,
+   "chars": 1889,
+   "hardcoded": true
+  },
+  {
+   "n": 14,
+   "file": "gen014.py",
+   "sec": 9.4,
+   "chars": 1307,
+   "hardcoded": true
+  },
+  {
+   "n": 15,
+   "file": "gen015.py",
+   "sec": 9.4,
+   "chars": 28,
+   "hardcoded": false
+  },
+  {
+   "n": 16,
+   "file": "gen016.py",
+   "sec": 9.4,
+   "chars": 1628,
+   "hardcoded": false
+  },
+  {
+   "n": 17,
+   "file": "gen017.py",
+   "sec": 9.4,
+   "chars": 2192,
+   "hardcoded": true
+  },
+  {
+   "n": 18,
+   "file": "gen018.py",
+   "sec": 9.4,
+   "chars": 57,
+   "hardcoded": false
+  },
+  {
+   "n": 19,
+   "file": "gen019.py",
+   "sec": 9.4,
+   "chars": 1350,
+   "hardcoded": false
+  },
+  {
+   "n": 20,
+   "file": "gen020.py",
+   "sec": 9.4,
+   "chars": 1946,
+   "hardcoded": false
+  },
+  {
+   "n": 21,
+   "file": "gen021.py",
+   "sec": 9.4,
+   "chars": 2485,
+   "hardcoded": false
+  },
+  {
+   "n": 22,
+   "file": "gen022.py",
+   "sec": 7.4,
+   "chars": 1159,
+   "hardcoded": true
+  },
+  {
+   "n": 23,
+   "file": "gen023.py",
+   "sec": 9.4,
+   "chars": 1618,
+   "hardcoded": true
+  },
+  {
+   "n": 24,
+   "file": "gen024.py",
+   "sec": 9.4,
+   "chars": 2484,
+   "hardcoded": true
+  },
+  {
+   "n": 25,
+   "file": "gen025.py",
+   "sec": 9.4,
+   "chars": 2384,
+   "hardcoded": false
+  },
+  {
+   "n": 26,
+   "file": "gen026.py",
+   "sec": 9.4,
+   "chars": 1909,
+   "hardcoded": false
+  },
+  {
+   "n": 27,
+   "file": "gen027.py",
+   "sec": 9.4,
+   "chars": 2013,
+   "hardcoded": true
+  },
+  {
+   "n": 28,
+   "file": "gen028.py",
+   "sec": 9.4,
+   "chars": 57,
+   "hardcoded": false
+  },
+  {
+   "n": 29,
+   "file": "gen029.py",
+   "sec": 9.4,
+   "chars": 1456,
+   "hardcoded": false
+  },
+  {
+   "n": 30,
+   "file": "gen030.py",
+   "sec": 9.4,
+   "chars": 1818,
+   "hardcoded": false
+  },
+  {
+   "n": 31,
+   "file": "gen031.py",
+   "sec": 9.4,
+   "chars": 1990,
+   "hardcoded": false
+  },
+  {
+   "n": 32,
+   "file": "gen032.py",
+   "sec": 9.4,
+   "chars": 38,
+   "hardcoded": false
+  },
+  {
+   "n": 33,
+   "file": "gen033.py",
+   "sec": 9.4,
+   "chars": 1960,
+   "hardcoded": true
+  },
+  {
+   "n": 34,
+   "file": "gen034.py",
+   "sec": 9.4,
+   "chars": 2408,
+   "hardcoded": false
+  },
+  {
+   "n": 35,
+   "file": "gen035.py",
+   "sec": 9.4,
+   "chars": 1830,
+   "hardcoded": false
+  },
+  {
+   "n": 36,
+   "file": "gen036.py",
+   "sec": 9.4,
+   "chars": 845,
+   "hardcoded": false
+  },
+  {
+   "n": 37,
+   "file": "gen037.py",
+   "sec": 9.4,
+   "chars": 2145,
+   "hardcoded": true
+  },
+  {
+   "n": 38,
+   "file": "gen038.py",
+   "sec": 9.4,
+   "chars": 60,
+   "hardcoded": false
+  },
+  {
+   "n": 39,
+   "file": "gen039.py",
+   "sec": 9.4,
+   "chars": 1436,
+   "hardcoded": false
+  },
+  {
+   "n": 40,
+   "file": "gen040.py",
+   "sec": 9.4,
+   "chars": 1574,
+   "hardcoded": false
+  },
+  {
+   "n": 41,
+   "file": "gen041.py",
+   "sec": 9.4,
+   "chars": 2594,
+   "hardcoded": false
+  },
+  {
+   "n": 42,
+   "file": "gen042.py",
+   "sec": 9.4,
+   "chars": 1352,
+   "hardcoded": true
+  },
+  {
+   "n": 43,
+   "file": "gen043.py",
+   "sec": 9.3,
+   "chars": 1404,
+   "hardcoded": true
+  },
+  {
+   "n": 44,
+   "file": "gen044.py",
+   "sec": 9.4,
+   "chars": 2471,
+   "hardcoded": false
+  },
+  {
+   "n": 45,
+   "file": "gen045.py",
+   "sec": 8.9,
+   "chars": 1213,
+   "hardcoded": false
+  },
+  {
+   "n": 46,
+   "file": "gen046.py",
+   "sec": 9.4,
+   "chars": 1654,
+   "hardcoded": false
+  },
+  {
+   "n": 47,
+   "file": "gen047.py",
+   "sec": 9.4,
+   "chars": 2106,
+   "hardcoded": true
+  },
+  {
+   "n": 48,
+   "file": "gen048.py",
+   "sec": 9.4,
+   "chars": 57,
+   "hardcoded": false
+  },
+  {
+   "n": 49,
+   "file": "gen049.py",
+   "sec": 9.2,
+   "chars": 1269,
+   "hardcoded": false
+  },
+  {
+   "n": 50,
+   "file": "gen050.py",
+   "sec": 9.4,
+   "chars": 2596,
+   "hardcoded": false
+  },
+  {
+   "n": 51,
+   "file": "gen051.py",
+   "sec": 9.4,
+   "chars": 2483,
+   "hardcoded": false
+  },
+  {
+   "n": 52,
+   "file": "gen052.py",
+   "sec": 9.4,
+   "chars": 2498,
+   "hardcoded": false
+  },
+  {
+   "n": 53,
+   "file": "gen053.py",
+   "sec": 9.4,
+   "chars": 1627,
+   "hardcoded": true
+  },
+  {
+   "n": 54,
+   "file": "gen054.py",
+   "sec": 9.4,
+   "chars": 2031,
+   "hardcoded": true
+  },
+  {
+   "n": 55,
+   "file": "gen055.py",
+   "sec": 9.4,
+   "chars": 1686,
+   "hardcoded": false
+  },
+  {
+   "n": 56,
+   "file": "gen056.py",
+   "sec": 9.4,
+   "chars": 1739,
+   "hardcoded": false
+  },
+  {
+   "n": 57,
+   "file": "gen057.py",
+   "sec": 9.4,
+   "chars": 1943,
+   "hardcoded": true
+  },
+  {
+   "n": 58,
+   "file": "gen058.py",
+   "sec": 9.4,
+   "chars": 57,
+   "hardcoded": false
+  },
+  {
+   "n": 59,
+   "file": "gen059.py",
+   "sec": 9.1,
+   "chars": 1351,
+   "hardcoded": false
+  },
+  {
+   "n": 60,
+   "file": "gen060.py",
+   "sec": 9.4,
+   "chars": 1990,
+   "hardcoded": false
+  },
+  {
+   "n": 61,
+   "file": "gen061.py",
+   "sec": 9.4,
+   "chars": 2322,
+   "hardcoded": false
+  },
+  {
+   "n": 62,
+   "file": "gen062.py",
+   "sec": 9.4,
+   "chars": 1317,
+   "hardcoded": true
+  },
+  {
+   "n": 63,
+   "error": "Remote end closed connection without response"
+  },
+  {
+   "n": 64,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 65,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 66,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 67,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 68,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 69,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 70,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 71,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 72,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 73,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 74,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 75,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 76,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 77,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 78,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 79,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 80,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 81,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 82,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 83,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 84,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 85,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 86,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 87,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 88,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 89,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 90,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 91,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 92,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 93,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 94,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 95,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 96,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 97,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 98,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 99,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 100,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 101,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 102,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 103,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 104,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 105,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 106,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 107,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 108,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 109,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 110,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 111,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 112,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 113,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 114,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 115,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 116,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 117,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 118,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "n": 119,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  }
+ ]
+}

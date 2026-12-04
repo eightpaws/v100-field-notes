@@ -1,0 +1,1613 @@
+{
+ "base_url": "http://127.0.0.1:18311",
+ "model": "m",
+ "tasks": 200,
+ "repeats": 1,
+ "runs": 200,
+ "passed": 59,
+ "pass@1": 0.295,
+ "avg_sec": 24.72,
+ "tok_s": 16.3,
+ "rows": [
+  {
+   "task": 1,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.03,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'min_cost' is not defined\n"
+  },
+  {
+   "task": 2,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.35,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'similar_elements' is not defined\n"
+  },
+  {
+   "task": 3,
+   "repeat": 0,
+   "ok": true,
+   "sec": 26.75,
+   "tok": 449,
+   "err": null
+  },
+  {
+   "task": 4,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.08,
+   "tok": 512,
+   "err": "ack (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'heap_queue_largest' is not defined\n"
+  },
+  {
+   "task": 5,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.69,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_ways' is not defined\n"
+  },
+  {
+   "task": 6,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.35,
+   "tok": 512,
+   "err": " (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'differ_At_One_Bit_Pos' is not defined\n"
+  },
+  {
+   "task": 7,
+   "repeat": 0,
+   "ok": true,
+   "sec": 14.57,
+   "tok": 236,
+   "err": null
+  },
+  {
+   "task": 8,
+   "repeat": 0,
+   "ok": true,
+   "sec": 10.14,
+   "tok": 160,
+   "err": null
+  },
+  {
+   "task": 9,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.3,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_Rotations' is not defined\n"
+  },
+  {
+   "task": 10,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.06,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'small_nnum' is not defined\n"
+  },
+  {
+   "task": 11,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.06,
+   "tok": 512,
+   "err": "  File \"<string>\", line 5\n    first = s.find(char\n                  ^\nSyntaxError: '(' was never closed\n"
+  },
+  {
+   "task": 12,
+   "repeat": 0,
+   "ok": true,
+   "sec": 12.96,
+   "tok": 201,
+   "err": null
+  },
+  {
+   "task": 13,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.87,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_common' is not defined\n"
+  },
+  {
+   "task": 14,
+   "repeat": 0,
+   "ok": true,
+   "sec": 14.6,
+   "tok": 241,
+   "err": null
+  },
+  {
+   "task": 15,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.25,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'split_lowerstring' is not defined\n"
+  },
+  {
+   "task": 16,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.95,
+   "tok": 512,
+   "err": "st recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'text_lowercase_underscore' is not defined\n"
+  },
+  {
+   "task": 17,
+   "repeat": 0,
+   "ok": true,
+   "sec": 7.09,
+   "tok": 106,
+   "err": null
+  },
+  {
+   "task": 18,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.42,
+   "tok": 179,
+   "err": null
+  },
+  {
+   "task": 19,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.18,
+   "tok": 127,
+   "err": null
+  },
+  {
+   "task": 20,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.52,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_woodall' is not defined\n"
+  },
+  {
+   "task": 21,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.24,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'multiples_of_num' is not defined\n"
+  },
+  {
+   "task": 22,
+   "repeat": 0,
+   "ok": false,
+   "sec": 17.02,
+   "tok": 278,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 23,
+   "repeat": 0,
+   "ok": true,
+   "sec": 16.52,
+   "tok": 270,
+   "err": null
+  },
+  {
+   "task": 24,
+   "repeat": 0,
+   "ok": true,
+   "sec": 20.6,
+   "tok": 340,
+   "err": null
+  },
+  {
+   "task": 25,
+   "repeat": 0,
+   "ok": false,
+   "sec": 24.45,
+   "tok": 394,
+   "err": "l last):\n  File \"<string>\", line 11, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.58,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check_k_elements' is not defined\n"
+  },
+  {
+   "task": 27,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.25,
+   "tok": 178,
+   "err": null
+  },
+  {
+   "task": 28,
+   "repeat": 0,
+   "ok": true,
+   "sec": 19.61,
+   "tok": 316,
+   "err": null
+  },
+  {
+   "task": 29,
+   "repeat": 0,
+   "ok": false,
+   "sec": 21.1,
+   "tok": 352,
+   "err": "):\n  File \"<string>\", line 10, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "repeat": 0,
+   "ok": true,
+   "sec": 26.94,
+   "tok": 447,
+   "err": null
+  },
+  {
+   "task": 31,
+   "repeat": 0,
+   "ok": false,
+   "sec": 40.86,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'func' is not defined\n"
+  },
+  {
+   "task": 32,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.65,
+   "tok": 512,
+   "err": "  File \"<string>\", line 3\n    if n <\n          ^\nSyntaxError: invalid syntax\n"
+  },
+  {
+   "task": 33,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.95,
+   "tok": 512,
+   "err": "  File \"<string>\", line 4\n    if decimal\n              ^\nSyntaxError: expected ':'\n"
+  },
+  {
+   "task": 34,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.37,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_missing' is not defined\n"
+  },
+  {
+   "task": 35,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.3,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_rect_num' is not defined\n"
+  },
+  {
+   "task": 36,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.19,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_Nth_Digit' is not defined\n"
+  },
+  {
+   "task": 37,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.0,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'sort_mixed_list' is not defined\n"
+  },
+  {
+   "task": 38,
+   "repeat": 0,
+   "ok": true,
+   "sec": 25.77,
+   "tok": 432,
+   "err": null
+  },
+  {
+   "task": 39,
+   "repeat": 0,
+   "ok": false,
+   "sec": 19.41,
+   "tok": 319,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "repeat": 0,
+   "ok": true,
+   "sec": 14.99,
+   "tok": 238,
+   "err": null
+  },
+  {
+   "task": 41,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.99,
+   "tok": 140,
+   "err": null
+  },
+  {
+   "task": 42,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.3,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_Sum' is not defined\n"
+  },
+  {
+   "task": 43,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.28,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'text_match' is not defined\n"
+  },
+  {
+   "task": 44,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.62,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'text_match_string' is not defined\n"
+  },
+  {
+   "task": 45,
+   "repeat": 0,
+   "ok": true,
+   "sec": 12.89,
+   "tok": 211,
+   "err": null
+  },
+  {
+   "task": 46,
+   "repeat": 0,
+   "ok": true,
+   "sec": 26.24,
+   "tok": 426,
+   "err": null
+  },
+  {
+   "task": 47,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.58,
+   "tok": 512,
+   "err": "ack (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'compute_Last_Digit' is not defined\n"
+  },
+  {
+   "task": 48,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.46,
+   "tok": 512,
+   "err": "ack (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'odd_bit_set_number' is not defined\n"
+  },
+  {
+   "task": 49,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.96,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'specified_element' is not defined\n"
+  },
+  {
+   "task": 50,
+   "repeat": 0,
+   "ok": false,
+   "sec": 16.61,
+   "tok": 271,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 51,
+   "repeat": 0,
+   "ok": false,
+   "sec": 20.49,
+   "tok": 334,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 52,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.83,
+   "tok": 136,
+   "err": null
+  },
+  {
+   "task": 53,
+   "repeat": 0,
+   "ok": false,
+   "sec": 13.89,
+   "tok": 228,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 54,
+   "repeat": 0,
+   "ok": true,
+   "sec": 20.65,
+   "tok": 338,
+   "err": null
+  },
+  {
+   "task": 55,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.26,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'tn_gp' is not defined\n"
+  },
+  {
+   "task": 56,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.83,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check' is not defined\n"
+  },
+  {
+   "task": 57,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.91,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_Max_Num' is not defined\n"
+  },
+  {
+   "task": 58,
+   "repeat": 0,
+   "ok": true,
+   "sec": 13.29,
+   "tok": 214,
+   "err": null
+  },
+  {
+   "task": 59,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.44,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_octagonal' is not defined\n"
+  },
+  {
+   "task": 60,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.99,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'max_len_sub' is not defined\n"
+  },
+  {
+   "task": 61,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.85,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_Substrings' is not defined\n"
+  },
+  {
+   "task": 62,
+   "repeat": 0,
+   "ok": true,
+   "sec": 18.22,
+   "tok": 291,
+   "err": null
+  },
+  {
+   "task": 63,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.74,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'max_difference' is not defined\n"
+  },
+  {
+   "task": 64,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.07,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 65,
+   "repeat": 0,
+   "ok": true,
+   "sec": 20.3,
+   "tok": 338,
+   "err": null
+  },
+  {
+   "task": 66,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.81,
+   "tok": 141,
+   "err": null
+  },
+  {
+   "task": 67,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.03,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'bell_number' is not defined\n"
+  },
+  {
+   "task": 68,
+   "repeat": 0,
+   "ok": true,
+   "sec": 19.45,
+   "tok": 308,
+   "err": null
+  },
+  {
+   "task": 69,
+   "repeat": 0,
+   "ok": false,
+   "sec": 40.45,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_sublist' is not defined\n"
+  },
+  {
+   "task": 70,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.1,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'get_equal' is not defined\n"
+  },
+  {
+   "task": 71,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.88,
+   "tok": 512,
+   "err": "Command '['/usr/bin/python3', '-c', 'def comb_sort(arr):\\n    n = len(arr)\\n    gap = n\\n    shrink "
+  },
+  {
+   "task": 72,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.63,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'dif_Square' is not defined\n"
+  },
+  {
+   "task": 73,
+   "repeat": 0,
+   "ok": false,
+   "sec": 24.84,
+   "tok": 415,
+   "err": " File \"<string>\", line 10, in <module>\nTypeError: multiple_split() missing 1 required positional argument: 'delimiters'\n"
+  },
+  {
+   "task": 74,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.19,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_samepatterns' is not defined\n"
+  },
+  {
+   "task": 75,
+   "repeat": 0,
+   "ok": false,
+   "sec": 17.93,
+   "tok": 298,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 76,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.29,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_Squares' is not defined\n"
+  },
+  {
+   "task": 77,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.06,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_Diff' is not defined\n"
+  },
+  {
+   "task": 78,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.59,
+   "tok": 512,
+   "err": "(most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_With_Odd_SetBits' is not defined\n"
+  },
+  {
+   "task": 79,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.74,
+   "tok": 186,
+   "err": null
+  },
+  {
+   "task": 80,
+   "repeat": 0,
+   "ok": true,
+   "sec": 13.22,
+   "tok": 218,
+   "err": null
+  },
+  {
+   "task": 81,
+   "repeat": 0,
+   "ok": false,
+   "sec": 9.67,
+   "tok": 154,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 82,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.91,
+   "tok": 190,
+   "err": null
+  },
+  {
+   "task": 83,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.52,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'get_Char' is not defined\n"
+  },
+  {
+   "task": 84,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.27,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'sequence' is not defined\n"
+  },
+  {
+   "task": 85,
+   "repeat": 0,
+   "ok": true,
+   "sec": 6.99,
+   "tok": 110,
+   "err": null
+  },
+  {
+   "task": 86,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.95,
+   "tok": 512,
+   "err": "st recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'centered_hexagonal_number' is not defined\n"
+  },
+  {
+   "task": 87,
+   "repeat": 0,
+   "ok": false,
+   "sec": 14.43,
+   "tok": 234,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 88,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.03,
+   "tok": 177,
+   "err": null
+  },
+  {
+   "task": 89,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.62,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'closest_num' is not defined\n"
+  },
+  {
+   "task": 90,
+   "repeat": 0,
+   "ok": false,
+   "sec": 11.84,
+   "tok": 190,
+   "err": "ing>\", line 4, in <module>\n  File \"<string>\", line 2, in len_log\nAttributeError: 'list' object has no attribute 'split'\n"
+  },
+  {
+   "task": 91,
+   "repeat": 0,
+   "ok": false,
+   "sec": 11.12,
+   "tok": 173,
+   "err": "nd_substring\n  File \"<string>\", line 2, in <genexpr>\nTypeError: 'in <string>' requires string as left operand, not list\n"
+  },
+  {
+   "task": 92,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.46,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_undulating' is not defined\n"
+  },
+  {
+   "task": 93,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.26,
+   "tok": 118,
+   "err": null
+  },
+  {
+   "task": 94,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.38,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'index_minimum' is not defined\n"
+  },
+  {
+   "task": 95,
+   "repeat": 0,
+   "ok": true,
+   "sec": 20.24,
+   "tok": 331,
+   "err": null
+  },
+  {
+   "task": 96,
+   "repeat": 0,
+   "ok": true,
+   "sec": 29.51,
+   "tok": 480,
+   "err": null
+  },
+  {
+   "task": 97,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.76,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'frequency_lists' is not defined\n"
+  },
+  {
+   "task": 98,
+   "repeat": 0,
+   "ok": true,
+   "sec": 16.74,
+   "tok": 267,
+   "err": null
+  },
+  {
+   "task": 99,
+   "repeat": 0,
+   "ok": true,
+   "sec": 25.52,
+   "tok": 410,
+   "err": null
+  },
+  {
+   "task": 100,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.59,
+   "tok": 512,
+   "err": "ost recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'next_smallest_palindrome' is not defined\n"
+  },
+  {
+   "task": 101,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.06,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'kth_element' is not defined\n"
+  },
+  {
+   "task": 102,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.72,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'snake_to_camel' is not defined\n"
+  },
+  {
+   "task": 103,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.08,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'eulerian_num' is not defined\n"
+  },
+  {
+   "task": 104,
+   "repeat": 0,
+   "ok": true,
+   "sec": 17.56,
+   "tok": 281,
+   "err": null
+  },
+  {
+   "task": 105,
+   "repeat": 0,
+   "ok": true,
+   "sec": 9.18,
+   "tok": 147,
+   "err": null
+  },
+  {
+   "task": 106,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.08,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'add_lists' is not defined\n"
+  },
+  {
+   "task": 107,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.76,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_Hexadecimal' is not defined\n"
+  },
+  {
+   "task": 108,
+   "repeat": 0,
+   "ok": false,
+   "sec": 39.99,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'merge_sorted_list' is not defined\n"
+  },
+  {
+   "task": 109,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.25,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'odd_Equivalent' is not defined\n"
+  },
+  {
+   "task": 110,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.95,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'extract_missing' is not defined\n"
+  },
+  {
+   "task": 111,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.34,
+   "tok": 512,
+   "err": "(most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'common_in_nested_lists' is not defined\n"
+  },
+  {
+   "task": 112,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.21,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'perimeter' is not defined\n"
+  },
+  {
+   "task": 113,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.46,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check_integer' is not defined\n"
+  },
+  {
+   "task": 114,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.13,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'assign_freq' is not defined\n"
+  },
+  {
+   "task": 115,
+   "repeat": 0,
+   "ok": true,
+   "sec": 12.91,
+   "tok": 212,
+   "err": null
+  },
+  {
+   "task": 116,
+   "repeat": 0,
+   "ok": true,
+   "sec": 21.6,
+   "tok": 362,
+   "err": null
+  },
+  {
+   "task": 117,
+   "repeat": 0,
+   "ok": false,
+   "sec": 21.13,
+   "tok": 350,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 118,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.33,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'string_to_list' is not defined\n"
+  },
+  {
+   "task": 119,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.93,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'search' is not defined\n"
+  },
+  {
+   "task": 120,
+   "repeat": 0,
+   "ok": true,
+   "sec": 28.9,
+   "tok": 470,
+   "err": null
+  },
+  {
+   "task": 121,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.48,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check_triplet' is not defined\n"
+  },
+  {
+   "task": 122,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.04,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'smartNumber' is not defined\n"
+  },
+  {
+   "task": 123,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.81,
+   "tok": 512,
+   "err": "k (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'amicable_numbers_sum' is not defined\n"
+  },
+  {
+   "task": 124,
+   "repeat": 0,
+   "ok": false,
+   "sec": 13.24,
+   "tok": 218,
+   "err": "l last):\n  File \"<string>\", line 6, in <module>\nTypeError: angle_complex() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 125,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.31,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_length' is not defined\n"
+  },
+  {
+   "task": 126,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.06,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nTypeError: 'int' object is not iterable\n"
+  },
+  {
+   "task": 127,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.11,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'multiply_int' is not defined\n"
+  },
+  {
+   "task": 128,
+   "repeat": 0,
+   "ok": false,
+   "sec": 10.52,
+   "tok": 167,
+   "err": "  File \"<string>\", line 4, in <module>\n  File \"<string>\", line 2, in long_words\nTypeError: 'int' object is not iterable\n"
+  },
+  {
+   "task": 129,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.82,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'magic_square_test' is not defined\n"
+  },
+  {
+   "task": 130,
+   "repeat": 0,
+   "ok": false,
+   "sec": 27.54,
+   "tok": 452,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 17, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 131,
+   "repeat": 0,
+   "ok": true,
+   "sec": 15.43,
+   "tok": 245,
+   "err": null
+  },
+  {
+   "task": 132,
+   "repeat": 0,
+   "ok": false,
+   "sec": 13.99,
+   "tok": 224,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 133,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.74,
+   "tok": 187,
+   "err": null
+  },
+  {
+   "task": 134,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.2,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check_last' is not defined\n"
+  },
+  {
+   "task": 135,
+   "repeat": 0,
+   "ok": true,
+   "sec": 6.5,
+   "tok": 102,
+   "err": null
+  },
+  {
+   "task": 136,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.01,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'cal_electbill' is not defined\n"
+  },
+  {
+   "task": 137,
+   "repeat": 0,
+   "ok": false,
+   "sec": 15.52,
+   "tok": 246,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 138,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.85,
+   "tok": 512,
+   "err": "most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n"
+  },
+  {
+   "task": 139,
+   "repeat": 0,
+   "ok": false,
+   "sec": 11.22,
+   "tok": 179,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 140,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.48,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'extract_singly' is not defined\n"
+  },
+  {
+   "task": 141,
+   "repeat": 0,
+   "ok": true,
+   "sec": 27.2,
+   "tok": 454,
+   "err": null
+  },
+  {
+   "task": 142,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.21,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_samepair' is not defined\n"
+  },
+  {
+   "task": 143,
+   "repeat": 0,
+   "ok": false,
+   "sec": 20.07,
+   "tok": 329,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 144,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.94,
+   "tok": 512,
+   "err": " call last):\n  File \"<string>\", line 9, in <module>\nTypeError: sum_Pairs() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 145,
+   "repeat": 0,
+   "ok": false,
+   "sec": 15.8,
+   "tok": 243,
+   "err": "ll last):\n  File \"<string>\", line 6, in <module>\nTypeError: max_Abs_Diff() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 146,
+   "repeat": 0,
+   "ok": false,
+   "sec": 24.9,
+   "tok": 271,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 147,
+   "repeat": 0,
+   "ok": false,
+   "sec": 18.81,
+   "tok": 308,
+   "err": "l last):\n  File \"<string>\", line 13, in <module>\nTypeError: max_path_sum() takes 1 positional argument but 3 were given\n"
+  },
+  {
+   "task": 148,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.99,
+   "tok": 512,
+   "err": "ck (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'sum_digits_twoparts' is not defined\n"
+  },
+  {
+   "task": 149,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.38,
+   "tok": 512,
+   "err": "recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'longest_subseq_with_diff_one' is not defined\n"
+  },
+  {
+   "task": 150,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.12,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'does_Contain_B' is not defined\n"
+  },
+  {
+   "task": 151,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.76,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_coprime' is not defined\n"
+  },
+  {
+   "task": 152,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.99,
+   "tok": 512,
+   "err": "  File \"<string>\", line 7\n    right = merge_sort(arr\n                      ^\nSyntaxError: '(' was never closed\n"
+  },
+  {
+   "task": 153,
+   "repeat": 0,
+   "ok": true,
+   "sec": 18.1,
+   "tok": 303,
+   "err": null
+  },
+  {
+   "task": 154,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.61,
+   "tok": 512,
+   "err": "back (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'specified_element' is not defined\n"
+  },
+  {
+   "task": 155,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.35,
+   "tok": 512,
+   "err": "(most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'even_bit_toggle_number' is not defined\n"
+  },
+  {
+   "task": 156,
+   "repeat": 0,
+   "ok": false,
+   "sec": 9.82,
+   "tok": 152,
+   "err": "g>\", line 2, in <genexpr>\nTypeError: int() argument must be a string, a bytes-like object or a real number, not 'tuple'\n"
+  },
+  {
+   "task": 157,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.93,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'encode_list' is not defined\n"
+  },
+  {
+   "task": 158,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.93,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'min_Ops' is not defined\n"
+  },
+  {
+   "task": 159,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.87,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'month_season' is not defined\n"
+  },
+  {
+   "task": 160,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.82,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'solution' is not defined\n"
+  },
+  {
+   "task": 161,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.96,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'remove_elements' is not defined\n"
+  },
+  {
+   "task": 162,
+   "repeat": 0,
+   "ok": true,
+   "sec": 19.65,
+   "tok": 320,
+   "err": null
+  },
+  {
+   "task": 163,
+   "repeat": 0,
+   "ok": true,
+   "sec": 18.99,
+   "tok": 302,
+   "err": null
+  },
+  {
+   "task": 164,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.56,
+   "tok": 512,
+   "err": "raceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'areEquivalent' is not defined\n"
+  },
+  {
+   "task": 165,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.42,
+   "tok": 512,
+   "err": "ck (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_char_position' is not defined\n"
+  },
+  {
+   "task": 166,
+   "repeat": 0,
+   "ok": false,
+   "sec": 27.61,
+   "tok": 462,
+   "err": " last):\n  File \"<string>\", line 6, in <module>\nTypeError: find_even_Pair() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 167,
+   "repeat": 0,
+   "ok": false,
+   "sec": 32.0,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'next_Power_Of_2' is not defined\n"
+  },
+  {
+   "task": 168,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.54,
+   "tok": 131,
+   "err": null
+  },
+  {
+   "task": 169,
+   "repeat": 0,
+   "ok": true,
+   "sec": 21.79,
+   "tok": 361,
+   "err": null
+  },
+  {
+   "task": 170,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.69,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'sum_range_list' is not defined\n"
+  },
+  {
+   "task": 171,
+   "repeat": 0,
+   "ok": true,
+   "sec": 14.79,
+   "tok": 237,
+   "err": null
+  },
+  {
+   "task": 172,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.8,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_occurance' is not defined\n"
+  },
+  {
+   "task": 173,
+   "repeat": 0,
+   "ok": true,
+   "sec": 9.47,
+   "tok": 150,
+   "err": null
+  },
+  {
+   "task": 174,
+   "repeat": 0,
+   "ok": true,
+   "sec": 15.95,
+   "tok": 250,
+   "err": null
+  },
+  {
+   "task": 175,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.02,
+   "tok": 512,
+   "err": "ck (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_valid_parenthese' is not defined\n"
+  },
+  {
+   "task": 176,
+   "repeat": 0,
+   "ok": true,
+   "sec": 8.68,
+   "tok": 137,
+   "err": null
+  },
+  {
+   "task": 177,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.09,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'answer' is not defined\n"
+  },
+  {
+   "task": 178,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.77,
+   "tok": 512,
+   "err": "ceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'string_literals' is not defined\n"
+  },
+  {
+   "task": 179,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.49,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'is_num_keith' is not defined\n"
+  },
+  {
+   "task": 180,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.6,
+   "tok": 496,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 181,
+   "repeat": 0,
+   "ok": false,
+   "sec": 14.86,
+   "tok": 243,
+   "err": " last):\n  File \"<string>\", line 13, in <module>\nTypeError: common_prefix() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 182,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.28,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'find_character' is not defined\n"
+  },
+  {
+   "task": 183,
+   "repeat": 0,
+   "ok": false,
+   "sec": 39.82,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_pairs' is not defined\n"
+  },
+  {
+   "task": 184,
+   "repeat": 0,
+   "ok": false,
+   "sec": 12.47,
+   "tok": 194,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 185,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.75,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'parabola_focus' is not defined\n"
+  },
+  {
+   "task": 186,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.58,
+   "tok": 512,
+   "err": "aceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'check_literals' is not defined\n"
+  },
+  {
+   "task": 187,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.15,
+   "tok": 512,
+   "err": "t recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'longest_common_subsequence' is not defined\n"
+  },
+  {
+   "task": 188,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.68,
+   "tok": 512,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'prod_Square' is not defined\n"
+  },
+  {
+   "task": 189,
+   "repeat": 0,
+   "ok": false,
+   "sec": 19.46,
+   "tok": 315,
+   "err": "  File \"<string>\", line 8, in <module>\nTypeError: first_Missing_Positive() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 190,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.84,
+   "tok": 512,
+   "err": "k (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'count_Intgral_Points' is not defined\n"
+  },
+  {
+   "task": 191,
+   "repeat": 0,
+   "ok": true,
+   "sec": 15.53,
+   "tok": 253,
+   "err": null
+  },
+  {
+   "task": 192,
+   "repeat": 0,
+   "ok": true,
+   "sec": 14.97,
+   "tok": 230,
+   "err": null
+  },
+  {
+   "task": 193,
+   "repeat": 0,
+   "ok": false,
+   "sec": 20.7,
+   "tok": 345,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 194,
+   "repeat": 0,
+   "ok": false,
+   "sec": 30.62,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'octal_To_Decimal' is not defined\n"
+  },
+  {
+   "task": 195,
+   "repeat": 0,
+   "ok": false,
+   "sec": 19.43,
+   "tok": 314,
+   "err": "nt call last):\n  File \"<string>\", line 13, in <module>\nTypeError: first() takes 2 positional arguments but 3 were given\n"
+  },
+  {
+   "task": 196,
+   "repeat": 0,
+   "ok": true,
+   "sec": 28.1,
+   "tok": 475,
+   "err": null
+  },
+  {
+   "task": 197,
+   "repeat": 0,
+   "ok": true,
+   "sec": 21.63,
+   "tok": 358,
+   "err": null
+  },
+  {
+   "task": 198,
+   "repeat": 0,
+   "ok": false,
+   "sec": 31.08,
+   "tok": 512,
+   "err": "eback (most recent call last):\n  File \"<string>\", line 3, in <module>\nNameError: name 'largest_triangle' is not defined\n"
+  },
+  {
+   "task": 199,
+   "repeat": 0,
+   "ok": true,
+   "sec": 25.88,
+   "tok": 432,
+   "err": null
+  },
+  {
+   "task": 200,
+   "repeat": 0,
+   "ok": true,
+   "sec": 12.93,
+   "tok": 207,
+   "err": null
+  }
+ ]
+}

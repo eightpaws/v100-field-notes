@@ -1,0 +1,29 @@
+{
+ "id": "frames_sys",
+ "card": "V100-177",
+ "model": "/models/qwen2.5-14b-instruct.gguf",
+ "commands": [
+  {
+   "cmd": [
+    "python3",
+    "/root/bin/ru_runner2.py",
+    "{\"name\": \"frames_sys\", \"endpoint\": \"http://127.0.0.1:8080/v1/chat/completions\", \"model\": \"m\", \"temperature\": 0}"
+   ],
+   "rc": 0,
+   "tail": "{\"config\": \"frames_sys\", \"score\": 0.907, \"tasks\": 48, \"mean_sec\": 2.4, \"errors\": 0}\n"
+  }
+ ],
+ "seconds": 30,
+ "summary": {
+  "score": 0.907,
+  "tasks": 48,
+  "mean_sec": 2.4,
+  "by_kind": {
+   "retell": 0.955,
+   "letter": 0.833,
+   "json": 1.0,
+   "grounded": 0.917,
+   "honesty": 1.0
+  }
+ }
+}
