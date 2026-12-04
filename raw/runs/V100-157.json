@@ -1,0 +1,88 @@
+[
+ {
+  "card": "V100-157",
+  "ctx": 32768,
+  "kv": "q8_0/q8_0",
+  "tag": "c32k",
+  "port": 18497,
+  "model": "gemma-4-26B-A4B-it QAT q4_0",
+  "engine": "llama.cpp 28148b5 (build 1)",
+  "gpu": "Tesla V100 16GB sm_70",
+  "rows": [
+   {
+    "rep": 0,
+    "wall_s": 2.67,
+    "decode_tok_s": 101.19,
+    "prefill_tok_s": 276.9,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   },
+   {
+    "rep": 1,
+    "wall_s": 2.58,
+    "decode_tok_s": 102.04,
+    "prefill_tok_s": 551.3,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   },
+   {
+    "rep": 2,
+    "wall_s": 2.55,
+    "decode_tok_s": 102.07,
+    "prefill_tok_s": 611.7,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   }
+  ],
+  "decode_mean": 101.77,
+  "decode_stdev": 0.5,
+  "prefill_mean": 480.0,
+  "vram_peak_mib": null
+ },
+ {
+  "card": "V100-157",
+  "ctx": 8192,
+  "kv": "q8_0/q8_0",
+  "tag": "c8k",
+  "port": 18498,
+  "model": "gemma-4-26B-A4B-it QAT q4_0",
+  "engine": "llama.cpp 28148b5 (build 1)",
+  "gpu": "Tesla V100 16GB sm_70",
+  "rows": [
+   {
+    "rep": 0,
+    "wall_s": 2.65,
+    "decode_tok_s": 101.25,
+    "prefill_tok_s": 314.3,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   },
+   {
+    "rep": 1,
+    "wall_s": 2.58,
+    "decode_tok_s": 101.78,
+    "prefill_tok_s": 552.6,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   },
+   {
+    "rep": 2,
+    "wall_s": 2.57,
+    "decode_tok_s": 101.62,
+    "prefill_tok_s": 608.1,
+    "prompt_n": 32,
+    "predicted_n": 256,
+    "finish": "limit"
+   }
+  ],
+  "decode_mean": 101.55,
+  "decode_stdev": 0.27,
+  "prefill_mean": 491.7,
+  "vram_peak_mib": null
+ }
+]

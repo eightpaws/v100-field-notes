@@ -1,0 +1,333 @@
+{
+ "base_url": "http://127.0.0.1:18096",
+ "model": "qwen38-27b-q4km",
+ "tasks": 40,
+ "repeats": 1,
+ "runs": 40,
+ "passed": 26,
+ "pass@1": 0.65,
+ "avg_sec": 3.69,
+ "tok_s": 33.9,
+ "rows": [
+  {
+   "task": 1,
+   "repeat": 0,
+   "ok": true,
+   "sec": 11.13,
+   "tok": 395,
+   "err": null
+  },
+  {
+   "task": 2,
+   "repeat": 0,
+   "ok": false,
+   "sec": 3.38,
+   "tok": 112,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 17, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 3,
+   "repeat": 0,
+   "ok": true,
+   "sec": 3.32,
+   "tok": 114,
+   "err": null
+  },
+  {
+   "task": 4,
+   "repeat": 0,
+   "ok": true,
+   "sec": 4.37,
+   "tok": 152,
+   "err": null
+  },
+  {
+   "task": 5,
+   "repeat": 0,
+   "ok": true,
+   "sec": 31.06,
+   "tok": 1140,
+   "err": null
+  },
+  {
+   "task": 6,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.71,
+   "tok": 51,
+   "err": null
+  },
+  {
+   "task": 7,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.2,
+   "tok": 33,
+   "err": null
+  },
+  {
+   "task": 8,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.0,
+   "tok": 26,
+   "err": null
+  },
+  {
+   "task": 9,
+   "repeat": 0,
+   "ok": true,
+   "sec": 5.8,
+   "tok": 205,
+   "err": null
+  },
+  {
+   "task": 10,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.73,
+   "tok": 90,
+   "err": null
+  },
+  {
+   "task": 11,
+   "repeat": 0,
+   "ok": true,
+   "sec": 3.8,
+   "tok": 131,
+   "err": null
+  },
+  {
+   "task": 12,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.94,
+   "tok": 24,
+   "err": null
+  },
+  {
+   "task": 13,
+   "repeat": 0,
+   "ok": false,
+   "sec": 5.34,
+   "tok": 189,
+   "err": "line 25, in <module>\n  File \"<string>\", line 15, in count_common\nAttributeError: 'list' object has no attribute 'items'\n"
+  },
+  {
+   "task": 14,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.99,
+   "tok": 99,
+   "err": null
+  },
+  {
+   "task": 15,
+   "repeat": 0,
+   "ok": false,
+   "sec": 4.83,
+   "tok": 169,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 16,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.3,
+   "tok": 35,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 17,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.84,
+   "tok": 19,
+   "err": null
+  },
+  {
+   "task": 18,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.64,
+   "tok": 48,
+   "err": null
+  },
+  {
+   "task": 19,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.93,
+   "tok": 22,
+   "err": null
+  },
+  {
+   "task": 20,
+   "repeat": 0,
+   "ok": true,
+   "sec": 6.22,
+   "tok": 220,
+   "err": null
+  },
+  {
+   "task": 21,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.23,
+   "tok": 33,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 22,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.6,
+   "tok": 46,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 23,
+   "repeat": 0,
+   "ok": true,
+   "sec": 3.07,
+   "tok": 101,
+   "err": null
+  },
+  {
+   "task": 24,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.03,
+   "tok": 26,
+   "err": "n <module>\n  File \"<string>\", line 2, in binary_to_decimal\nTypeError: int() can't convert non-string with explicit base\n"
+  },
+  {
+   "task": 25,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.81,
+   "tok": 57,
+   "err": "l last):\n  File \"<string>\", line 10, in <module>\nTypeError: find_Product() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 26,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.91,
+   "tok": 95,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 27,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.13,
+   "tok": 31,
+   "err": null
+  },
+  {
+   "task": 28,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.87,
+   "tok": 96,
+   "err": null
+  },
+  {
+   "task": 29,
+   "repeat": 0,
+   "ok": false,
+   "sec": 1.83,
+   "tok": 57,
+   "err": "t):\n  File \"<string>\", line 9, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 30,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.21,
+   "tok": 71,
+   "err": null
+  },
+  {
+   "task": 31,
+   "repeat": 0,
+   "ok": false,
+   "sec": 5.54,
+   "tok": 195,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 32,
+   "repeat": 0,
+   "ok": true,
+   "sec": 4.42,
+   "tok": 153,
+   "err": null
+  },
+  {
+   "task": 33,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.76,
+   "tok": 91,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 34,
+   "repeat": 0,
+   "ok": false,
+   "sec": 4.62,
+   "tok": 161,
+   "err": "l last):\n  File \"<string>\", line 23, in <module>\nTypeError: find_missing() takes 1 positional argument but 2 were given\n"
+  },
+  {
+   "task": 35,
+   "repeat": 0,
+   "ok": true,
+   "sec": 0.92,
+   "tok": 23,
+   "err": null
+  },
+  {
+   "task": 36,
+   "repeat": 0,
+   "ok": true,
+   "sec": 6.16,
+   "tok": 218,
+   "err": null
+  },
+  {
+   "task": 37,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.95,
+   "tok": 98,
+   "err": null
+  },
+  {
+   "task": 38,
+   "repeat": 0,
+   "ok": true,
+   "sec": 2.38,
+   "tok": 77,
+   "err": null
+  },
+  {
+   "task": 39,
+   "repeat": 0,
+   "ok": false,
+   "sec": 2.18,
+   "tok": 61,
+   "err": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+  },
+  {
+   "task": 40,
+   "repeat": 0,
+   "ok": true,
+   "sec": 1.41,
+   "tok": 40,
+   "err": null
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "review200_qwen30bmoe",
+ "card": "V100-173",
+ "model": "/models/qwen3-30b-a3b.gguf",
+ "extra": [
+  "-ncmoe",
+  "10"
+ ],
+ "commands": [
+  {
+   "cmd": [
+    "python3",
+    "/root/v161/review_eval.py",
+    "--base-url",
+    "http://127.0.0.1:18381",
+    "--model",
+    "m",
+    "--limit",
+    "200",
+    "--reps",
+    "1",
+    "--out",
+    "/srv/media/night/farm/review200_qwen30bmoe.jsonl"
+   ],
+   "rc": 0,
+   "tail": "ts=1 fp=1\n[m rep0] 140/200 elapsed=570s last=3.1s hits=2 fp=0\n[m rep0] 150/200 elapsed=610s last=5.5s hits=2 fp=0\n[m rep0] 160/200 elapsed=648s last=3.1s hits=2 fp=0\n[m rep0] 170/200 elapsed=684s last=4.2s hits=2 fp=0\n[m rep0] 180/200 elapsed=727s last=5.4s hits=1 fp=4\n[m rep0] 190/200 elapsed=768s last=6.6s hits=2 fp=1\n[m rep0] 200/200 elapsed=804s last=3.0s hits=2 fp=0\nDONE model=m elapsed=804s\n"
+  }
+ ],
+ "seconds": 804,
+ "summary": {
+  "items": 200,
+  "recall_by_category": {
+   "boundary": 0.015,
+   "null": 0.0,
+   "race": 0.0,
+   "injection": 0.91,
+   "leak": 0.71
+  },
+  "recall_mean": 0.327,
+  "findings": 526
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "cases": 60,
+ "exact_match": 0.0,
+ "by_task": {
+  "total_by_group": 0.0,
+  "dedup_keep_first": 0.0,
+  "normalize_dates": 0.0,
+  "top_n": 0.0,
+  "drop_empty": 0.0
+ },
+ "rows": [
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 11.9,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.4,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 11.9,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 11.7,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.9,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.4,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 11.7,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 11.9,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.7,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 11.9,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.8,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 11.7,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.4,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.7,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.1,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 11.6,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.1,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.0,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.6,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 11.9,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.1,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 11.6,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 12.3,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.4,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "total_by_group",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "dedup_keep_first",
+   "ok": false,
+   "sec": 12.1,
+   "got": ""
+  },
+  {
+   "task": "normalize_dates",
+   "ok": false,
+   "sec": 11.8,
+   "got": ""
+  },
+  {
+   "task": "top_n",
+   "ok": false,
+   "sec": 12.2,
+   "got": ""
+  },
+  {
+   "task": "drop_empty",
+   "ok": false,
+   "sec": 11.6,
+   "got": ""
+  }
+ ]
+}
