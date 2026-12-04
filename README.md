@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **201** - 44 positive, 69 mixed, 54 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **204** - 44 positive, 70 mixed, 56 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -240,9 +240,12 @@ Read this before quoting a number.
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | <!-- curated: do not overwrite --> | **Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding.** |
 | [V100-189](results/V100-189.md) | Real client photos through the pipeline: white catalogue on phone shots | **Ten real phone photos go through Klein img2img in 18.59 s per frame at 253.1 of 255 whiteness, one level below generated frames; the product is kept by the mask, and acceptance by the owner is not measured.** |
 | [V100-190](results/V100-190.md) | Cyrillic on a label: typography over a mask, readable at 160 px | **Typesetting beats diffusion on lettering: 10 of 10 Cyrillic names read at 160 px with zero clipping, against 2 of 5 at SDXL and 1 of 5 at FLUX; flat mock-ups leave tilt and perspective untested.** |
+| [V100-191](results/V100-191.md) | A 20-SKU batch at six seeds: throughput and the price in rubles | **No on time: 20 SKUs at six seeds take 25.8 min against a 15-minute target (12.34 s per frame, peak 11 917 MiB) because Volta runs without cuDNN; the 70 % usable share was not…** |
 | [V100-193](results/V100-193.md) | sm70-attn fork against our own llama.cpp build | **At 4k context the fork gives +4.9 % decode, one extra correct answer and 260 MiB less VRAM; its advertised +10-48 % prefill lives at 22k-174k prompts, which do not fit on 16 GB with a 27B model.** |
 | [V100-194](results/V100-194.md) | MTP head in llama.cpp: +71 % decode on Qwen3.8-27B | **One llama.cpp flag lifts decode from 16.8 to 28.7 tok/s and cuts time per task from 6.9 to 3.96 s, for one answer out of forty and 372 MiB of VRAM.** |
 | [V100-192](results/V100-192.md) | Klein img2img on a free card: white catalogue in 19 s | **On a free card Klein generates the white catalogue in 19.3 s per frame with a background of 254.0, 19.8x faster than Qwen-Edit at the same whiteness; the product is taken from the source…** |
+| [V100-195](results/V100-195.md) | vllm-fp8-w8a16-sm70: FP8 weights on a 16 GB V100 | **Negative by arithmetic: Qwen3.5-27B-FP8 ships 28.77 GB of weights against 16 GB of VRAM and the plugin matrix is TP2 on 32 GB cards; a 16 GB test needs a 7-8B block-FP8…** |
+| [V100-196](results/V100-196.md) | mistralrs-volta and Qwen4-35B-A3B: what fits into 16 GB | **Negative by arithmetic: Qwen4-35B-A3B is 32.8 GB at UD-Q4_K_M and 26.8 GB even at IQ3_XXS, so loading it whole into 16 GB is impossible; the line stays open on 32 GB…** |
 
 ## Follow-ups in progress
 
