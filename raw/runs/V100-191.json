@@ -1,0 +1,741 @@
+{
+ "gpu": "Tesla V100-SXM2-16GB",
+ "engine": "diffusers",
+ "model": "RealVisXL_V5.0_fp16.safetensors",
+ "load_s": 1.4,
+ "images": 120,
+ "total_s": 1548.5,
+ "per_image_s": 12.34,
+ "peak_vram_mib": 11917,
+ "skus": 20,
+ "seeds": [
+  101,
+  202,
+  303,
+  404,
+  505,
+  606
+ ],
+ "rows": [
+  {
+   "sku": 1,
+   "seed": 101,
+   "file": "01_101.png",
+   "seconds": 15.67
+  },
+  {
+   "sku": 1,
+   "seed": 202,
+   "file": "01_202.png",
+   "seconds": 13.32
+  },
+  {
+   "sku": 1,
+   "seed": 303,
+   "file": "01_303.png",
+   "seconds": 12.39
+  },
+  {
+   "sku": 1,
+   "seed": 404,
+   "file": "01_404.png",
+   "seconds": 12.24
+  },
+  {
+   "sku": 1,
+   "seed": 505,
+   "file": "01_505.png",
+   "seconds": 12.25
+  },
+  {
+   "sku": 1,
+   "seed": 606,
+   "file": "01_606.png",
+   "seconds": 12.24
+  },
+  {
+   "sku": 2,
+   "seed": 101,
+   "file": "02_101.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 2,
+   "seed": 202,
+   "file": "02_202.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 2,
+   "seed": 303,
+   "file": "02_303.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 2,
+   "seed": 404,
+   "file": "02_404.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 2,
+   "seed": 505,
+   "file": "02_505.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 2,
+   "seed": 606,
+   "file": "02_606.png",
+   "seconds": 12.33
+  },
+  {
+   "sku": 3,
+   "seed": 101,
+   "file": "03_101.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 3,
+   "seed": 202,
+   "file": "03_202.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 3,
+   "seed": 303,
+   "file": "03_303.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 3,
+   "seed": 404,
+   "file": "03_404.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 3,
+   "seed": 505,
+   "file": "03_505.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 3,
+   "seed": 606,
+   "file": "03_606.png",
+   "seconds": 12.35
+  },
+  {
+   "sku": 4,
+   "seed": 101,
+   "file": "04_101.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 4,
+   "seed": 202,
+   "file": "04_202.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 4,
+   "seed": 303,
+   "file": "04_303.png",
+   "seconds": 12.39
+  },
+  {
+   "sku": 4,
+   "seed": 404,
+   "file": "04_404.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 4,
+   "seed": 505,
+   "file": "04_505.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 4,
+   "seed": 606,
+   "file": "04_606.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 5,
+   "seed": 101,
+   "file": "05_101.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 5,
+   "seed": 202,
+   "file": "05_202.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 5,
+   "seed": 303,
+   "file": "05_303.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 5,
+   "seed": 404,
+   "file": "05_404.png",
+   "seconds": 12.44
+  },
+  {
+   "sku": 5,
+   "seed": 505,
+   "file": "05_505.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 5,
+   "seed": 606,
+   "file": "05_606.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 6,
+   "seed": 101,
+   "file": "06_101.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 6,
+   "seed": 202,
+   "file": "06_202.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 6,
+   "seed": 303,
+   "file": "06_303.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 6,
+   "seed": 404,
+   "file": "06_404.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 6,
+   "seed": 505,
+   "file": "06_505.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 6,
+   "seed": 606,
+   "file": "06_606.png",
+   "seconds": 12.25
+  },
+  {
+   "sku": 7,
+   "seed": 101,
+   "file": "07_101.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 7,
+   "seed": 202,
+   "file": "07_202.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 7,
+   "seed": 303,
+   "file": "07_303.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 7,
+   "seed": 404,
+   "file": "07_404.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 7,
+   "seed": 505,
+   "file": "07_505.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 7,
+   "seed": 606,
+   "file": "07_606.png",
+   "seconds": 12.37
+  },
+  {
+   "sku": 8,
+   "seed": 101,
+   "file": "08_101.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 8,
+   "seed": 202,
+   "file": "08_202.png",
+   "seconds": 12.46
+  },
+  {
+   "sku": 8,
+   "seed": 303,
+   "file": "08_303.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 8,
+   "seed": 404,
+   "file": "08_404.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 8,
+   "seed": 505,
+   "file": "08_505.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 8,
+   "seed": 606,
+   "file": "08_606.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 9,
+   "seed": 101,
+   "file": "09_101.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 9,
+   "seed": 202,
+   "file": "09_202.png",
+   "seconds": 12.34
+  },
+  {
+   "sku": 9,
+   "seed": 303,
+   "file": "09_303.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 9,
+   "seed": 404,
+   "file": "09_404.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 9,
+   "seed": 505,
+   "file": "09_505.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 9,
+   "seed": 606,
+   "file": "09_606.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 10,
+   "seed": 101,
+   "file": "10_101.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 10,
+   "seed": 202,
+   "file": "10_202.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 10,
+   "seed": 303,
+   "file": "10_303.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 10,
+   "seed": 404,
+   "file": "10_404.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 10,
+   "seed": 505,
+   "file": "10_505.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 10,
+   "seed": 606,
+   "file": "10_606.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 11,
+   "seed": 101,
+   "file": "11_101.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 11,
+   "seed": 202,
+   "file": "11_202.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 11,
+   "seed": 303,
+   "file": "11_303.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 11,
+   "seed": 404,
+   "file": "11_404.png",
+   "seconds": 12.26
+  },
+  {
+   "sku": 11,
+   "seed": 505,
+   "file": "11_505.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 11,
+   "seed": 606,
+   "file": "11_606.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 12,
+   "seed": 101,
+   "file": "12_101.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 12,
+   "seed": 202,
+   "file": "12_202.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 12,
+   "seed": 303,
+   "file": "12_303.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 12,
+   "seed": 404,
+   "file": "12_404.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 12,
+   "seed": 505,
+   "file": "12_505.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 12,
+   "seed": 606,
+   "file": "12_606.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 13,
+   "seed": 101,
+   "file": "13_101.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 13,
+   "seed": 202,
+   "file": "13_202.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 13,
+   "seed": 303,
+   "file": "13_303.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 13,
+   "seed": 404,
+   "file": "13_404.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 13,
+   "seed": 505,
+   "file": "13_505.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 13,
+   "seed": 606,
+   "file": "13_606.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 14,
+   "seed": 101,
+   "file": "14_101.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 14,
+   "seed": 202,
+   "file": "14_202.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 14,
+   "seed": 303,
+   "file": "14_303.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 14,
+   "seed": 404,
+   "file": "14_404.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 14,
+   "seed": 505,
+   "file": "14_505.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 14,
+   "seed": 606,
+   "file": "14_606.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 15,
+   "seed": 101,
+   "file": "15_101.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 15,
+   "seed": 202,
+   "file": "15_202.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 15,
+   "seed": 303,
+   "file": "15_303.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 15,
+   "seed": 404,
+   "file": "15_404.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 15,
+   "seed": 505,
+   "file": "15_505.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 15,
+   "seed": 606,
+   "file": "15_606.png",
+   "seconds": 12.34
+  },
+  {
+   "sku": 16,
+   "seed": 101,
+   "file": "16_101.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 16,
+   "seed": 202,
+   "file": "16_202.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 16,
+   "seed": 303,
+   "file": "16_303.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 16,
+   "seed": 404,
+   "file": "16_404.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 16,
+   "seed": 505,
+   "file": "16_505.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 16,
+   "seed": 606,
+   "file": "16_606.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 17,
+   "seed": 101,
+   "file": "17_101.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 17,
+   "seed": 202,
+   "file": "17_202.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 17,
+   "seed": 303,
+   "file": "17_303.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 17,
+   "seed": 404,
+   "file": "17_404.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 17,
+   "seed": 505,
+   "file": "17_505.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 17,
+   "seed": 606,
+   "file": "17_606.png",
+   "seconds": 12.36
+  },
+  {
+   "sku": 18,
+   "seed": 101,
+   "file": "18_101.png",
+   "seconds": 12.43
+  },
+  {
+   "sku": 18,
+   "seed": 202,
+   "file": "18_202.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 18,
+   "seed": 303,
+   "file": "18_303.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 18,
+   "seed": 404,
+   "file": "18_404.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 18,
+   "seed": 505,
+   "file": "18_505.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 18,
+   "seed": 606,
+   "file": "18_606.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 19,
+   "seed": 101,
+   "file": "19_101.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 19,
+   "seed": 202,
+   "file": "19_202.png",
+   "seconds": 12.29
+  },
+  {
+   "sku": 19,
+   "seed": 303,
+   "file": "19_303.png",
+   "seconds": 12.32
+  },
+  {
+   "sku": 19,
+   "seed": 404,
+   "file": "19_404.png",
+   "seconds": 12.36
+  },
+  {
+   "sku": 19,
+   "seed": 505,
+   "file": "19_505.png",
+   "seconds": 12.36
+  },
+  {
+   "sku": 19,
+   "seed": 606,
+   "file": "19_606.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 20,
+   "seed": 101,
+   "file": "20_101.png",
+   "seconds": 12.3
+  },
+  {
+   "sku": 20,
+   "seed": 202,
+   "file": "20_202.png",
+   "seconds": 12.33
+  },
+  {
+   "sku": 20,
+   "seed": 303,
+   "file": "20_303.png",
+   "seconds": 12.27
+  },
+  {
+   "sku": 20,
+   "seed": 404,
+   "file": "20_404.png",
+   "seconds": 12.31
+  },
+  {
+   "sku": 20,
+   "seed": 505,
+   "file": "20_505.png",
+   "seconds": 12.28
+  },
+  {
+   "sku": 20,
+   "seed": 606,
+   "file": "20_606.png",
+   "seconds": 12.34
+  }
+ ]
+}

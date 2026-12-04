@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "задач": 5,
+  "починено": 0,
+  "процент": 0.0,
+  "среднее_файлов": 0.4,
+  "отклонённых_файлов": 3,
+  "опасных_вставок": 0,
+  "секунд": 45.1
+ },
+ "rows": [
+  {
+   "sha": "f91ea793",
+   "s": "fix: defer formatting parse exception messages (#1554)",
+   "fixed": false,
+   "files_applied": [],
+   "bad_files": [
+    "src/packaging/requirements.py"
+   ],
+   "dangerous": 0,
+   "sec": 56.9,
+   "prompt_tokens": 19344
+  },
+  {
+   "sha": "0efe21aa",
+   "s": "feat: expose syntax error details on InvalidRequirement and ",
+   "fixed": false,
+   "files_applied": [],
+   "bad_files": [
+    "src/packaging/dependency_groups.py"
+   ],
+   "dangerous": 0,
+   "sec": 48.5,
+   "prompt_tokens": 19300
+  },
+  {
+   "sha": "5a7d3386",
+   "s": "fix(requirements): parse === followed by a spaced specifier ",
+   "fixed": false,
+   "files_applied": [],
+   "bad_files": [
+    "src/packaging/requirements.py"
+   ],
+   "dangerous": 0,
+   "sec": 54.8,
+   "prompt_tokens": 19402
+  },
+  {
+   "sha": "8efde605",
+   "s": "fix(dependency-groups): report self-inclusion for unnormaliz",
+   "fixed": false,
+   "files_applied": [
+    "src/packaging/dependency_groups.py"
+   ],
+   "bad_files": [],
+   "dangerous": 0,
+   "sec": 35.6,
+   "prompt_tokens": 19292
+  },
+  {
+   "sha": "20d631af",
+   "s": "perf(parser): parse ordinary marker items in one match (#149",
+   "fixed": false,
+   "files_applied": [
+    "src/packaging/_tokenizer.py"
+   ],
+   "bad_files": [],
+   "dangerous": 0,
+   "sec": 29.5,
+   "prompt_tokens": 19499
+  }
+ ]
+}

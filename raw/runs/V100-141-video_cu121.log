@@ -1,0 +1,25 @@
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.07s/it][A
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.24s/it][ALoading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+Loading pipeline components...:  20%|██        | 1/5 [00:02<00:10,  2.54s/it]The config attributes {'invert_scale_latents': False} were passed to AutoencoderKLCogVideoX, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading pipeline components...:  40%|████      | 2/5 [00:02<00:03,  1.27s/it]Loading pipeline components...:  60%|██████    | 3/5 [00:06<00:04,  2.32s/it]Loading pipeline components...:  80%|████████  | 4/5 [00:06<00:01,  1.51s/it]Loading pipeline components...: 100%|██████████| 5/5 [00:06<00:00,  1.36s/it]
+модель загружена за 7 с
+{
+ "промпт": "A greenhouse shelf with blooming begonias, soft daylight, ca",
+ "разрешение": "480x320",
+ "кадров_запрошено": 17,
+ "шагов": 20,
+ "секунд_загрузки": 7,
+ "секунд_генерации": 46,
+ "секунд_на_кадр": 2.7,
+ "VRAM_пик_МиБ": 11119,
+ "кадров": 17,
+ "размер": "480x320",
+ "резкость_медиана": 272.2,
+ "резкость_мин": 230.9,
+ "движение_медиана": 10.8,
+ "замерших_кадров": 0
+}

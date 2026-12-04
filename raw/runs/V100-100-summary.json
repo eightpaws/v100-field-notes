@@ -1,0 +1,56 @@
+{
+ "load_s": 1.6,
+ "presets": {
+  "catalog_white": {
+   "n": 5,
+   "border_mean": [
+    219.5,
+    214.1,
+    213.4
+   ],
+   "border_spread_rgb": [
+    3.9,
+    4.9,
+    5.8
+   ],
+   "luma_mean": 215.7,
+   "luma_spread": 4.7,
+   "sec_mean": 11.51,
+   "vram_peak_gb": 5.37
+  },
+  "warm_interior": {
+   "n": 5,
+   "border_mean": [
+    203.1,
+    187.2,
+    171.1
+   ],
+   "border_spread_rgb": [
+    4.0,
+    4.4,
+    5.6
+   ],
+   "luma_mean": 187.2,
+   "luma_spread": 4.6,
+   "sec_mean": 10.54,
+   "vram_peak_gb": 5.37
+  },
+  "flatlay_social": {
+   "n": 5,
+   "border_mean": [
+    202.8,
+    176.7,
+    161.6
+   ],
+   "border_spread_rgb": [
+    5.8,
+    8.2,
+    9.1
+   ],
+   "luma_mean": 180.4,
+   "luma_spread": 7.6,
+   "sec_mean": 9.98,
+   "vram_peak_gb": 5.37
+  }
+ }
+}

@@ -1,0 +1,19 @@
+картинок: 6
+8marta.jpg               lanczos 37.64 дБ / 0.980 | esrgan 31.78 дБ / 0.940 | 0.9 с
+biznes.jpg               lanczos 36.75 дБ / 0.975 | esrgan 33.23 дБ / 0.951 | 0.75 с
+dostavka.jpg             lanczos 35.61 дБ / 0.973 | esrgan 27.85 дБ / 0.890 | 0.75 с
+osen.jpg                 lanczos 39.01 дБ / 0.974 | esrgan 32.46 дБ / 0.929 | 0.75 с
+svadba.jpg               lanczos 43.42 дБ / 0.989 | esrgan 37.15 дБ / 0.969 | 0.75 с
+vesna.jpg                lanczos 43.96 дБ / 0.991 | esrgan 38.53 дБ / 0.975 | 0.75 с
+{
+ "картинок": 6,
+ "lanczos_psnr": 39.398,
+ "lanczos_ssim": 0.98,
+ "esrgan_psnr": 33.5,
+ "esrgan_ssim": 0.942,
+ "esrgan_секунд": 0.775,
+ "vrgb_пик_МиБ": 2445,
+ "резкость_оригинал": 12.0,
+ "резкость_lanczos": 6.4,
+ "резкость_esrgan": 18.3
+}

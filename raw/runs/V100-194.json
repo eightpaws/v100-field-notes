@@ -1,0 +1,23 @@
+{
+ "gpu": "Tesla V100-SXM2-16GB",
+ "model": "Qwen3.8-27B-UD-Q4_K_M-clean.gguf",
+ "engine": "llama.cpp build12359 (b1b770d90), CUDA sm_70",
+ "runs": {
+  "baseline": {
+   "vram_mib": 14847,
+   "seconds": 279.0,
+   "tail": "RESULT {\"base_url\": \"http://127.0.0.1:18600\", \"model\": \"baseline\", \"tasks\": 40, \"repeats\": 1, \"runs\": 40, \"passed\": 26, \"pass@1\": 0.65, \"avg_sec\": 6.9, \"tok_s\": 16.8}",
+   "pass@1": 0.65,
+   "tok_s": 16.8,
+   "avg_sec": 6.9
+  },
+  "mtp": {
+   "vram_mib": 15219,
+   "seconds": 161.4,
+   "tail": "RESULT {\"base_url\": \"http://127.0.0.1:18600\", \"model\": \"mtp\", \"tasks\": 40, \"repeats\": 1, \"runs\": 40, \"passed\": 25, \"pass@1\": 0.625, \"avg_sec\": 3.96, \"tok_s\": 28.7}",
+   "pass@1": 0.625,
+   "tok_s": 28.7,
+   "avg_sec": 3.96
+  }
+ }
+}

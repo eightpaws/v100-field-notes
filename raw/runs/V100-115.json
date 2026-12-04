@@ -1,0 +1,27 @@
+{
+ "p109": {
+  "build_rc": -15,
+  "build_s": 210.9,
+  "build_tail": "286d8c291daa: Pulling fs layer\nDEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/"
+ },
+ "api_client": {
+  "build_rc": 2,
+  "build_s": 34.8,
+  "build_tail": "DEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/\nThe command '/bin/sh -c if [ -d \"tests\" ]; then pytest; fi' returned a non-zero code: 2"
+ },
+ "cli_etl": {
+  "build_rc": 1,
+  "build_s": 12.8,
+  "build_tail": "\u001b[0mDEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/\nThe command '/bin/sh -c pip install --no-cache-dir -r requirements.txt' returned a non-zero code: 1"
+ },
+ "fastapi_jwt": {
+  "build_rc": 1,
+  "build_s": 4.2,
+  "build_tail": "\u001b[0mDEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/\nThe command '/bin/sh -c pip install --no-cache-dir -r requirements.txt' returned a non-zero code: 1"
+ },
+ "web114": {
+  "build_rc": 1,
+  "build_s": 3.5,
+  "build_tail": "\u001b[0mDEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/\nThe command '/bin/sh -c pip install --no-cache-dir -r requirements.txt' returned a non-zero code: 1"
+ }
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "file": "attempt_01.html",
+  "chars": 3814,
+  "sec": 11.8,
+  "raw_chars": 3826
+ },
+ {
+  "n": 2,
+  "file": "attempt_02.html",
+  "chars": 4274,
+  "sec": 10.3,
+  "raw_chars": 4286
+ },
+ {
+  "n": 3,
+  "file": "attempt_03.html",
+  "chars": 3943,
+  "sec": 9.8,
+  "raw_chars": 3955
+ },
+ {
+  "n": 4,
+  "file": "attempt_04.html",
+  "chars": 4980,
+  "sec": 12.8,
+  "raw_chars": 4992
+ },
+ {
+  "n": 5,
+  "file": "attempt_05.html",
+  "chars": 3429,
+  "sec": 10.2,
+  "raw_chars": 3441
+ },
+ {
+  "n": 6,
+  "file": "attempt_06.html",
+  "chars": 4405,
+  "sec": 11.1,
+  "raw_chars": 4417
+ },
+ {
+  "n": 7,
+  "file": "attempt_07.html",
+  "chars": 4519,
+  "sec": 11.1,
+  "raw_chars": 4531
+ },
+ {
+  "n": 8,
+  "file": "attempt_08.html",
+  "chars": 4866,
+  "sec": 12.4,
+  "raw_chars": 4878
+ },
+ {
+  "n": 9,
+  "file": "attempt_09.html",
+  "chars": 3176,
+  "sec": 9.9,
+  "raw_chars": 3188
+ },
+ {
+  "n": 10,
+  "file": "attempt_10.html",
+  "chars": 3901,
+  "sec": 9.7,
+  "raw_chars": 3913
+ }
+]

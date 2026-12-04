@@ -1,0 +1,299 @@
+{
+ "item": "a bouquet of pink peonies wrapped in a kraft paper cone",
+ "config": {
+  "item": "a bouquet of pink peonies wrapped in a kraft paper cone",
+  "width": 832,
+  "height": 1216,
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "presets": [
+   {
+    "name": "catalog_white",
+    "prefix": "E-commerce catalog photo of",
+    "suffix": "on a pure white seamless background, soft even daylight from a large window, no color cast, no props, all details visible, sharp focus, product fills two thirds of the frame",
+    "negative": "dark background, harsh shadows, clutter, props, text, watermark, hands, people, oversaturated",
+    "steps": 30,
+    "cfg": 6.0
+   },
+   {
+    "name": "warm_interior",
+    "prefix": "Lifestyle product photo of",
+    "suffix": "on a light beige linen table beside a large window, warm soft daylight, cozy home interior, natural soft shadows, shallow depth of field, calm palette",
+    "negative": "dark room, neon light, clutter, text, watermark, people, hands, harsh contrast",
+    "steps": 30,
+    "cfg": 6.0
+   },
+   {
+    "name": "flatlay_social",
+    "prefix": "Top-down flat lay photo of",
+    "suffix": "centered on light beige paper, soft daylight, generous empty space at the top for text, pastel palette, social media post, crisp detail",
+    "negative": "dark background, harsh shadows, clutter, text, watermark, tilted horizon, perspective distortion",
+    "steps": 28,
+    "cfg": 6.5
+   }
+  ]
+ },
+ "load_s": 1.6,
+ "images": [
+  {
+   "preset": "catalog_white",
+   "seed": 101,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/01_catalog_white_101.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 14.27,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    219.7,
+    217.0,
+    218.5
+   ],
+   "border_noise": 14.2
+  },
+  {
+   "preset": "catalog_white",
+   "seed": 102,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/02_catalog_white_102.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 11.49,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    212.4,
+    205.2,
+    202.9
+   ],
+   "border_noise": 31.6
+  },
+  {
+   "preset": "catalog_white",
+   "seed": 103,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/03_catalog_white_103.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.76,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    223.8,
+    215.7,
+    213.5
+   ],
+   "border_noise": 27.1
+  },
+  {
+   "preset": "catalog_white",
+   "seed": 104,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/04_catalog_white_104.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.54,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    222.5,
+    219.4,
+    219.1
+   ],
+   "border_noise": 15.1
+  },
+  {
+   "preset": "catalog_white",
+   "seed": 105,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/05_catalog_white_105.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.51,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    219.3,
+    213.1,
+    212.8
+   ],
+   "border_noise": 22.6
+  },
+  {
+   "preset": "warm_interior",
+   "seed": 101,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/06_warm_interior_101.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.48,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    208.8,
+    191.0,
+    176.4
+   ],
+   "border_noise": 36.0
+  },
+  {
+   "preset": "warm_interior",
+   "seed": 102,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/07_warm_interior_102.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.5,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    204.7,
+    192.7,
+    175.0
+   ],
+   "border_noise": 29.0
+  },
+  {
+   "preset": "warm_interior",
+   "seed": 103,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/08_warm_interior_103.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.56,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    200.3,
+    184.0,
+    169.0
+   ],
+   "border_noise": 35.5
+  },
+  {
+   "preset": "warm_interior",
+   "seed": 104,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/09_warm_interior_104.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.57,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    197.1,
+    180.7,
+    161.2
+   ],
+   "border_noise": 46.6
+  },
+  {
+   "preset": "warm_interior",
+   "seed": 105,
+   "steps": 30,
+   "cfg": 6.0,
+   "path": "/srv/media/night/v100_100/10_warm_interior_105.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.57,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    204.8,
+    187.6,
+    174.0
+   ],
+   "border_noise": 37.5
+  },
+  {
+   "preset": "flatlay_social",
+   "seed": 101,
+   "steps": 28,
+   "cfg": 6.5,
+   "path": "/srv/media/night/v100_100/11_flatlay_social_101.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.0,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    199.0,
+    171.7,
+    156.5
+   ],
+   "border_noise": 41.6
+  },
+  {
+   "preset": "flatlay_social",
+   "seed": 102,
+   "steps": 28,
+   "cfg": 6.5,
+   "path": "/srv/media/night/v100_100/12_flatlay_social_102.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 10.02,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    198.9,
+    167.6,
+    150.7
+   ],
+   "border_noise": 43.2
+  },
+  {
+   "preset": "flatlay_social",
+   "seed": 103,
+   "steps": 28,
+   "cfg": 6.5,
+   "path": "/srv/media/night/v100_100/13_flatlay_social_103.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 9.96,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    202.4,
+    177.0,
+    160.9
+   ],
+   "border_noise": 39.3
+  },
+  {
+   "preset": "flatlay_social",
+   "seed": 104,
+   "steps": 28,
+   "cfg": 6.5,
+   "path": "/srv/media/night/v100_100/14_flatlay_social_104.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 9.99,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    214.2,
+    191.8,
+    178.0
+   ],
+   "border_noise": 20.7
+  },
+  {
+   "preset": "flatlay_social",
+   "seed": 105,
+   "steps": 28,
+   "cfg": 6.5,
+   "path": "/srv/media/night/v100_100/15_flatlay_social_105.png",
+   "w": 832,
+   "h": 1216,
+   "sec": 9.95,
+   "vram_peak_gb": 5.37,
+   "border_rgb": [
+    199.7,
+    175.5,
+    161.8
+   ],
+   "border_noise": 39.7
+  }
+ ]
+}

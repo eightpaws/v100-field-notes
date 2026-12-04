@@ -1,0 +1,28 @@
+{
+ "gpu": "Tesla V100-SXM2-16GB",
+ "engine": "llama.cpp build129 (CUDA sm_70)",
+ "model": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+ "ctx_requested": 131072,
+ "kv": "q4_0/q4_0",
+ "bench_262k": {
+  "rc": 0,
+  "seconds": 2.9,
+  "prefill": 3336.1,
+  "decode": 124.5
+ },
+ "needle_60k": {
+  "seconds": 45.3,
+  "prompt_tokens": 58344,
+  "ttft_ms": 45349.6,
+  "answer": "```",
+  "found": false
+ },
+ "needle_120k": {
+  "seconds": 134.8,
+  "prompt_tokens": 117744,
+  "ttft_ms": 134752.0,
+  "answer": "```\nока 333: техничес мусор длязороролон.\n```ока 333: техничес",
+  "found": false
+ },
+ "vram_mib": 7129
+}

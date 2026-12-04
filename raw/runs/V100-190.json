@@ -1,0 +1,100 @@
+{
+ "engine": "Pillow + DejaVuSans-Bold, tesseract rus+eng",
+ "skus": 10,
+ "readable_160_share": 1.0,
+ "clipped": 0,
+ "mean_recall_1200": 0.9,
+ "mean_recall_160": 1.0,
+ "rows": [
+  {
+   "n": 1,
+   "name": "МЁД АКАЦИЕВЫЙ",
+   "clipped": false,
+   "font_px": 96,
+   "recall_1200": 0.5,
+   "recall_160": 1.0,
+   "ocr_160": "000 ПАСЕКА МЁД АКАЦИЕВЫЙ"
+  },
+  {
+   "n": 2,
+   "name": "РОЗОВОЕ МАСЛО",
+   "clipped": false,
+   "font_px": 96,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "АРОМАТЕКА РОЗОВОЕ МАСЛО"
+  },
+  {
+   "n": 3,
+   "name": "МЫЛО ЛАВАНДОВОЕ",
+   "clipped": false,
+   "font_px": 78,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "ЧистотА МЫЛО ЛАВАНДОВОЕ"
+  },
+  {
+   "n": 4,
+   "name": "ЧАЙ ЧЁРНЫЙ",
+   "clipped": false,
+   "font_px": 126,
+   "recall_1200": 0.5,
+   "recall_160": 1.0,
+   "ocr_160": "листовой ЧАЙ ЧЁРНЫЙ"
+  },
+  {
+   "n": 5,
+   "name": "СВЕЧА ВОСКОВАЯ",
+   "clipped": false,
+   "font_px": 90,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "ТЕПЛЫЙ ВЕЧЕР СВЕЧА ВОСКОВАЯ"
+  },
+  {
+   "n": 6,
+   "name": "КРЕМ ДЛЯ РУК",
+   "clipped": false,
+   "font_px": 114,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "зимний КРЕМ ДЛЯ РУК"
+  },
+  {
+   "n": 7,
+   "name": "ВАРЕНЬЕ ИЗ ГРУШИ",
+   "clipped": false,
+   "font_px": 84,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "БАБУШКИН ПОГРЕБ. ВАРЕНЬЕ ИЗ ГРУШИ"
+  },
+  {
+   "n": 8,
+   "name": "ШАМПУНЬ ТРАВЯНОЙ",
+   "clipped": false,
+   "font_px": 78,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "лесной ШАМПУНЬ ТРАВЯНОЙ"
+  },
+  {
+   "n": 9,
+   "name": "ПАСТИЛА ЯБЛОЧНАЯ",
+   "clipped": false,
+   "font_px": 78,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "can ПАСТИЛА ЯБЛОЧНАЯ"
+  },
+  {
+   "n": 10,
+   "name": "МАСЛО ОЛИВКОВОЕ",
+   "clipped": false,
+   "font_px": 84,
+   "recall_1200": 1.0,
+   "recall_160": 1.0,
+   "ocr_160": "ПЕРВЫЙ отжим МАСЛО ОЛИВКОВОЕ"
+  }
+ ]
+}

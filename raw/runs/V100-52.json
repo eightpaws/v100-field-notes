@@ -1,0 +1,23 @@
+{
+ "gpu": "Tesla V100-SXM2-16GB",
+ "model": "qwen3-coder-30b-a3b-q4_k_m.gguf",
+ "iterations": [
+  {
+   "iteration": 1,
+   "green": false,
+   "log_tail": "Traceback (most recent call last):\n  File \"/tmp/tmpxlvwkz_q/tests.py\", line 4, in <module>\n    assert parse_duration(\"2h30m\") == 9000, parse_duration(\"2h30m\")\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpxlvwkz_q/solution.py\", line 4, in parse_duration\n    for value, unit in re.findall(r\"(\\d+)([hms])\", text):\n                       ^^\nNameError: name 're' is not defined. Did you forget to import 're'?"
+  },
+  {
+   "iteration": 2,
+   "green": false,
+   "log_tail": "Traceback (most recent call last):\n  File \"/tmp/tmpxlvwkz_q/tests.py\", line 8, in <module>\n    assert merge_intervals([(1, 10), (2, 3)]) == [(1, 10)]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+  },
+  {
+   "iteration": 3,
+   "green": true,
+   "log_tail": "OK"
+  }
+ ],
+ "total_s": 7.7,
+ "fixed_file": "import re\n\ndef parse_duration(text):\n    \"\"\"'2h30m' -> 9000 seconds.\"\"\"\n    total = 0\n    for value, unit in re.findall(r\"(\\d+)([hms])\", text):\n        total += int(value) * {\"h\": 3600, \"m\": 60, \"s\": 1}[unit]\n    return total\n\n\ndef merge_intervals(intervals):\n    \"\"\"[(1,3),(2,5),(8,9)] -> [(1,5),(8,9)]\"\"\"\n    if not intervals:\n        return []\n    out = []\n    for start, end in sorted(intervals):\n        if out and start <= out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], end))\n        else:\n            out.append((start, end))\n    return out\n\n\ndef top_k(rows, key, k):\n    return sorted(rows, key=lambda r: r[key], reverse=True)[:k]\n"
+}

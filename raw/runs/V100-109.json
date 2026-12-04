@@ -1,0 +1,32 @@
+{
+ "files": 11,
+ "loc": 634,
+ "bandit_total": 25,
+ "bandit_sev": {
+  "HIGH": 0,
+  "MEDIUM": 0,
+  "LOW": 25
+ },
+ "tests_passed": 0,
+ "tests_failed": 0,
+ "api": {
+  "entry": "main:app",
+  "paths": 0,
+  "ok": 0,
+  "server_errors": 0,
+  "notes": "uvicorn не поднялся"
+ },
+ "plan": [
+  "README.md",
+  ".env.example",
+  "requirements.txt",
+  "Dockerfile",
+  "main.py",
+  "models.py",
+  "schemas.py",
+  "auth.py",
+  "notes.py",
+  "tests/test_auth.py",
+  "tests/test_notes.py"
+ ]
+}

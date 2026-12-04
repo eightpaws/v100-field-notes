@@ -1,0 +1,5 @@
+start 2026-12-04T04:01:08+00:00
+7257 MiB
+job=ecd4a3e0-b0bd-4f5c-9a20-f79dc7df680c
+status=done 1.0 готово seconds=102 peak_vram=12343MiB
+OUT /srv/media/night/v100_38_probe.json
