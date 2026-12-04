@@ -948,6 +948,12 @@
   "verdict": "Take qwen2.5-14b or gemma-3-12b at t=0.3-0.7. Temperature moves the result by at most two points inside a model, while the gap between models reaches 39 points. 30B MoE loses on strict JSON and is three times slower; deepseek-r1 is unusable for formats because of reasoning wrappers."
  },
  {
+  "id": "V100-171-hard",
+  "title": "hard - Russian instruction following: a hard set the easy one could not separate",
+  "result_type": "mixed",
+  "verdict": "On this card the wall is obedience, not knowledge: every model copies figures almost perfectly (0.92) and refuses correctly (0.86), while almost none notices two mutually exclusive demands (0.23). A 30B MoE is the worst of the seven at instruction following (0.57, JSON 0.24), so \"bigger model\" buys nothing here; gemma-3-12b and vikhr-nemo-12b at t=0 tie for first, and differentials inside 0.01 are not resolvable on 24 tasks."
+ },
+ {
   "id": "V100-172",
   "title": "Code: models, quantisation and temperature on MBPP",
   "result_type": "unstated",
@@ -1044,22 +1050,40 @@
   "verdict": "Klein repaints the product (SSIM 0.265 / -0.081 / 0.377) and cannot replace an editor, but as a background generator on a free card it runs in 25.1 s and reaches 254.4 out of 255."
  },
  {
+  "id": "V100-189",
+  "title": "Real client photos through the pipeline: white catalogue on phone shots",
+  "result_type": "positive",
+  "verdict": "Ten real phone photographs go through Klein img2img in 18.59 s per frame with a border whiteness of 253.1 of 255, one level below the generated frames and slightly faster; the product is kept by the mask. Acceptance by the owner is not measured, only the edge metric, and Qwen-Edit was not run, so the 19.8x claim of V100-192 is not reproduced."
+ },
+ {
+  "id": "V100-190",
+  "title": "Cyrillic on a label: typography over a mask, readable at 160 px",
+  "result_type": "positive",
+  "verdict": "Typesetting solves lettering where diffusion does not: 10 of 10 Cyrillic names read at 160 px with zero clipping and mean recall 0.90 on the full card, against 2 of 5 at SDXL and 1 of 5 at FLUX. The mock-ups are flat, so tilt, perspective and surface shadow - the things that break a real overlay - are untested."
+ },
+ {
   "id": "V100-192",
   "title": "Klein img2img on a free card: white catalogue in 19 s",
   "result_type": "positive",
   "verdict": "Positive. On a free card Klein generates the white catalogue in 19.3 s per frame with a background of 254.0, 19.8x faster than Qwen-Edit at the same whiteness."
  },
  {
+  "id": "V100-193",
+  "title": "sm70-attn fork against our own llama.cpp build",
+  "result_type": "mixed",
+  "verdict": "At 4k context the sm70-attn fork gives 29.9 tok/s against 28.5 for build129, one extra correct answer out of forty and 260 MiB less VRAM - +4.9 %, not a turnaround. The advertised +10-48 % prefill lives at 22k-174k prompts, where the D256 kernel takes up to 61 % of prefill time, and measuring that needs a model that fits with a large KV cache."
+ },
+ {
+  "id": "V100-194",
+  "title": "MTP head in llama.cpp: +71 % decode on Qwen3.8-27B",
+  "result_type": "positive",
+  "verdict": "The MTP flag lifts decode from 16.8 to 28.7 tok/s on Qwen3.8-27B at 4k context, cutting time per MBPP task from 6.9 to 3.96 s, for one answer out of forty and 372 MiB of VRAM. Turn it on; the quality loss sits exactly on the 0.025 boundary."
+ },
+ {
   "id": "4060ti-capabilities-vs-v100",
   "title": "4060ti-capabilities-vs-v100",
   "result_type": "unstated",
   "verdict": "The split is clean and measured: the 4060 Ti is the card that can train QLoRA at 398 tok/s (3B) and run bf16 paths, while the V100 is the card that serves inference with 900 GB/s and answers prefill-bound requests; routing training to the 4060 Ti and serving to the V100 is the rule these numbers support."
- },
- {
-  "id": "V100-171-hard",
-  "title": "hard - Russian instruction following: a hard set the easy one could not separate",
-  "result_type": "mixed",
-  "verdict": "On this card the wall is obedience, not knowledge: every model copies figures almost perfectly (0.92) and refuses correctly (0.86), while almost none notices two mutually exclusive demands (0.23). A 30B MoE is the worst of the seven at instruction following (0.57, JSON 0.24), so \"bigger model\" buys nothing here; gemma-3-12b and vikhr-nemo-12b at t=0 tie for first, and differentials inside 0.01 are not resolvable on 24 tasks."
  },
  {
   "id": "background-swap-three-methods",

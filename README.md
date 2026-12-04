@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **197** - 41 positive, 68 mixed, 54 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **201** - 44 positive, 69 mixed, 54 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -238,6 +238,10 @@ Read this before quoting a number.
 | [upscale-for-print](results/upscale-for-print.md) | <!-- curated: do not overwrite --> | **Mixed. The GAN half is measured and inspected: Real-ESRGAN at 0,9 s per frame is acceptable for A4 after colour correction but adds no real texture, while 4x-UltraSharp in this form is…** |
 | [video-cogvideox-blocked](results/video-cogvideox-blocked.md) | <!-- curated: do not overwrite --> | **With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146.** |
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | <!-- curated: do not overwrite --> | **Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding.** |
+| [V100-189](results/V100-189.md) | Real client photos through the pipeline: white catalogue on phone shots | **Ten real phone photos go through Klein img2img in 18.59 s per frame at 253.1 of 255 whiteness, one level below generated frames; the product is kept by the mask, and acceptance by the owner is not measured.** |
+| [V100-190](results/V100-190.md) | Cyrillic on a label: typography over a mask, readable at 160 px | **Typesetting beats diffusion on lettering: 10 of 10 Cyrillic names read at 160 px with zero clipping, against 2 of 5 at SDXL and 1 of 5 at FLUX; flat mock-ups leave tilt and perspective untested.** |
+| [V100-193](results/V100-193.md) | sm70-attn fork against our own llama.cpp build | **At 4k context the fork gives +4.9 % decode, one extra correct answer and 260 MiB less VRAM; its advertised +10-48 % prefill lives at 22k-174k prompts, which do not fit on 16 GB with a 27B model.** |
+| [V100-194](results/V100-194.md) | MTP head in llama.cpp: +71 % decode on Qwen3.8-27B | **One llama.cpp flag lifts decode from 16.8 to 28.7 tok/s and cuts time per task from 6.9 to 3.96 s, for one answer out of forty and 372 MiB of VRAM.** |
 | [V100-192](results/V100-192.md) | Klein img2img on a free card: white catalogue in 19 s | **On a free card Klein generates the white catalogue in 19.3 s per frame with a background of 254.0, 19.8x faster than Qwen-Edit at the same whiteness; the product is taken from the source…** |
 
 ## Follow-ups in progress
