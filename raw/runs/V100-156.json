@@ -1,0 +1,439 @@
+{
+ "card": "V100-156",
+ "model": "Qwen3.8-27B-PXQN-OneCard",
+ "ctx": 8192,
+ "np": 1,
+ "n_tokens": 128,
+ "levels": [
+  {
+   "clients": 1,
+   "reps": 3,
+   "ttft_median_ms": 296.7,
+   "ttft_p95_ms": 307.2,
+   "agg_tok_s_mean": 90.9,
+   "waves": [
+    {
+     "n": 1,
+     "wall_s": 2.1,
+     "ok": 1,
+     "failed": 0,
+     "ttft_median_ms": 294.3,
+     "ttft_p95_ms": 294.3,
+     "ttft_max_ms": 294.3,
+     "agg_tok_s": 61.0,
+     "tokens": 128,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 294.3,
+       "wall_ms": 2097.4,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "wall_s": 1.34,
+     "ok": 1,
+     "failed": 0,
+     "ttft_median_ms": 307.2,
+     "ttft_p95_ms": 307.2,
+     "ttft_max_ms": 307.2,
+     "agg_tok_s": 95.3,
+     "tokens": 128,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 307.2,
+       "wall_ms": 1342.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "wall_s": 1.1,
+     "ok": 1,
+     "failed": 0,
+     "ttft_median_ms": 296.7,
+     "ttft_p95_ms": 296.7,
+     "ttft_max_ms": 296.7,
+     "agg_tok_s": 116.4,
+     "tokens": 128,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 296.7,
+       "wall_ms": 1098.0,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "clients": 2,
+   "reps": 3,
+   "ttft_median_ms": 839.7,
+   "ttft_p95_ms": 2257.4,
+   "agg_tok_s_mean": 105.5,
+   "waves": [
+    {
+     "n": 2,
+     "wall_s": 3.06,
+     "ok": 2,
+     "failed": 0,
+     "ttft_median_ms": 1240.4,
+     "ttft_p95_ms": 2257.4,
+     "ttft_max_ms": 2257.4,
+     "agg_tok_s": 83.7,
+     "tokens": 256,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 2257.4,
+       "wall_ms": 3055.9,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 223.3,
+       "wall_ms": 1961.0,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "wall_s": 2.2,
+     "ok": 2,
+     "failed": 0,
+     "ttft_median_ms": 838.8,
+     "ttft_p95_ms": 1400.0,
+     "ttft_max_ms": 1400.0,
+     "agg_tok_s": 116.4,
+     "tokens": 256,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 1400.0,
+       "wall_ms": 2197.3,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 277.5,
+       "wall_ms": 1104.3,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "wall_s": 2.2,
+     "ok": 2,
+     "failed": 0,
+     "ttft_median_ms": 839.7,
+     "ttft_p95_ms": 1401.3,
+     "ttft_max_ms": 1401.3,
+     "agg_tok_s": 116.3,
+     "tokens": 256,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 1401.3,
+       "wall_ms": 2198.7,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 278.1,
+       "wall_ms": 1104.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "clients": 4,
+   "reps": 2,
+   "ttft_median_ms": 2310.8,
+   "ttft_p95_ms": 5202.9,
+   "agg_tok_s_mean": 100.8,
+   "waves": [
+    {
+     "n": 4,
+     "wall_s": 6.0,
+     "ok": 4,
+     "failed": 0,
+     "ttft_median_ms": 2680.6,
+     "ttft_p95_ms": 5202.9,
+     "ttft_max_ms": 5202.9,
+     "agg_tok_s": 85.3,
+     "tokens": 512,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 5202.9,
+       "wall_ms": 5999.8,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 2122.3,
+       "wall_ms": 2947.6,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 2,
+       "ttft_ms": 3238.9,
+       "wall_ms": 4899.0,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 3,
+       "ttft_ms": 250.3,
+       "wall_ms": 1838.5,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "wall_s": 4.4,
+     "ok": 4,
+     "failed": 0,
+     "ttft_median_ms": 1941.0,
+     "ttft_p95_ms": 3602.5,
+     "ttft_max_ms": 3602.5,
+     "agg_tok_s": 116.3,
+     "tokens": 512,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 3602.5,
+       "wall_ms": 4398.5,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 2478.8,
+       "wall_ms": 3304.3,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 2,
+       "ttft_ms": 1403.1,
+       "wall_ms": 2202.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 3,
+       "ttft_ms": 290.9,
+       "wall_ms": 1118.5,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "clients": 8,
+   "reps": 2,
+   "ttft_median_ms": 5316.700000000001,
+   "ttft_p95_ms": 11078.9,
+   "agg_tok_s_mean": 100.6,
+   "waves": [
+    {
+     "n": 8,
+     "wall_s": 11.91,
+     "ok": 8,
+     "failed": 0,
+     "ttft_median_ms": 6425.6,
+     "ttft_p95_ms": 11078.9,
+     "ttft_max_ms": 11078.9,
+     "agg_tok_s": 86.0,
+     "tokens": 1024,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 5880.5,
+       "wall_ms": 6678.6,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 11078.9,
+       "wall_ms": 11903.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 2,
+       "ttft_ms": 9996.6,
+       "wall_ms": 10796.0,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 3,
+       "ttft_ms": 6970.6,
+       "wall_ms": 7799.5,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 4,
+       "ttft_ms": 2088.6,
+       "wall_ms": 3573.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 5,
+       "ttft_ms": 3872.6,
+       "wall_ms": 5583.6,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 6,
+       "ttft_ms": 8074.6,
+       "wall_ms": 9708.1,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 7,
+       "ttft_ms": 229.3,
+       "wall_ms": 1790.9,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "wall_s": 8.89,
+     "ok": 8,
+     "failed": 0,
+     "ttft_median_ms": 4207.8,
+     "ttft_p95_ms": 8055.2,
+     "ttft_max_ms": 8055.2,
+     "agg_tok_s": 115.2,
+     "tokens": 1024,
+     "rows": [
+      {
+       "client": 0,
+       "ttft_ms": 305.2,
+       "wall_ms": 1114.8,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 1,
+       "ttft_ms": 8055.2,
+       "wall_ms": 8880.2,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 2,
+       "ttft_ms": 5851.3,
+       "wall_ms": 6649.7,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 3,
+       "ttft_ms": 2530.0,
+       "wall_ms": 3358.9,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 4,
+       "ttft_ms": 6938.3,
+       "wall_ms": 7772.9,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 5,
+       "ttft_ms": 3658.4,
+       "wall_ms": 4471.2,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 6,
+       "ttft_ms": 4757.1,
+       "wall_ms": 5563.6,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      },
+      {
+       "client": 7,
+       "ttft_ms": 1396.3,
+       "wall_ms": 2237.6,
+       "chunks": 128,
+       "predicted_n": 128,
+       "error": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
