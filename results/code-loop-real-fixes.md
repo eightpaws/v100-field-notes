@@ -32,6 +32,8 @@ What already works in this same harness: code retrieval (82.5 % recall@5 by file
 
 **Repeats.** 18 tasks (10 and 8), one pass each.
 
+**Result.** 18 real `pypa/packaging` commits, one pass each: vikhr-nemo 12B fixed 0 of 10, DeepSeek-Coder-V2-Lite 0 of 8; syntactically valid Python 8 of 10 and 8 of 8; 0 dangerous insertions (`eval`, `exec`, `os.system`, `shell=True`); 18.5 s and 17 s per task. Same harness on a different task: code retrieval 82.5 % recall@5 by file.
+
 **Verdict.** Single-shot repair of real bugs with 12B models does not work: 0 of 18, though every patch was valid and safe. What does work in the same harness is retrieval (82.5 % recall@5 by file) and the safety gate.
 
 **Result type.** Negative.
