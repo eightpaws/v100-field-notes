@@ -1270,5 +1270,11 @@
   "title": "BiRefNet against grabCut on 30 real product photos: 68x faster, not accurate enough alone",
   "result_type": "mixed",
   "verdict": "Mixed: BiRefNet masks 68x faster than grabCut - 0.279 s against 18.94 s per frame at 2.36 GiB - but mean IoU against grabCut is 0.624 and 15 of 30 frames fall below 0.70, so it cannot be the only masker."
+ },
+ {
+  "id": "V100-202",
+  "title": "DeepSeek-Coder-V2-Lite on 200 MBPP tasks: 0.52 at 139 tok/s",
+  "result_type": "mixed",
+  "verdict": "Mixed: DeepSeek-Coder-V2-Lite passes 104 of 200 MBPP tasks (0.52) at 139.3 tok/s and 12.6 GB, ahead of the 30B MoE at 0.505 but short of its own 0.55 bar."
  }
 ]
