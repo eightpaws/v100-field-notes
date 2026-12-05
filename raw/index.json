@@ -627,37 +627,37 @@
   "id": "V100-110",
   "title": "Red test cycle → repair on four languages",
   "result_type": "positive",
-  "verdict": "20 tasks (5 each in Python, JavaScript, C, Perl), Qwen2.5-Coder-7B-Instruct Q8_0, `llama-server` build129, temperature 0; total set - 25s, server up in 2s. Successfully fixed 18 out of 20 (90%) on the first attempt, meeting the \"no less than 70%\" criterion. Failed two: py2 (`parse_duration(\"2h\")` - parsed \"45m\" variant but not the one without minutes) and pl5 (Perl `reverse_words`: fixed separator but broke space trimming). Test file remained unchanged; it was restored from the baseline before each run."
+  "verdict": "Positive: 18 of 20 repairs fixed on the first attempt in 24.6 s, above the 70 percent criterion, but both misses are parsing edge cases, so 100 percent cannot be assumed."
  },
  {
   "id": "V100-111",
   "title": "Review diff: five planted bugs, accuracy and completeness",
   "result_type": "negative",
-  "verdict": "10 commits with 5 planted defects each (boundary, null, race, injection, leak), Qwen2.5-Coder-7B Q8_0, 16 sec total. Found 17 out of 50 (34%), false 0 on commit. Completely failed three categories out of five: 0 out of 15 defects for null, boundaries, and races. Found 10 injections out of 10 and 7 leaks out of 10. Card criterion (not less than 3 out of 5 with max 2 false) not met on any commit: model sees what is visible by form of call and does not see semantic errors."
+  "verdict": "Negative: the model found 34 percent of planted defects and missed the null, boundary and race categories entirely, so review by this model cannot replace a human pass."
  },
  {
   "id": "V100-112",
   "title": "Refactoring with green tests",
   "result_type": "mixed",
-  "verdict": "Refactoring Tasks: 10 tasks, 2-3 files each (helper code extraction, global renaming, deduplication, signature change, constant extraction, module separation, dead parameter removal, common exception module, nested calculation extraction, keyword-only parameter), Qwen2.5-Coder-7B Q8_0, `llama-server` build129, temperature 0; All 10 responses - 20.5s (avg. 1.6s per task), server startup 2s, peak VRAM 8115 MiB. Tests green after refactoring in 9/10, public API preserved in 9/10, unrelated file unchanged (0/10), but one task rewrote test file - violation, not solution. By letter of criteria (tests green, no changes in unrelated files) 8/10, strictly accounting for public API 7/10, thus criterion not met."
+  "verdict": "Mixed: tests stayed green in 9 of 10 refactors and the public API in 9 of 10, but one task rewrote the test file, so only the loosest reading of the criterion is met."
  },
  {
   "id": "V100-113",
   "title": "Schema, migrations, and queries against SQLite",
   "result_type": "negative",
-  "verdict": "20 tasks on SQLite (schema, migration, 3 queries to each), Qwen2.5-Coder-7B Q8_0, two runs of 37s each. Completely correct 7 and 9 tasks out of 20 with a criterion of 15, queries correct 46 and 50 out of 60, migrations 14 out of 20. Errors in both runs are the same: `ALTER` without backfill (column exists, values empty), NULL instead of 0 for empty group, forgotten join to `plays`, subtracting textual dates instead of `julianday`. Criterion not met: 7B is suitable for SQL only under review, cannot send its queries to the client without checking."
+  "verdict": "Negative: 7 and 9 of 20 SQLite tasks were fully correct against a criterion of 15, so migrations from this model need review before they reach a client."
  },
  {
   "id": "V100-114",
   "title": "Frontend: page with form, checking Playwright",
   "result_type": "negative",
-  "verdict": "Qwen2.5-Coder-7B-Instruct produced 10 pages of one specification in 109 seconds (9.7-12.4 seconds per page, 3.2-5.0 thousand symbols). Playwright scenario (desktop 1280, phone 390, empty submission, valid submission, console) completed **1 out of 10 pages**; card criterion (8 out of 10) not met."
+  "verdict": "Negative: only 1 of 10 generated pages passed the Playwright scenario against a criterion of 8, so page-level code from this model is not deliverable without a rewrite."
  },
  {
   "id": "V100-115",
   "title": "CI and Docker: how many repositories are being built",
   "result_type": "mixed",
-  "verdict": "**Verdict.** 5 projects from previous cards (V100-109 FastAPI-notes, V100-114 static page, V100-116: api-client, CLI-ETL, FastAPI+JWT)."
+  "verdict": "The build closes with minutes of edits, but CI passes for none of the five and one image ships without its dependencies."
  },
  {
   "id": "V100-116",

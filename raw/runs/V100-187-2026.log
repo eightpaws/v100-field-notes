@@ -1,0 +1,47 @@
+{
+ "card": "V100-187",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "model": "FLUX.2-klein-4B",
+ "steps": 4,
+ "frames": 5,
+ "sec_mean": 18.73,
+ "ssim_mean": 0.859,
+ "border_mean": 254.1,
+ "rows": [
+  {
+   "n": 0,
+   "sec": 23.3,
+   "ssim_in_mask": 0.966,
+   "border_mean": 254.9,
+   "mask_frac": 0.242
+  },
+  {
+   "n": 1,
+   "sec": 19.38,
+   "ssim_in_mask": 0.894,
+   "border_mean": 254.7,
+   "mask_frac": 0.254
+  },
+  {
+   "n": 2,
+   "sec": 17.44,
+   "ssim_in_mask": 0.906,
+   "border_mean": 252.6,
+   "mask_frac": 0.402
+  },
+  {
+   "n": 3,
+   "sec": 16.9,
+   "ssim_in_mask": 0.718,
+   "border_mean": 253.8,
+   "mask_frac": 0.408
+  },
+  {
+   "n": 4,
+   "sec": 16.65,
+   "ssim_in_mask": 0.812,
+   "border_mean": 254.5,
+   "mask_frac": 0.264
+  }
+ ]
+}
