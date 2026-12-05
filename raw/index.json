@@ -1276,5 +1276,11 @@
   "title": "DeepSeek-Coder-V2-Lite on 200 MBPP tasks: 0.52 at 139 tok/s",
   "result_type": "mixed",
   "verdict": "Mixed: DeepSeek-Coder-V2-Lite passes 104 of 200 MBPP tasks (0.52) at 139.3 tok/s and 12.6 GB, ahead of the 30B MoE at 0.505 but short of its own 0.55 bar."
+ },
+ {
+  "id": "V100-203",
+  "title": "DRY against a line-level loop: the loop was the requested format",
+  "result_type": "negative",
+  "verdict": "Negative: the \"61. 61\" loop flagged in V100-59 is the requested answer format - both modes emitted 74 ascending lines with no repeats, and DRY costs 5.6 percent of decode."
  }
 ]

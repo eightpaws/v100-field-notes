@@ -1,0 +1,136 @@
+{
+ "card": "V100-203",
+ "model": "Qwen2.5-Coder-7B-Instruct-Q8_0",
+ "gguf_bytes": 8098525184,
+ "temperature": 0.9,
+ "max_tokens": 500,
+ "dry_flags": "--dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2 --dry-penalty-last-n 256",
+ "note": "prompt text is Russian and stays on the rig; this file keeps only measurements",
+ "runs": [
+  {
+   "mode": "off",
+   "port": 18331,
+   "load_s": 22.6,
+   "tok_s": 85.2,
+   "tokens": 500,
+   "finish": "length",
+   "lines": 74,
+   "lines_in_requested_form": 74
+  },
+  {
+   "mode": "dry",
+   "port": 18332,
+   "load_s": 3.0,
+   "tok_s": 80.6,
+   "tokens": 500,
+   "finish": "length",
+   "lines": 74,
+   "lines_in_requested_form": 74
+  }
+ ],
+ "cross_check_v100_59d": {
+  "loop_prompt": {
+   "repeat_4gram_off": 0.9818,
+   "repeat_4gram_dry": 0.9825,
+   "lines_off": 29,
+   "lines_dry": 30,
+   "tok_s_off": 79.8,
+   "tok_s_dry": 75.4
+  },
+  "number_prompt_t1_800tok": {
+   "repeat_4gram_off": 0.0,
+   "repeat_4gram_dry": 0.0,
+   "lines": 113,
+   "tok_s_off": 83.7,
+   "tok_s_dry": 79.0
+  }
+ },
+ "series": [
+  {
+   "session_msk": "21:51",
+   "runs": [
+    {
+     "mode": "off",
+     "port": 18331,
+     "load_s": 22.6,
+     "tok_s": 85.2,
+     "tokens": 500,
+     "finish": "length",
+     "lines": 74,
+     "lines_in_requested_form": 74,
+     "identical_consecutive_lines": 0,
+     "sequence_first": 1,
+     "sequence_last": 74,
+     "sequence_unique": 74,
+     "sequence_forward_steps": 73,
+     "sequence_back_or_same_steps": 0
+    },
+    {
+     "mode": "dry",
+     "port": 18332,
+     "load_s": 3.0,
+     "tok_s": 80.6,
+     "tokens": 500,
+     "finish": "length",
+     "lines": 74,
+     "lines_in_requested_form": 74,
+     "identical_consecutive_lines": 0,
+     "sequence_first": 1,
+     "sequence_last": 74,
+     "sequence_unique": 74,
+     "sequence_forward_steps": 73,
+     "sequence_back_or_same_steps": 0
+    }
+   ],
+   "metric_note": "first-series detector counted lines of the requested 'N. N' form as duplicates (dup_ratio 1.0 in both modes); that metric is invalid"
+  },
+  {
+   "session_msk": "22:11",
+   "runs": [
+    {
+     "mode": "off",
+     "port": 18341,
+     "load_s": 3.0,
+     "tok_s": 85.3,
+     "tokens": 500,
+     "finish": "length",
+     "lines": 74,
+     "lines_in_requested_form": 74,
+     "identical_consecutive_lines": 0,
+     "sequence_first": 1,
+     "sequence_last": 74,
+     "sequence_unique": 74,
+     "sequence_forward_steps": 73,
+     "sequence_back_or_same_steps": 0
+    },
+    {
+     "mode": "dry",
+     "port": 18342,
+     "load_s": 3.0,
+     "tok_s": 80.4,
+     "tokens": 500,
+     "finish": "length",
+     "lines": 74,
+     "lines_in_requested_form": 74,
+     "identical_consecutive_lines": 0,
+     "sequence_first": 1,
+     "sequence_last": 74,
+     "sequence_unique": 74,
+     "sequence_forward_steps": 73,
+     "sequence_back_or_same_steps": 0
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "tok_s_off_mean": 85.25,
+  "tok_s_off_stdev": 0.07,
+  "tok_s_dry_mean": 80.5,
+  "tok_s_dry_stdev": 0.14,
+  "dry_cost_percent": 5.6,
+  "repeated_lines_both_modes": 0,
+  "runs_per_mode": 2,
+  "verdict": "no line-level cycle on Q8_0 with this prompt in either mode; DRY costs 5.6 percent of decode"
+ },
+ "confounds": "the 'N. N' pattern in V100-59 was the requested output format, not a repetition defect; no cycling was reproduced, so DRY was never tested against an actual cycle on this model"
+}
