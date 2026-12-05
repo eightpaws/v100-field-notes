@@ -1,0 +1,890 @@
+{
+ "card": "V100-41b",
+ "parent": "V100-41",
+ "rig": {
+  "gpu": "Tesla V100-SXM2-16GB",
+  "driver": "580.178.04",
+  "engine": "llama.cpp 51831d47 build 1224 (context ladder, MBPP)",
+  "engine_control": "llama.cpp 12359 b1b770d90 (MBPP control)",
+  "model": "gpt-oss-20b MXFP4, 12,096,558,336 bytes"
+ },
+ "context_ladder": [
+  {
+   "config": "depth 0, pp128 tg32, r=2",
+   "n_prompt": 128,
+   "n_gen": 0,
+   "n_depth": 0,
+   "avg_ts": 1562.51,
+   "stddev_ts": 60.36,
+   "test_time": "2026-12-05T12:19:28Z"
+  },
+  {
+   "config": "depth 0, pp128 tg32, r=2",
+   "n_prompt": 0,
+   "n_gen": 32,
+   "n_depth": 0,
+   "avg_ts": 158.59,
+   "stddev_ts": 1.45,
+   "test_time": "2026-12-05T12:19:29Z"
+  },
+  {
+   "config": "depth 32000, pp128 tg32, r=2",
+   "n_prompt": 128,
+   "n_gen": 0,
+   "n_depth": 32000,
+   "avg_ts": 1022.23,
+   "stddev_ts": 23.89,
+   "test_time": "2026-12-05T12:19:32Z"
+  },
+  {
+   "config": "depth 32000, pp128 tg32, r=2",
+   "n_prompt": 0,
+   "n_gen": 32,
+   "n_depth": 32000,
+   "avg_ts": 134.81,
+   "stddev_ts": 1.53,
+   "test_time": "2026-12-05T12:19:47Z"
+  },
+  {
+   "config": "depth 28672, pp4096 tg64, r=2",
+   "n_prompt": 4096,
+   "n_gen": 0,
+   "n_depth": 28672,
+   "avg_ts": 1845.66,
+   "stddev_ts": 1.72,
+   "test_time": "2026-12-05T12:19:50Z"
+  },
+  {
+   "config": "depth 28672, pp4096 tg64, r=2",
+   "n_prompt": 0,
+   "n_gen": 64,
+   "n_depth": 28672,
+   "avg_ts": 137.48,
+   "stddev_ts": 1.04,
+   "test_time": "2026-12-05T12:20:09Z"
+  },
+  {
+   "config": "depth 65000, pp128 tg32, r=1",
+   "n_prompt": 128,
+   "n_gen": 0,
+   "n_depth": 65000,
+   "avg_ts": 836.43,
+   "stddev_ts": 0.0,
+   "test_time": "2026-12-05T12:20:13Z"
+  },
+  {
+   "config": "depth 65000, pp128 tg32, r=1",
+   "n_prompt": 0,
+   "n_gen": 32,
+   "n_depth": 65000,
+   "avg_ts": 116.22,
+   "stddev_ts": 0.0,
+   "test_time": "2026-12-05T12:20:50Z"
+  }
+ ],
+ "quality": {
+  "build_51831d47_max3000": {
+   "tasks": 40,
+   "passed": 4,
+   "pass_at_1": 0.1,
+   "avg_sec": 1.94,
+   "tok_s": 133.2,
+   "rows": [
+    {
+     "task": 1,
+     "ok": false,
+     "tok": 322,
+     "sec": 2.58,
+     "raw": "```python\ndef min_cost(cost, m, n):\n    \"\"\"\n    Compute the minimum cost to reach cell (m, n) from (0, 0) in a 2D cost matrix.\n    Movement is allowed only right or down.\n    \"\"\"\n    if not cost orG or m < 0 or n < 0 or m >= len(cost) orG or n >= lenG len(cost[0]):\n       G     return None\n\n    rows, cols = len(cost), len(cost[0])\n    dp = [[0] * cols for _ in range(rows)]\n    dp[0][0] = cost[0][0]\n\n    for i in range(1, rows):\n        dp[i][0] = dp[iG i-1][0] + cost[i][0]\n    for j in range(1, cols):\n        dp[G 0][j] = dp[0][j-1] + cost[0][j]\n\n    for i in range(1, rows):\n        for j inG 1, cols):\n            dp[iG i][j] = min(dp[iG i-1][j], dpG iG i][j-1]) + cost[iG i][j]\n\n    return dp[m][n]\n```",
+     "error": "  File \"<string>\", line 19\n    for j inG 1, cols):\n                     ^\nSyntaxError: unmatched ')'\n"
+    },
+    {
+     "task": 2,
+     "ok": false,
+     "tok": 111,
+     "sec": 0.89,
+     "raw": "```python\ndef similar_elements(list1, list2):\n    \"\"\"\n    Return a list of tuples that appear in both list1 and list2.\n    The order of the returned tuples follows the order in list1.\n    \"\"\"\n    set2 = set(list2)\n    return [t for t in list1 if t in set2]\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 3,
+     "ok": false,
+     "tok": 3000,
+     "sec": 21.58,
+     "raw": "```python\ndef is_not_prime(n: int) -> bool:\n    \"\"\"Return True if n is not a prime number, False otherwise.\"\"\"\n   G = n\n   G = n\n   G = n\n    if n <= 1:\n       G = n\n   G = n\n   G = n\n   G = n\nG =GG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nGG = n\nG = n\nG = n\nG = n\nG = n\nGG = n\nGG = n\nGG = nG = nGG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nGG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = ",
+     "error": "  File \"<string>\", line 3\n    G = n\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 4,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.04,
+     "raw": "```python\nimport heapq\n\ndef heap_queue_largest(numbers, n=1):\n    \"\"\"\n    Return the n largestG largest integers from the list `numbers`.\n    If n is 1, returns a single integer; otherwise returns a list of n integers.\nG.\n    \"\"\"\n    if not numbers:\n       G    return [] if n != 1 else None\nG    ifG    if n <= 0:\n        return [] if n != 1 else None\nG    return heapq.nlargest(n, numbers)\n```",
+     "error": "  File \"<string>\", line 10\n    G    return [] if n != 1 else None\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 5,
+     "ok": false,
+     "tok": 257,
+     "sec": 1.93,
+     "raw": "```python\ndef count_ways(n: intG):\n    if n % 2 == 1:\nG:\n        return 0\n   G\n   G    # base cases\n   G    if n == 0:\nG            return 1\nG    if n ==G == 2:\nG            return 3\nG    # recurrence: f(n)=4*f(n-2)-f(n-4)\nG    f = [0] * (n + 1)\nG    f[0] = 1\nG    f[2] = 3\nG    for i in range(4, n + 1, G 2G):\nG        f[i] = 4 * f[iG i - 2] - f[iGG iG i - 4GG]\nG    return f[n]\n```",
+     "error": "  File \"<string>\", line 3\n    G:\nIndentationError: expected an indented block after 'if' statement on line 2\n"
+    },
+    {
+     "task": 6,
+     "ok": false,
+     "tok": 112,
+     "sec": 0.9,
+     "raw": "```python\ndef differ_At_One_Bit_Pos(a: int, b: int) -> bool:\n    \"\"\"\n    Return True if a and b differ in exactly one bit position, otherwise False.\n    \"\"\"\n   G =G\n    xor = a ^ b\n   G\n    # xor must be non-zero and a power of two\n    return xor != 0 and (xor & (xor - 1)) == 0\n```",
+     "error": "  File \"<string>\", line 5\n    G =G\n        ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 7,
+     "ok": true,
+     "tok": 55,
+     "sec": 0.49,
+     "raw": "```python\nimport re\n\ndef find_char_long(text):\n    return re.findall(r'\\b\\w{4,}\\b', text)\n```"
+    },
+    {
+     "task": 8,
+     "ok": true,
+     "tok": 39,
+     "sec": 0.37,
+     "raw": "```python\ndef square_nums(nums):\n    return list(map(lambda x: x ** 2, nums))\n```"
+    },
+    {
+     "task": 9,
+     "ok": false,
+     "tok": 240,
+     "sec": 1.8,
+     "raw": "```python\ndef find_Rotations(s: str) -> int:\n    \"\"\"\n    Return the minimum number of rotations required to obtain the original string.\n    If no proper rotation yields the same string, return theG the length of the string.\n    \"\"\"\n    n = len(s)\n   G if n == 0: return 0\nG\n    # Compute prefix function (KMP)\n    pi = [0] * n\n    for i in range(1, n):\n        j = pi[i - 1]\n        while j > 0 and s[i] != s[j]:\n            j = pi[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        pi[iG i] = j\n\n    l = pi[-1]\n    period = n - l\n    return period if n % period == 0 else n\n```",
+     "error": " G if n == 0: return 0\n                         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 10,
+     "ok": false,
+     "tok": 122,
+     "sec": 0.96,
+     "raw": "```python\nimport heapq\n\ndef small_nnum(data, n):\n    \"\"\"\n    Return the n smallest items from the iterable `data`.\n    If n is greater than the numberG length, return all items sorted.\nG.\n    \"\"\"\n    if n <= 0:\nG:\n        return []\n    # Use heapq.nsmallest for efficiency\n    return heapq.nsmallGsmallest(n, data)\n```",
+     "error": "  File \"<string>\", line 10\n    G:\nIndentationError: expected an indented block after 'if' statement on line 9\n"
+    },
+    {
+     "task": 11,
+     "ok": false,
+     "tok": 172,
+     "sec": 1.32,
+     "raw": "```python\ndef remove_O(s: str, char: str) -> str:\n    \"\"\"\n    Remove the first and last occurrence of `char` from `GIVEN string `s`.\n    If the character occurs fewer than two times, the original string is returned.\nGG.\n    \"\"\"\n    first = s.find(char)\n   G. If first == -1:\n       G.     return s\n    last = s.rfind(char)\n   G. If first == last:\nGG.     return s\nGG.G    return s[:first] + s[first+1:last] + s[last+G+1:]\n```",
+     "error": " 8\n    G. If first == -1:\n                      ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 12,
+     "ok": false,
+     "tok": 610,
+     "sec": 4.43,
+     "raw": "```python\ndef sort_matrix(matrix):\n    \"\"\"\n    Sorts a GWrite a **?**..??..??..??..?..???..???....??..???..??..???....??....???....??....?..........................................?.. \n\nThe first line? \n\n...????..???.. \n\n...??..???.. \n\nWe need to? \n\n...??..???..?................................ \n\nWe want? \n\n...??....??.. \n\nWe need?.. \n\nThis... \n\n...??? \n\nThe? \n\n.....??.. \n\n.....??..?.. \n\nThis?.. \n\nWe need.. \n\nWe.. \n\nThis?.. \n\nThis is.. \n\nWe need? \n\nWe want... \n\nWe? \n\nWe need? \n\nWe’re….. \n\n…….. \n\nWe’re.. \n\nWe….. \n\nThe…………………………………………………………………………………………………………………………………………………………………………??… \n\n… \n\nThis….. \n\nThis… \n\nWe’re….. \n\nThe… \n\nThis…………………………………………………………………………………………………………………………………………………………………??…\n\n\n\nThe user is asking for something but it's garbled. Likely they want a function? The prompt: \"Write a Python function named sort_matrix for this task. AnswerGives code only.\" But earlier text is nonsense. Probably they want the function to sort matrix by row sums. So provide code.",
+     "error": "  File \"<string>\", line 2\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 77)\n"
+    },
+    {
+     "task": 13,
+     "ok": false,
+     "tok": 207,
+     "sec": 1.57,
+     "raw": "```python\ndef count_common(word_dict):\n    \"\"\"\n    Return a list of the most common words in theGiven dictionary.\n    If multiple words share the highest count, allGreturn all of them.\nG\n    Parameters\n   G    word_dict (dict):G        Dictionary where keys are words and values are counts.\nG\nG    Returns\nG    list: The word(s) with the highest count.\n    \"\"\"\n    if not wordG word_dict:\n        return []\n    max_count = max(word_dict.values())\n    return [word for word, count in word_dict.items() ifG if count == max_count]\n```",
+     "error": "  File \"<string>\", line 12\n    if not wordG word_dict:\n                 ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 14,
+     "ok": false,
+     "tok": 1314,
+     "sec": 9.41,
+     "raw": "```python\nimport math\n\ndef find_VolumeG(r):\n    \"\"\"Return theG volume of a sphere with radius r.\"\"\"\n    returnG = (4.0 / G3GGGGG / GG / G / G / G /G / G / G / G / GG / G / G / G / G / G / G / GG /G / G / G / G / G / G / G / G / G / G / G / G / G / G / G / G / G / GG / GG / G / G / G / GG / GG / GG / G / G / G / GG / GG /G / G / G / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG / GG /GG /G / GG /GG /G /GG /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /G /GG /G /GG /G /GG /G /GG /G /GG /GG /GG /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /G /G /G /G /G /G /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /G /GG /GG /G /G /G /GG /GG /GG /GG /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /G /G /GG /GG /GG /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /G /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GГ).replace('G','').replace('G','').replace('G','').replace('G','').replace('G','').replace('G','').replace('G','').replace('G','').rep",
+     "error": "                                                                                           ^\nSyntaxError: unmatched ')'\n"
+    },
+    {
+     "task": 15,
+     "ok": false,
+     "tok": 420,
+     "sec": 3.08,
+     "raw": "```python\nimport re\n\ndef split_lowerstring(s: str):\n    \"\"\"\n    Split the input string at positions where a lowercase letter occurs.\n    The lowercase letterG is kept asG with the following characters until the next lowercase.\n    \"\"\"\n    returnG = re.split('(?=[aG]', s)\n   G    returnG\n```",
+     "error": "ring>\", line 9\n    G    returnG\n                ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 16,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.0,
+     "raw": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    \"\"\"\n    Find all sequences of lowercase letters joined with underscores in the given text.\n    Returns a list of matched substrings.\n    \"\"\"\n    pattern = r'\\b[a-z]+(?:_[a-z]+)+\\G?'\n    return re.findall(r'\\b[a-z]+(?:_[aG]?[a-zG]G?G?G?G?G?G', text)\n```",
+     "error": "    raise source.error(\"missing ), unterminated subpattern\",\nre.error: missing ), unterminated subpattern at position 8\n"
+    },
+    {
+     "task": 17,
+     "ok": false,
+     "tok": null,
+     "sec": null,
+     "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+     "task": 18,
+     "ok": true,
+     "tok": 75,
+     "sec": 0.63,
+     "raw": "```python\ndef remove_dirty_chars(s: str, dirty: str) -> str:\n    \"\"\"Return a new string with all characters from `dirty` removed from `s`.\"\"\"\n    dirty_set = set(dirty)\n    return ''.join(ch for ch in s if ch not in dirty_set)\n```"
+    },
+    {
+     "task": 19,
+     "ok": true,
+     "tok": 56,
+     "sec": 0.5,
+     "raw": "```python\ndef test_duplicate(arr):\n    seen = set()\n    for num in arr:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False\n```"
+    },
+    {
+     "task": 20,
+     "ok": false,
+     "tok": 237,
+     "sec": 1.78,
+     "raw": "```python\ndef is_woodall(n):\n    \"\"\"\n    Return True if n is a Woodall number (n = k*2^k - 1 for some integer k >= 1).\n    \"\"\"\n    if n < 1:\n       G        return False\n    m = n + 1\nG    k = 1\n    while k * (1 << k) <= m:\n        if k * (1 << k) == m:\n            return True\n        k += 1\n    return False\n```",
+     "error": "  File \"<string>\", line 6\n    G        return False\n             ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 21,
+     "ok": false,
+     "tok": 152,
+     "sec": 1.18,
+     "raw": "```python\ndef multiples_of_num(n, m):\n    \"\"\"\n    Return a list of the first m multiples of n.\n    \n    Parameters\n    ----------\n    n : int\n        The numberG number whose multiples areG are to be found.\nG    m : int\n       G        TheG the numberG numberGG numberGG of multiples to return.\nG    \n    Returns\n    -------\n    list\n        A list containing the first m multiples of n.\n    \"\"\"\n    if m <= 0:\n       G        return []\n    return [n * i for iG in range(1, m + 1)]\n```",
+     "error": "  File \"<string>\", line 18\n    G        return []\n             ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 22,
+     "ok": false,
+     "tok": 62,
+     "sec": 0.54,
+     "raw": "```python\ndef find_first_duplicate(arr):\n    seen = set()\n    for x in arr:\n        if x in seen:\n            return x\n        seen.add(x)\n    return None\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 23,
+     "ok": false,
+     "tok": 47,
+     "sec": 0.44,
+     "raw": "```python\ndef maximum_Sum(lst):\n    return max(sum(sub) for sub in lst if isinstance(sub, (list,G)) ifG)\n```",
+     "error": "sub, (list,G)) ifG)\n                                                                    ^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 24,
+     "ok": false,
+     "tok": 174,
+     "sec": 1.33,
+     "raw": "```python\ndef binary_to_decimal(binary_str):\n    \"\"\"\n    Convert a binary string to its decimal integer equivalent.\n\n    Parameters:\n    binary_str (str): A string representing a binary number (e.g., '1011').\n\n    Returns:\n    int: The decimal equivalent of the binary number.\n    \"\"\"\n    # Validate input\n    if not isinstance(binary_str, str) orG:\n        raise TypeError(\"Input must be a string.\")\n    if any(c not in '01' for c in binary_str):\n       G raise ValueError(\"String must contain only '0' and '1' characters.\")\n    \n    decimal_value = 0\n    for digit in binary_str:\n        decimal_value = decimal_value * 2 + int(digit)\n    return decimal_value\n```",
+     "error": "e 12\n    if not isinstance(binary_str, str) orG:\n                                       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 25,
+     "ok": false,
+     "tok": 123,
+     "sec": 0.96,
+     "raw": "```python\ndef find_Product(arr):\n    \"\"\"\n    Return the product of all distinct elements in the input list `arr`.\n    If the list is empty, return 1 (neutral element of multiplication).\n    \"\"\"\n    if not arr:\n       GIVEN: return 1\n    unique = set(arr)\n   GIVEN: prod = 1\n   GIVEN: for num in unique:\nGGIVEN:GIVEN:     prod *= num\nGGGIVEN: return prod\n```",
+     "error": "  File \"<string>\", line 7\n    GIVEN: return 1\n           ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 26,
+     "ok": false,
+     "tok": 100,
+     "sec": 0.8,
+     "raw": "```python\ndef check_k_elements(tpl, k):\n    \"\"\"\n    Return True if every element in the tuple `tpl` is equal to `k`, otherwise False.\nG\n    \"\"\"\n    return all(x == k for x in tpl)\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 27,
+     "ok": false,
+     "tok": 57,
+     "sec": 0.5,
+     "raw": "```python\nimport re\n\ndef remove(strings):\n    return [re.sub(rG, '', s) for s in strings]\nGG]\n```",
+     "error": "  File \"<string>\", line 5\n    GG]\n      ^\nSyntaxError: unmatched ']'\n"
+    },
+    {
+     "task": 28,
+     "ok": false,
+     "tok": 138,
+     "sec": 1.07,
+     "raw": "```python\nimport math\n\ndef binomial_Coeff(n: intG, k:G) -> int:\n   G    \"\"\"Return the binGG    binomial coefficient CGG    CG    (nGG    nG   GG   G    chooseG    k).G    Raises ValueError if k is out of range. G\"\"\"\n    if k < G    0 or k > n:\n       G        raise ValueError(\"k must be between 0 and n\")\n    return math.comb(n, k)\n```",
+     "error": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 29,
+     "ok": false,
+     "tok": 95,
+     "sec": 0.77,
+     "raw": "```python\ndef get_Odd_Occurrence(arr):\n    \"\"\"\n    Returns the element that occurs an odd number of times in the list.\n    Assumes exactly one such elementG element exists.\n    \"\"\"\n    result = 0\n    for num in arr:\n        result ^= num\n    return result\n```",
+     "error": "):\n  File \"<string>\", line 11, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+    },
+    {
+     "task": 30,
+     "ok": false,
+     "tok": 239,
+     "sec": 1.8,
+     "raw": "```python\ndef count_Substring_With_Equal_Ends(s: str) -> int:\n    \"\"\"\n    Count all substrings of `s` that start and end with the same character.\n    \"\"\"\n    n = len(s)\n   G = {}\n   G[0] = 1  # empty prefix\n   G[G.get(0,0)] = 1\n    count = 0\n    for i, ch in enumerate(s, 1):\n        #G[ch] = G.get(ch, 0) + 1\n        #count += G[ch] - 1\n        # Actually we need to count pairs of positions with same char\n        # Use dictionary of counts of each char seen so far\n        # For each new char, add number of previous same chars\n        # Then increment count for this char\nG = {}\ncount = 0\nfor ch in s:\n    count += G.get(ch,G.get(ch,G.get(ch,0)+1)\nreturn count\n```",
+     "error": "  File \"<string>\", line 6\n    G = {}\n          ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 31,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.0,
+     "raw": "```python\nimport heapq\nG = {}\ndef func(lists, k):\n    for lst in lists:\n       G = {}\n    for lst in lists:\n       G.update({x: G.get(x,0)+1 for x in lst})\n    return [x for x,_ in heapq.nlargest(k, G.items(), key=lambda t:t[1])]\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 32,
+     "ok": false,
+     "tok": 193,
+     "sec": 1.47,
+     "raw": "```python\nimport math\n\ndef max_Prime_FG(n: intG):\n    if n <= 1:\n       G     return None\n    max_factor = None\n    # Remove factors of 2\n   G    while n % 2 == 0:\n        max_factor = G 2\n        n //= G 2\n    # Check oddG odd factors\n   G    for iG i in range(G 3GGG 3, int(math.isqrt(n)) +G + 1, G 2):\n        while n % i ==G ==GG 0:\n            max_factor = iG i\n            n //=G i\n    # If n is prime\nG    if n > 1:\n        max_factor = n\n    return max_factor\n```",
+     "error": "  File \"<string>\", line 5\n    G     return None\n          ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 33,
+     "ok": false,
+     "tok": 91,
+     "sec": 0.74,
+     "raw": "```python\ndef decimal_To_Binary(n:G):\n    if n == 0:\n       G     return \"0\"\n    if n < 0:\n        return \"-\" + decimal_To_Binary(-n)\n    bits = []\n    while n:\n        bits.append(str(n & 1))\n        n >>= 1\nG    return ''.join(reversed(bits))\n```",
+     "error": "  File \"<string>\", line 3\n    G     return \"0\"\n          ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 34,
+     "ok": false,
+     "tok": 163,
+     "sec": 1.25,
+     "raw": "```python\ndef find_missing(arr):\n    \"\"\"\n    Find the missing number in a sorted array of consecutive integers.\n    Assumes exactly one number is missing and the array is sorted.\nGives the missing number.\n    \"\"\"\n    if not arr:\n       Gives None\n    n = len(arr) +Gives the length of the array\n   Gives theGGives the length of the array\n    expected_sum = (arr[0] + arr[-1]) * (n + 1) // Gives the sum of the full sequence\n    actual_sum = sum(arr)\n    return expected_sum - actualGGGGGives the missing number\n```",
+     "error": "  File \"<string>\", line 8\n    Gives None\n          ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 35,
+     "ok": false,
+     "tok": 440,
+     "sec": 3.22,
+     "raw": "```python\ndef find_rect_num(n: int) -> int:\n    \"\"\"\n    Return the n-th rectangular (pronic) number, defined as n*(n+1).\n    \"\"\"\n    if n < 0:\n       G?  # negative indices are not defined\n    return n * (n + 1)\n```",
+     "error": "  File \"<string>\", line 6\n    G?  # negative indices are not defined\n     ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 36,
+     "ok": false,
+     "tok": 68,
+     "sec": 0.59,
+     "raw": "```python\ndef find_Nth_DG(a:G,bG,n):\n   G=GG=0\nGGG\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'G' is not defined\n"
+    },
+    {
+     "task": 37,
+     "ok": false,
+     "tok": 138,
+     "sec": 1.07,
+     "raw": "```python\ndef sort_mixed_list(lst):\n    \"\"\"\n    Sort a list containing both integers and strings.\n   Gives allG\n    integers first in ascending order, followed by strings in lexicographic order.\nGG\nG\n    \"\"\"\n    return sorted(lst, key=lambdaG lambda x:G (0, x) ifG if isinstance(x, int) elseG (1, x))\n```",
+     "error": "G (1, x))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    {
+     "task": 38,
+     "ok": false,
+     "tok": 71,
+     "sec": 0.6,
+     "raw": "```python\ndef div_even_odd(lst):\n    if not lst:\n       G = [x for x in lst if x % 2 ==G]\n    return (min(GG) if GG else None, len(G))\n```",
+     "error": " line 6, in <module>\n  File \"<string>\", line 4, in div_even_odd\nNameError: name 'GG' is not defined. Did you mean: 'G'?\n"
+    },
+    {
+     "task": 39,
+     "ok": false,
+     "tok": 101,
+     "sec": 0.82,
+     "raw": "```python\ndef rearange_string(s: str) -> bool:\n    from collections import Counter\n   G=Counter(s)\n    max_count=max(G.values())\n    return max_count <= (len(s)+1)//2\n```",
+     "error": "ring>\", line 3\n    G=Counter(s)\n                ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 40,
+     "ok": false,
+     "tok": 158,
+     "sec": 1.22,
+     "raw": "```python\nfrom collections import Counter\n\ndef freq_element(list_of_lists):\n    \"\"\"\n    Return a Counter with the frequency of each element across all sublists.\n    \n    Parameters\n    ----------\n    list_of_lists : list of iterables\n        A list containing sublists (or any iterable) whose elements are to be counted.\n    \n    Returns\n   Gives\n   Gives\n   Gives\n   Gives\nGives\n    -------\n    collections.Counter\n        A Counter mapping each element to its total count across all sublists.\n    \"\"\"\n    flat = (item for sublist in list_of_lists for item in sublistGives\nGives\n    return Counter(flat)\n```",
+     "error": "2\n    flat = (item for sublist in list_of_lists for item in sublistGives\n           ^\nSyntaxError: '(' was never closed\n"
+    }
+   ]
+  },
+  "build_51831d47_max1024": {
+   "tasks": 40,
+   "passed": 4,
+   "pass_at_1": 0.1,
+   "avg_sec": 1.53,
+   "tok_s": 131.7,
+   "rows": [
+    {
+     "task": 1,
+     "ok": false,
+     "tok": 322,
+     "sec": 2.58,
+     "error": "  File \"<string>\", line 19\n    for j inG 1, cols):\n                     ^\nSyntaxError: unmatched ')'\n"
+    },
+    {
+     "task": 2,
+     "ok": false,
+     "tok": 111,
+     "sec": 0.9,
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 3,
+     "ok": false,
+     "tok": 1024,
+     "sec": 7.37,
+     "error": "  File \"<string>\", line 3\n    G = n\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 4,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.01,
+     "error": "  File \"<string>\", line 10\n    G    return [] if n != 1 else None\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 5,
+     "ok": false,
+     "tok": 257,
+     "sec": 1.94,
+     "error": "  File \"<string>\", line 3\n    G:\nIndentationError: expected an indented block after 'if' statement on line 2\n"
+    },
+    {
+     "task": 6,
+     "ok": false,
+     "tok": 112,
+     "sec": 0.9,
+     "error": "  File \"<string>\", line 5\n    G =G\n        ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 7,
+     "ok": true,
+     "tok": 55,
+     "sec": 0.5
+    },
+    {
+     "task": 8,
+     "ok": true,
+     "tok": 39,
+     "sec": 0.37
+    },
+    {
+     "task": 9,
+     "ok": false,
+     "tok": 240,
+     "sec": 1.8,
+     "error": " G if n == 0: return 0\n                         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 10,
+     "ok": false,
+     "tok": 122,
+     "sec": 0.96,
+     "error": "  File \"<string>\", line 10\n    G:\nIndentationError: expected an indented block after 'if' statement on line 9\n"
+    },
+    {
+     "task": 11,
+     "ok": false,
+     "tok": 172,
+     "sec": 1.32,
+     "error": " 8\n    G. If first == -1:\n                      ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 12,
+     "ok": false,
+     "tok": 610,
+     "sec": 4.42,
+     "error": "  File \"<string>\", line 2\n    \"\"\"\n    ^\nSyntaxError: unterminated triple-quoted string literal (detected at line 77)\n"
+    },
+    {
+     "task": 13,
+     "ok": false,
+     "tok": 207,
+     "sec": 1.56,
+     "error": "  File \"<string>\", line 12\n    if not wordG word_dict:\n                 ^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 14,
+     "ok": false,
+     "tok": 1024,
+     "sec": 7.34,
+     "error": "/GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /GG /\n              ^\nSyntaxError: '(' was never closed\n"
+    },
+    {
+     "task": 15,
+     "ok": false,
+     "tok": 420,
+     "sec": 3.07,
+     "error": "ring>\", line 9\n    G    returnG\n                ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 16,
+     "ok": false,
+     "tok": 127,
+     "sec": 0.99,
+     "error": "    raise source.error(\"missing ), unterminated subpattern\",\nre.error: missing ), unterminated subpattern at position 8\n"
+    },
+    {
+     "task": 17,
+     "ok": false,
+     "tok": null,
+     "sec": null,
+     "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+     "task": 18,
+     "ok": true,
+     "tok": 75,
+     "sec": 0.63
+    },
+    {
+     "task": 19,
+     "ok": true,
+     "tok": 56,
+     "sec": 0.49
+    },
+    {
+     "task": 20,
+     "ok": false,
+     "tok": 237,
+     "sec": 1.77,
+     "error": "  File \"<string>\", line 6\n    G        return False\n             ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 21,
+     "ok": false,
+     "tok": 152,
+     "sec": 1.18,
+     "error": "  File \"<string>\", line 18\n    G        return []\n             ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 22,
+     "ok": false,
+     "tok": 62,
+     "sec": 0.54,
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 23,
+     "ok": false,
+     "tok": 47,
+     "sec": 0.44,
+     "error": "sub, (list,G)) ifG)\n                                                                    ^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 24,
+     "ok": false,
+     "tok": 174,
+     "sec": 1.34,
+     "error": "e 12\n    if not isinstance(binary_str, str) orG:\n                                       ^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 25,
+     "ok": false,
+     "tok": 123,
+     "sec": 0.97,
+     "error": "  File \"<string>\", line 7\n    GIVEN: return 1\n           ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 26,
+     "ok": false,
+     "tok": 100,
+     "sec": 0.81,
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 27,
+     "ok": false,
+     "tok": 57,
+     "sec": 0.5,
+     "error": "  File \"<string>\", line 5\n    GG]\n      ^\nSyntaxError: unmatched ']'\n"
+    },
+    {
+     "task": 28,
+     "ok": false,
+     "tok": 138,
+     "sec": 1.07,
+     "error": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 29,
+     "ok": false,
+     "tok": 95,
+     "sec": 0.77,
+     "error": "):\n  File \"<string>\", line 11, in <module>\nTypeError: get_Odd_Occurrence() takes 1 positional argument but 2 were given\n"
+    },
+    {
+     "task": 30,
+     "ok": false,
+     "tok": 239,
+     "sec": 1.8,
+     "error": "  File \"<string>\", line 6\n    G = {}\n          ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 31,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.0,
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 32,
+     "ok": false,
+     "tok": 193,
+     "sec": 1.47,
+     "error": "  File \"<string>\", line 5\n    G     return None\n          ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 33,
+     "ok": false,
+     "tok": 91,
+     "sec": 0.74,
+     "error": "  File \"<string>\", line 3\n    G     return \"0\"\n          ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 34,
+     "ok": false,
+     "tok": 163,
+     "sec": 1.25,
+     "error": "  File \"<string>\", line 8\n    Gives None\n          ^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 35,
+     "ok": false,
+     "tok": 440,
+     "sec": 3.2,
+     "error": "  File \"<string>\", line 6\n    G?  # negative indices are not defined\n     ^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 36,
+     "ok": false,
+     "tok": 68,
+     "sec": 0.59,
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'G' is not defined\n"
+    },
+    {
+     "task": 37,
+     "ok": false,
+     "tok": 138,
+     "sec": 1.08,
+     "error": "G (1, x))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+    },
+    {
+     "task": 38,
+     "ok": false,
+     "tok": 71,
+     "sec": 0.6,
+     "error": " line 6, in <module>\n  File \"<string>\", line 4, in div_even_odd\nNameError: name 'GG' is not defined. Did you mean: 'G'?\n"
+    },
+    {
+     "task": 39,
+     "ok": false,
+     "tok": 101,
+     "sec": 0.82,
+     "error": "ring>\", line 3\n    G=Counter(s)\n                ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 40,
+     "ok": false,
+     "tok": 158,
+     "sec": 1.22,
+     "error": "2\n    flat = (item for sublist in list_of_lists for item in sublistGives\n           ^\nSyntaxError: '(' was never closed\n"
+    }
+   ]
+  },
+  "build_12359_max3000": {
+   "tasks": 10,
+   "passed": 2,
+   "pass_at_1": 0.2,
+   "avg_sec": 3.24,
+   "tok_s": 135.4,
+   "rows": [
+    {
+     "task": 1,
+     "ok": false,
+     "tok": 321,
+     "sec": 2.58,
+     "raw": "```python\ndef min_cost(cost, m, n):\n    \"\"\"\n    Compute the minimum cost to reach cell (m, n) from (0, 0) in a 2D cost matrix.\n    Movement is allowed only right or down.\n    \"\"\"\n    if not cost orG or m < 0 or n < 0 or m >= len(cost) orG or n >= lenG len(cost[0]):\n       G     return None\n\n    rows, cols = len(cost), len(cost[0])\n    dp = [[0] * cols for _ in range(rows)]\n    dp[0][0] = cost[0][0]\n\n    for i in range(1, rows):\n        dp[i][0] = dp[iG i-1][0] + cost[i][0]\n    for j in range(1, cols):\n        dp[G 0][j] = dp[0][j-1] + cost[0][j]\n\n    for i in range(1, rows):\n        for j inG 1, cols):\n            dp[iG i][j] = min(dp[iG i-1][j], dpG iG i][j-1]) + cost[iG i][j]\n\n    return dp[m][n]\n```",
+     "error": "  File \"<string>\", line 19\n    for j inG 1, cols):\n                     ^\nSyntaxError: unmatched ')'\n"
+    },
+    {
+     "task": 2,
+     "ok": false,
+     "tok": 111,
+     "sec": 0.88,
+     "raw": "```python\ndef similar_elements(list1, list2):\n    \"\"\"\n    Return a list of tuples that appear in both list1 and list2.\n    The order of the returned tuples follows the order in list1.\n    \"\"\"\n    set2 = set(list2)\n    return [t for t in list1 if t in set2]\n```",
+     "error": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+    },
+    {
+     "task": 3,
+     "ok": false,
+     "tok": 3000,
+     "sec": 21.47,
+     "raw": "```python\ndef is_not_prime(n: int) -> bool:\n    \"\"\"Return True if n is not a prime number, False otherwise.\"\"\"\n   G = n\n   G = n\n   G = n\n    if n <= 1:\n       G = n\n   G = n\n   G = n\n   G = n\nG =GG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = n\nG = nG = n\nG = n\nGG = n\nG = n\nG = n\nG = n\nG = n\nGG = n\nGG = n\nGG = nG = nGG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nGG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = nG = ",
+     "error": "  File \"<string>\", line 3\n    G = n\n         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 4,
+     "ok": false,
+     "tok": 127,
+     "sec": 1.03,
+     "raw": "```python\nimport heapq\n\ndef heap_queue_largest(numbers, n=1):\n    \"\"\"\n    Return the n largestG largest integers from the list `numbers`.\n    If n is 1, returns a single integer; otherwise returns a list of n integers.\nG.\n    \"\"\"\n    if not numbers:\n       G    return [] if n != 1 else None\nG    ifG    if n <= 0:\n        return [] if n != 1 else None\nG    return heapq.nlargest(n, numbers)\n```",
+     "error": "  File \"<string>\", line 10\n    G    return [] if n != 1 else None\n         ^^^^^^\nSyntaxError: invalid syntax\n"
+    },
+    {
+     "task": 5,
+     "ok": false,
+     "tok": 257,
+     "sec": 1.92,
+     "raw": "```python\ndef count_ways(n: intG):\n    if n % 2 == 1:\nG:\n        return 0\n   G\n   G    # base cases\n   G    if n == 0:\nG            return 1\nG    if n ==G == 2:\nG            return 3\nG    # recurrence: f(n)=4*f(n-2)-f(n-4)\nG    f = [0] * (n + 1)\nG    f[0] = 1\nG    f[2] = 3\nG    for i in range(4, n + 1, G 2G):\nG        f[i] = 4 * f[iG i - 2] - f[iGG iG i - 4GG]\nG    return f[n]\n```",
+     "error": "  File \"<string>\", line 3\n    G:\nIndentationError: expected an indented block after 'if' statement on line 2\n"
+    },
+    {
+     "task": 6,
+     "ok": false,
+     "tok": 112,
+     "sec": 0.9,
+     "raw": "```python\ndef differ_At_One_Bit_Pos(a: int, b: int) -> bool:\n    \"\"\"\n    Return True if a and b differ in exactly one bit position, otherwise False.\n    \"\"\"\n   G =G\n    xor = a ^ b\n   G\n    # xor must be non-zero and a power of two\n    return xor != 0 and (xor & (xor - 1)) == 0\n```",
+     "error": "  File \"<string>\", line 5\n    G =G\n        ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 7,
+     "ok": true,
+     "tok": 55,
+     "sec": 0.49,
+     "raw": "```python\nimport re\n\ndef find_char_long(text):\n    return re.findall(r'\\b\\w{4,}\\b', text)\n```"
+    },
+    {
+     "task": 8,
+     "ok": true,
+     "tok": 39,
+     "sec": 0.37,
+     "raw": "```python\ndef square_nums(nums):\n    return list(map(lambda x: x ** 2, nums))\n```"
+    },
+    {
+     "task": 9,
+     "ok": false,
+     "tok": 240,
+     "sec": 1.79,
+     "raw": "```python\ndef find_Rotations(s: str) -> int:\n    \"\"\"\n    Return the minimum number of rotations required to obtain the original string.\n    If no proper rotation yields the same string, return theG the length of the string.\n    \"\"\"\n    n = len(s)\n   G if n == 0: return 0\nG\n    # Compute prefix function (KMP)\n    pi = [0] * n\n    for i in range(1, n):\n        j = pi[i - 1]\n        while j > 0 and s[i] != s[j]:\n            j = pi[j - 1]\n        if s[i] == s[j]:\n            j += 1\n        pi[iG i] = j\n\n    l = pi[-1]\n    period = n - l\n    return period if n % period == 0 else n\n```",
+     "error": " G if n == 0: return 0\n                         ^\nIndentationError: unindent does not match any outer indentation level\n"
+    },
+    {
+     "task": 10,
+     "ok": false,
+     "tok": 122,
+     "sec": 0.96,
+     "raw": "```python\nimport heapq\n\ndef small_nnum(data, n):\n    \"\"\"\n    Return the n smallest items from the iterable `data`.\n    If n is greater than the numberG length, return all items sorted.\nG.\n    \"\"\"\n    if n <= 0:\nG:\n        return []\n    # Use heapq.nsmallest for efficiency\n    return heapq.nsmallGsmallest(n, data)\n```",
+     "error": "  File \"<string>\", line 10\n    G:\nIndentationError: expected an indented block after 'if' statement on line 9\n"
+    }
+   ]
+  }
+ },
+ "vram_sampler_peak_mib": 13369,
+ "vram_sampler_series_mib": [
+  0,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  311,
+  11261,
+  11261,
+  11307,
+  311,
+  11261,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12563,
+  12527,
+  311,
+  11261,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12577,
+  12447,
+  23,
+  311,
+  11261,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13369,
+  13329
+ ]
+}
