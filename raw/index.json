@@ -954,6 +954,12 @@
   "verdict": "Take qwen2.5-14b or gemma-3-12b at t=0.3-0.7. Temperature moves the result by at most two points inside a model, while the gap between models reaches 39 points. 30B MoE loses on strict JSON and is three times slower; deepseek-r1 is unusable for formats because of reasoning wrappers."
  },
  {
+  "id": "V100-171-hard",
+  "title": "hard - Russian instruction following: a hard set the easy one could not separate",
+  "result_type": "mixed",
+  "verdict": "On this card the wall is obedience, not knowledge: every model copies figures almost perfectly (0.92) and refuses correctly (0.86), while almost none notices two mutually exclusive demands (0.23). A 30B MoE is the worst of the seven at instruction following (0.57, JSON 0.24), so \"bigger model\" buys nothing here; gemma-3-12b and vikhr-nemo-12b at t=0 tie for first, and differentials inside 0.01 are not resolvable on 24 tasks."
+ },
+ {
   "id": "V100-172",
   "title": "Code: models, quantisation and temperature on MBPP",
   "result_type": "unstated",
@@ -1050,6 +1056,12 @@
   "verdict": "Klein repaints the product (SSIM 0.265 / -0.081 / 0.377) and cannot replace an editor, but as a background generator on a free card it runs in 25.1 s and reaches 254.4 out of 255."
  },
  {
+  "id": "V100-188",
+  "title": "Exact mask on fluffy edges: BiRefNet vs grabCut on 10 frames",
+  "result_type": "mixed",
+  "verdict": "Negative for a single-mask pipeline: BiRefNet is 98x faster than grabCut (0.20 s against 19.06 s) and its fringe is no worse, but on 3 of 10 fluffy frames the mask collapses to 1.2-18.6% of the frame against 24.6-58.3% for grabCut."
+ },
+ {
   "id": "V100-189",
   "title": "Real client photos through the pipeline: white catalogue on phone shots",
   "result_type": "positive",
@@ -1102,12 +1114,6 @@
   "title": "4060ti-capabilities-vs-v100",
   "result_type": "unstated",
   "verdict": "The split is clean and measured: the 4060 Ti is the card that can train QLoRA at 398 tok/s (3B) and run bf16 paths, while the V100 is the card that serves inference with 900 GB/s and answers prefill-bound requests; routing training to the 4060 Ti and serving to the V100 is the rule these numbers support."
- },
- {
-  "id": "V100-171-hard",
-  "title": "hard - Russian instruction following: a hard set the easy one could not separate",
-  "result_type": "mixed",
-  "verdict": "On this card the wall is obedience, not knowledge: every model copies figures almost perfectly (0.92) and refuses correctly (0.86), while almost none notices two mutually exclusive demands (0.23). A 30B MoE is the worst of the seven at instruction following (0.57, JSON 0.24), so \"bigger model\" buys nothing here; gemma-3-12b and vikhr-nemo-12b at t=0 tie for first, and differentials inside 0.01 are not resolvable on 24 tasks."
  },
  {
   "id": "background-swap-three-methods",
@@ -1228,11 +1234,5 @@
   "title": "vlm-card-controller-fails",
   "result_type": "negative",
   "verdict": "Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding."
- },
- {
-  "id": "V100-188",
-  "title": "Exact mask on fluffy edges: BiRefNet vs grabCut on 10 frames",
-  "result_type": "mixed",
-  "verdict": "Negative for a single-mask pipeline: BiRefNet is 98x faster than grabCut (0.20 s against 19.06 s) and its fringe is no worse, but on 3 of 10 fluffy frames the mask collapses to 1.2-18.6% of the frame against 24.6-58.3% for grabCut."
  }
 ]

@@ -1,0 +1,22 @@
+{
+ "gpu": "Tesla V100-SXM2-16GB",
+ "driver": "580",
+ "price_rub_kwh": 6.0,
+ "idle": {
+  "samples": 30,
+  "power_mean": 20.6,
+  "power_min": 20.19,
+  "power_max": 20.68
+ },
+ "load": {
+  "samples": 42,
+  "power_mean": 95.3,
+  "power_max": 99.99,
+  "util_mean": 87.0,
+  "tokens": 10752,
+  "seconds": 90.4,
+  "tok_s": 118.93,
+  "wh_per_1m_tokens": 222.5,
+  "rub_per_1m_tokens": 1.33
+ }
+}
