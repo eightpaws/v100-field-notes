@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **213** - 50 positive, 89 mixed, 70 negative, 4 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **213** - 50 positive, 89 mixed, 70 negative, 4 without a stated type. Follow-ups queued: **2** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -168,7 +168,7 @@ Read this before quoting a number.
 | [V100-32](results/V100-32.md) | Prepared sm_70-weights with Hugging Face | **The published sm_70 weight bundles are 27B-class files built for 32 GB cards; they do not fit the 16 GB V100, and the PCIe-hosted variants cannot be measured on this rig.** |
 | [V100-38](results/V100-38.md) | ACE-Step 4B and work alongside SDXL | **The music service is non-functional on this build: it crashes on the 5Hz LM load and the manual launch never opens its port, so coexistence with SDXL cannot be measured.** |
 | [V100-40](results/V100-40.md) | ik_llama.cpp vs upstream llama.cpp on V100 | **The advertised 2.2x does not reproduce: prefill on the fork is about half of upstream (843 - 890 vs 1638 - 1779 tok/s) and decode is only 4% better with flash attention (73.53 vs 70.92). On…** |
-| [V100-41](results/V100-41.md) | GPT-OSS-20B MXFP4 on a 16 GB Volta card | **The model fits a 16 GB V100 whole and decodes at 159 tok/s; pushing expert layers to the CPU only loses speed.** |
+| [V100-41](results/V100-41.md) | GPT-OSS-20B MXFP4 on a 16 GB Volta card | **Fits 16 GB whole at 159 tok/s and still runs at 64k context (116 tok/s, 13,369 MiB); the MBPP score is unusable because the generated code is corrupted.** |
 | [V100-42](results/V100-42.md) | MoE experts in system RAM: -ncmoe on V100 16 GB | **Yes: 8 expert layers on CPU is the entry threshold, and every extra layer costs both prefill and decode roughly linearly. At 8 layers a 17.3 GB model - 1.3 GB larger than the card - …** |
 | [V100-43](results/V100-43.md) | llama-server as the working server: prefix cache and batching | **Prefix caching works and is the main reason to run llama-server for agent workloads: prompt processing drops from 845 ms to 89 ms (9.5x), round trip from 1.18 s to 0.39 s.** |
 | [V100-44](results/V100-44.md) | NVFP4 on sm_70: 4-bit float in 16 GB | **Works on sm_70. vLLM 1.5.4 (--quantization modelopt_fp4) boosted Ornith-1.5-9B-NVFP4 on V100: 14 133 MiB VRAM, decode 86.7-86.8 tok/s (first request 83.0), code is correct.** |
@@ -268,10 +268,9 @@ Until then the caveat stands, and a table row is not a substitute for a measurem
 | Follow-up | Card it closes | What is being re-measured | Est. |
 |---|---|---|---|
 | V100-59 | V100-24 | repeat DRY on a model that actually loops | 2 h |
-| V100-41b | V100-41 | 32k context fit and answer quality on the full-offload baseline | 2 h |
 | V100-49c | V100-49 | reranker over the same index, and a Python corpus | 2 h |
 
-Total queued: **3** re-runs, roughly 6 h of GPU time.
+Total queued: **2** re-runs, roughly 4 h of GPU time.
 
 ## How to read this
 
