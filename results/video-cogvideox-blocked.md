@@ -60,7 +60,7 @@ The card asked for 720p with tiling and frame checks. There are no frames, so fr
 
 **Does not show.** No clip was produced, so frame metrics were never collected; 720p with tiling remains unmeasured.
 
-**Raw.** `raw/runs/video-cogvideox.log` - stdout of the harness described under Method.
+**Raw.** [raw/runs/video-cogvideox.log](../raw/runs/video-cogvideox.log) - stdout of the harness described under Method.
 
 ## Method
 

@@ -42,7 +42,7 @@ What does work and stays in the loop: code retrieval (82.5 % recall@5 by file) a
 
 **Does not show.** The prompt was cut to 80 KB of 201 KB, so part of the package was never seen; 30B-class models were not tested.
 
-**Raw.** `raw/runs/code-loop-whole-package.log` - stdout of the harness described under Method.
+**Raw.** [raw/runs/code-loop-whole-package.log](../raw/runs/code-loop-whole-package.log) - stdout of the harness described under Method.
 
 ## Method
 

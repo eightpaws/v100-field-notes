@@ -49,7 +49,7 @@ To finish it properly: download Qwen2.5-VL-3B (~2.5 GB) or InternVL2-2B, run it 
 
 **Does not show.** No vision model was run and no labelled set exists, so what a VLM would catch is unmeasured; the sharpness thresholds are not validated against human judgement.
 
-**Raw.** `raw/runs/image-quality-checker.log` - stdout of the harness described under Method.
+**Raw.** [raw/runs/image-quality-checker.log](../raw/runs/image-quality-checker.log) - stdout of the harness described under Method.
 
 ## Method
 

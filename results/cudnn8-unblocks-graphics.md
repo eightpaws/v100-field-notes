@@ -67,7 +67,7 @@ The clip was written and the frames are alive: motion in every transition, even 
 
 **Does not show.** Video is judged by frame sharpness and motion, not by eye; 720p with tiling, and fp16 models other than these three, were not tried.
 
-**Raw.** `raw/runs/cudnn8-unblocks.log` - stdout of the harness described under Method.
+**Raw.** [raw/runs/cudnn8-unblocks.log](../raw/runs/cudnn8-unblocks.log) - stdout of the harness described under Method.
 
 ## Method
 
