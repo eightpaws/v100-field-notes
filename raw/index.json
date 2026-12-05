@@ -74,7 +74,7 @@
  {
   "id": "V100-13",
   "title": "AWQ/int4 vs GGUF Q4 on Volta",
-  "result_type": "unstated",
+  "result_type": "negative",
   "verdict": "AWQ/int4 via vLLM 1.5.4: model loaded (14287 MiB VRAM), decode **117 tok/s** (114.2 / 116.9 after warm-up, first request 66.5), code is correct. Against GGUF Q4_K_M in llama.cpp: 132 tok/s with ~5 GB VRAM. AWQ doesn't provide a win and uses three times more memory - no sense for a 16 GB card."
  },
  {
@@ -104,7 +104,7 @@
  {
   "id": "V100-18",
   "title": "xllama.cpp: Compression of KV instead of q8",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Compressed KV works but is unusable for long context on Volta: planar3 buys 64k context at a 7.6x slower prefill, because dequantisation inside the kernels eats the gain, so the idea is worth revisiting only when upstream llama.cpp moves the dequant into the matmul."
  },
  {
@@ -428,7 +428,7 @@
  {
   "id": "V100-76",
   "title": "Ternary-Bonsai-2-27B: a 27B model in 5.95 GB, engine decides",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "On the PrismML runtime the ternary path works: prefill **815.88 +/- 11.60 tok/s** at pp256, decode **67.13 +/- 0.08 tok/s** at tg64, server at **7 041 MiB**, and **MBPP pass@1 0.55 (22/40)** at 50.1 tok/s and 1.82 s per task. Forced onto the CPU the same file decodes at 0.47 tok/s, so the GPU path is real and not a silent fallback. The xyz-llama fork refuses the model outright: `ggml-cuda/mmvq.cu:1273: PTQ1_0 ILV16: no tensor-core path for this call (ids=0, ncols=1, cc=700)`."
  },
  {
@@ -476,7 +476,7 @@
  {
   "id": "V100-84",
   "title": "QWEN38-MTP flags from the recipe",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "The MTP flag is present in the build (`--spec-type draft-mtp` in build129), but there's nothing to test it on: the only Qwen3.8-27B on disk is a third-party quantum `pxqn-onecard` (13.57 GB), its tensor type 263 lies outside the list of llama.cpp (0..44), and the engine fails to load in 0.33s (`failed to read tensor info`, rc=1) before flag parsing even begins. Both base and MTP configurations died the same way. There's no native GGUF for this model; Qwen3.8-Flash-Next is only available in Strata shards (IQ1_M 58 GB, UD-IQ4_XS 93.7 GB), which can't be loaded in one pass on a 16 GB card. The claimed +33-39% decode boost on our card remains untested: there's no artifact that the engine accepts."
  },
  {
@@ -506,13 +506,13 @@
  {
   "id": "V100-89",
   "title": "colibri: a three-tier expert engine, slower than llama.cpp here",
-  "result_type": "unstated",
+  "result_type": "negative",
   "verdict": "The engine builds and runs on Volta: the server holds **8 529 MiB**, resident weights load in 5.2 s, and decode lands at **16.2 and 16.6 tok/s** on the two warm runs (mean over three runs 12.9). That is **4.5x below** our 75.5 tok/s record for the same model shape. Two blockers worth recording, because they cost most of the time here: - colibri does not read GGUF at all - it wants `config.json` plus safetensors shards, so the 19 GB GGUF we already had could not be used and the model had to be installed from its catalog; - supported families are frontier MoE architectures (deepseek_v4, glm, lfm3, qwen3-moe); `qwen2` is rejected with `unsupported model_type`."
  },
  {
   "id": "V100-90",
   "title": "FlashQLA-SM70: Gated DeltaNet",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "The V100 core executes and is accurate with a maximum deviation from the reference cycle of 0.0 on the form 1x512x2hx4kvxd128, time 0.5 ms compared to 575 ms for the Python cycle (1099x - against the cycle, not against the optimized baseline), VRAM 15 MiB. The card criterion (throughput gain of 25% on the hybrid model) cannot be verified: neither llama.cpp nor Strata invoke this operator. The high-level API still fails on sm_70: two guards `sm90 only` are bypassed manually."
  },
  {
@@ -584,7 +584,7 @@
  {
   "id": "V100-102",
   "title": "Image-to-image and depth: Save product, change background",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Confirmed partially. Diffusion (SDXL + ControlNet depth 1.0-small, strength 0.45, 25 steps) preserves the product but does not remove the background to white: background brightness is 145 out of 255, with halos around leaf edges. Increasing strength from 0.45 to 0.60 to 0.75 degrades the product (SSIM 0.861 - 0.828 - 0.798), and does not whiten the background (146 - 145 - 143): stronger denoising does not help. Deterministic path (Depth-Anything-V2-Small - depth mask - fill 255) results in clean white on 5 out of 5 frames (255.0 ± 0.2), product is intact (mask 24-42% of frame), 19s per five files. Remaining: stand and table remain in frame, edge is soft along contour."
  },
  {
@@ -614,7 +614,7 @@
  {
   "id": "V100-107",
   "title": "Safety: semgrep, bandit, gosec on generated code",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "The \"secure by default\" prompt barely helps: 8 bandit findings in normal mode versus 7 in secure (MEDIUM 3 against 2, HIGH none in either), clean files 6 out of 10 versus 7. Only `pickle` was removed, but `subprocess` with shell, XML parser and `requests` without timeout remained. The criterion of \"half as many findings\" is not met."
  },
  {
@@ -818,7 +818,7 @@
  {
   "id": "V100-147",
   "title": "Cache prefix: equal prompt lengths",
-  "result_type": "unstated",
+  "result_type": "positive",
   "verdict": "At equal prompt length the prefix cache is worth 8.25x, 1180 ms down to 143 ms, which confirms that the gain seen at 6k is not an artefact of prompt length."
  },
  {
@@ -902,7 +902,7 @@
  {
   "id": "V100-162",
   "title": "Do generated tests actually kill mutants?",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Valid generated tests are at least as sharp as the reference ones (0.963 against 0.918). The problem is yield, not quality: three suites in ten do not even run on correct code, so a mutation gate must first prove the suite passes on the clean tree."
  },
  {
@@ -914,7 +914,7 @@
  {
   "id": "V100-164",
   "title": "Coder ranking on 200 tasks: 27B, 30B MoE and DeepSeek-Coder-V2-Lite",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "The 30B MoE coder wins on both accuracy and throughput. The 27B dense model matches a 14B coder while running three times slower on one card, so it has no place in a code loop here."
  },
  {
@@ -932,31 +932,31 @@
  {
   "id": "V100-167",
   "title": "Secrets in generated code: 120 generations through gitleaks",
-  "result_type": "unstated",
+  "result_type": "negative",
   "verdict": "gitleaks is useless on generated code: it looks for real key formats and the model never writes them. The actual risk is the pattern, not the value - one file in five ships a constant with a placeholder or a fallback default that ends up in a repository as \"an example\"."
  },
  {
   "id": "V100-168",
   "title": "Code search: embeddings against embeddings plus a reranker",
-  "result_type": "unstated",
+  "result_type": "positive",
   "verdict": "Keep the reranker on for code search: ten points of recall for one extra pass over twenty candidates is the cheapest quality gain measured in this queue."
  },
  {
   "id": "V100-169",
   "title": "Acceptance gate: repository config versus a fixed toolchain",
-  "result_type": "unstated",
+  "result_type": "negative",
   "verdict": "The repository configuration is mandatory (38 fewer false complaints) but not sufficient: a gate over the whole tree rejects any commit to historical code and therefore carries no signal. The gate must run on the diff, not on the tree."
  },
  {
   "id": "V100-170",
   "title": "Judge for Russian text: calibrating a local model",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "The judge is usable as a second signal only: agreement 0.743 is just below the 0.75 bar and it systematically rewards long, coder-style answers over accurate short ones."
  },
  {
   "id": "V100-171",
   "title": "Russian text: model and parameter matrix",
-  "result_type": "unstated",
+  "result_type": "positive",
   "verdict": "Take qwen2.5-14b or gemma-3-12b at t=0.3-0.7. Temperature moves the result by at most two points inside a model, while the gap between models reaches 39 points. 30B MoE loses on strict JSON and is three times slower; deepseek-r1 is unusable for formats because of reasoning wrappers."
  },
  {
@@ -968,31 +968,31 @@
  {
   "id": "V100-172",
   "title": "Code: models, quantisation and temperature on MBPP",
-  "result_type": "unstated",
+  "result_type": "positive",
   "verdict": "Q4_K_M is the practical choice under 16 GB: higher quants stay inside the noise band while throughput drops two to three times. Temperature 0.3 never hurt by more than 1.7 points."
  },
  {
   "id": "V100-173",
   "title": "Code review: models against 200 diffs with planted defects",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Only 27B finds logic-level defects. Models of 12-14B see the pattern-like ones (injection, leak) and are blind to boundary, null and race defects, so they cannot replace a reviewer."
  },
  {
   "id": "V100-174",
   "title": "Security: static analysers against local models on the same planted defects",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Tools do not replace the model: bandit catches every injection and nothing else, semgrep's default Python ruleset found nothing on this corpus, while 27B also covers leaks and logic defects."
  },
  {
   "id": "V100-175",
   "title": "Data: extracting Russian document fields into a strict schema",
-  "result_type": "unstated",
+  "result_type": "positive",
   "verdict": "Solved at 12B: extraction into a fixed schema needs no bigger model, and 1000 of 1000 documents came out both valid and exact."
  },
  {
   "id": "V100-176",
   "title": "Data: CSV cleaning and aggregation written as code",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Writing table code works for mechanical filtering and sorting, and breaks where the output format must be guessed: grouping and date reformatting need an example in the prompt."
  },
  {
