@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **212** - 45 positive, 76 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **14** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **212** - 45 positive, 76 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -266,22 +266,11 @@ Until then the caveat stands, and a table row is not a substitute for a measurem
 
 | Follow-up | Card it closes | What is being re-measured | Est. |
 |---|---|---|---|
-| V100-53 | V100-11 | repeat the prefix-cache comparison at equal prompt length | 1.5 h |
-| V100-54 | V100-27 | native baseline with cuDNN enabled | 1.5 h |
-| V100-56 | V100-02 | measure the 32k point and try q4_0 KV at 64k | 2 h |
-| V100-57 | V100-02 | repeat the q8_0 decode comparison with restarts between modes | 1.5 h |
-| V100-58 | V100-12 | batching at 1/4/8 clients, aggregate throughput, answer quality | 4 h |
 | V100-59 | V100-24 | repeat DRY on a model that actually loops | 2 h |
-| V100-60 | V100-16 | build all eight volta-fa patches on their base commit | 5 h |
-| V100-61 | V100-19 | end-to-end pipeline timing, script preserved | 2 h |
-| V100-62 | V100-36 | inspect the tiled 720p frames instead of trusting the exit code | 2 h |
-| V100-64 | V100-15 | offline restore of the snapshot on a clean VM | 3 h |
-| V100-65 | V100-10 | prefill at 8k and 16k, and record num_batch=4096 | 1 h |
 | V100-41b | V100-41 | 32k context fit and answer quality on the full-offload baseline | 2 h |
 | V100-49c | V100-49 | reranker over the same index, and a Python corpus | 2 h |
-| V100-169 | V100-166 | re-run the acceptance gate with the repository's own ruff/mypy configuration and a per-commit toolchain | 2 h |
 
-Total queued: **14** re-runs, roughly 31.5 h of GPU time.
+Total queued: **3** re-runs, roughly 6 h of GPU time.
 
 ## How to read this
 
