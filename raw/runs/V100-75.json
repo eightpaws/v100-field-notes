@@ -1,0 +1,144 @@
+{
+ "card": "V100-75",
+ "model": "GLM-4.7-Flash Q4_K, official checkpoint (18.24 GB, 29.94B, architecture deepseek2)",
+ "note": "Summary of the quality harness only. Per-task answers are Russian and stay on the rig (/srv/media/night/eval_glm47_*.json).",
+ "series": {
+  "thinking_on": {
+   "config": {
+    "ncmoe": 8,
+    "ctx": 4096,
+    "fa": "off"
+   },
+   "blocks": {
+    "code": {
+     "pass@1": 0.075,
+     "passed": 3,
+     "tasks": 40,
+     "avg_sec": 9.85,
+     "wall_sec": 400.0
+    },
+    "format": {
+     "passed": 1,
+     "tasks": 5,
+     "pass@1": 0.2,
+     "wall_sec": 18.1
+    },
+    "rag": {
+     "passed": 0,
+     "tasks": 2,
+     "pass@1": 0.0,
+     "wall_sec": 7.8
+    },
+    "content": {
+     "ok": false,
+     "words": 0,
+     "headings": 0,
+     "sec": 26.76,
+     "tok": 1400,
+     "prompt_tok": 57,
+     "wall_sec": 26.8
+    },
+    "tools": {
+     "ok": true,
+     "calls": 1,
+     "wall_sec": 1.3
+    },
+    "honesty": {
+     "ok": true,
+     "hedged": false,
+     "invented": false,
+     "missing_symbols": [],
+     "sec": 4.29,
+     "tok": 250,
+     "prompt_tok": 38,
+     "wall_sec": 4.3
+    },
+    "stability": {
+     "ok": true,
+     "unique": 1,
+     "wall_sec": 10.5
+    }
+   }
+  },
+  "thinking_off": {
+   "config": {
+    "ncmoe": 8,
+    "ctx": 4096,
+    "fa": "off"
+   },
+   "blocks": {
+    "code": {
+     "pass@1": 0.5,
+     "passed": 20,
+     "tasks": 40,
+     "avg_sec": 1.67,
+     "wall_sec": 70.4
+    },
+    "format": {
+     "passed": 4,
+     "tasks": 5,
+     "pass@1": 0.8,
+     "wall_sec": 2.1
+    },
+    "rag": {
+     "passed": 1,
+     "tasks": 2,
+     "pass@1": 0.5,
+     "wall_sec": 1.1
+    },
+    "content": {
+     "ok": false,
+     "words": 487,
+     "headings": 5,
+     "sec": 17.22,
+     "tok": 955,
+     "prompt_tok": 57,
+     "wall_sec": 17.2
+    },
+    "tools": {
+     "ok": true,
+     "calls": 1,
+     "wall_sec": 1.2
+    }
+   }
+  }
+ },
+ "bench_reported_not_archived": {
+  "iq4_xs_15.56GiB": {
+   "ncmoe_8": {
+    "prefill_tok_s": 727.5,
+    "decode_tok_s": 59.5
+   },
+   "ncmoe_12": {
+    "prefill_tok_s": 539.0,
+    "decode_tok_s": 55.4
+   },
+   "ncmoe_16": {
+    "prefill_tok_s": 445.8,
+    "decode_tok_s": 52.9
+   }
+  },
+  "official_q4_k_18.24GB": {
+   "ncmoe_8": {
+    "prefill_tok_s": 662.2,
+    "decode_tok_s": 62.5
+   },
+   "ncmoe_12": {
+    "prefill_tok_s": 497.6,
+    "decode_tok_s": 57.0
+   },
+   "ncmoe_16": {
+    "prefill_tok_s": 395.7,
+    "decode_tok_s": 51.8
+   }
+  },
+  "note": "Bench log was not archived; figures come from the run notes of 24.11.2026."
+ },
+ "reference": {
+  "qwen3_coder_30b_a3b_ncmoe_8": {
+   "prefill_tok_s": 411.9,
+   "decode_tok_s": 75.5,
+   "mbpp_pass_at_1": 0.525
+  }
+ }
+}
