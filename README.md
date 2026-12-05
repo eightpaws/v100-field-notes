@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **206** - 44 positive, 71 mixed, 57 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **206** - 44 positive, 72 mixed, 57 negative, 33 without a stated type. Follow-ups queued: **24** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -137,7 +137,7 @@ Read this before quoting a number.
 | [V100-174](results/V100-174.md) | <!-- curated: do not overwrite --> | **Tools do not replace the model: bandit catches every injection and nothing else, semgrep's default Python ruleset found nothing on this corpus, while 27B also covers leaks and logic…** |
 | [V100-175](results/V100-175.md) | <!-- curated: do not overwrite --> | **Solved at 12B: extraction into a fixed schema needs no bigger model, and 1000 of 1000 documents came out both valid and exact.** |
 | [V100-176](results/V100-176.md) | <!-- curated: do not overwrite --> | **Writing table code works for mechanical filtering and sorting, and breaks where the output format must be guessed: grouping and date reformatting need an example in the prompt.** |
-| [V100-177](results/V100-177.md) | <!-- curated: do not overwrite --> | **Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all.** |
+| [V100-177](results/V100-177.md) | Prompt frame: system prompt and few-shot against a bare request | **Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all.** |
 | [V100-178](results/V100-178.md) | Class above SDXL 16GB: Klein 4B, schnell, Z-Image | **The class above SDXL costs 2.8-3.1x more per frame and reads packaging labels worse, so SDXL stays the throughput ceiling on this card.** |
 | [V100-179](results/V100-179.md) | Client photo, not generation: edit-models | **Qwen-Image-Edit whitens the background to 253-255 out of 255 but repaints the product (SSIM 0.51 against a 0.85 threshold), so it cannot serve as a product-preserving editor on its own.** |
 | [V100-18](results/V100-18.md) | xllama.cpp: Compression of KV instead of q8 | **Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA…** |
@@ -193,7 +193,7 @@ Read this before quoting a number.
 | [V100-70](results/V100-70.md) | Re-rank surface search by code | **The reranker works and separates trash confidently. bge-reranker-v2-m3 (568M, fp16) took 6.9 s to launch on V100 and used 1092 MiB VRAM - fits alongside working LLM, no need to unload it.** |
 | [V100-71](results/V100-71.md) | <!-- curated: do not overwrite --> | **Cost of 1M output tokens on own hardware. Power consumption measured via nvidia-smi power.draw: idle 20.7-46.6 W, under load (7B, 65% utilization) 159.0 W, peak rated 300 W.** |
 | [V100-72](results/V100-72.md) | Agent with four tools and an error on the first call | **1 of 3 scenarios. Three tasks, four tools, the first call get_time was intentionally broken (server responded with unknown argument 'location'; the only valid argument is 'city'.** |
-| [V100-73](results/V100-73.md) | <!-- curated: do not overwrite --> | **For commercial cards, 768 px is the working mode (35 cards per minute), while 1024 px and printing require either fixing cuDNN for Volta or upscaling from 768 (V100-06).** |
+| [V100-73](results/V100-73.md) | Goods cards per hour: image generation throughput | **493 finished 4096 px images per hour at 7.3 s per print, twelve times the card bar of 40, but only while the RAG model is unloaded from the card.** |
 | [V100-74](results/V100-74.md) | <!-- curated: do not overwrite --> | **A community fork loads the model and decodes at 43.5 tok/s, but the output is degenerate on GPU and CPU alike, so the model is unusable on this stack and its quality stays unmeasured.** |
 | [V100-75](results/V100-75.md) | <!-- curated: do not overwrite --> | **The build is defective: it decodes at 59.5 tok/s but emits "GGGG" into the reasoning channel, so the output cannot be used and the card is rejected rather than re-measured.** |
 | [V100-76](results/V100-76.md) | <!-- curated: do not overwrite --> | **Positive, with a correction. This card was closed once on the xyz-llama abort and claimed ternary weights refuse to run on Volta - that was wrong, and the mistake was generalising from…** |
