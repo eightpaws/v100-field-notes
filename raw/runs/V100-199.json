@@ -1,0 +1,41 @@
+{
+ "card": "V100-199",
+ "gpu": "Tesla V100-SXM2-16GB (sm_70)",
+ "engine": "llama.cpp build 12359 (b1b770d90) built for sm_70 with CUDA 12.9",
+ "driver": "580.178.04",
+ "model": "Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf, 11771546784 bytes",
+ "kv_cache": "q8_0 / q8_0, flash attention on, -ngl 99, -t 8, --parallel 1",
+ "command": "/home/hermes/llama-new/build129/bin/llama-server -m /srv/media/models/qwen38-27b/Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf -ngl 99 -c 32768 -ctk q8_0 -ctv q8_0 -fa on -t 8 --parallel 1 --host 127.0.0.1 --port 18611",
+ "ctx": 32768,
+ "load_s_warm": 4.0,
+ "vram_after_load_mib": 12699,
+ "vram_peak_mib": 12901,
+ "vram_after_stop_mib": 0,
+ "tests": [
+  {
+   "target": 20000,
+   "prompt_tokens": 19832,
+   "tokens_evaluated": 19843,
+   "prefill_tok_s": 719.6,
+   "decode_tok_s": 30.0,
+   "ttft_s": 27.6,
+   "wall_s": 27.9,
+   "found": true,
+   "finish_reason": "stop",
+   "answer": "K7-4192"
+  },
+  {
+   "target": 30000,
+   "prompt_tokens": 29832,
+   "tokens_evaluated": 29843,
+   "prefill_tok_s": 674.3,
+   "decode_tok_s": 29.0,
+   "ttft_s": 44.3,
+   "wall_s": 44.6,
+   "found": true,
+   "finish_reason": "stop",
+   "answer": "K7-4192"
+  }
+ ],
+ "note": "first attempt died with HTTP 400 because the prompt builder overshot to 34807 tokens against ctx 32768; the builder was fixed to fit ctx-1024 and the run was repeated. A request without disabling reasoning returned only prompt echo and a <think> block inside 24 tokens."
+}

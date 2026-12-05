@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **206** - 44 positive, 72 mixed, 57 negative, 33 without a stated type. Follow-ups queued: **14** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **209** - 45 positive, 73 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **14** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -42,6 +42,9 @@ Read this before quoting a number.
 
 | Idea | What | Result |
 |---|---|---|
+| [V100-198](results/V100-198.md) | MTP speculation on 7B, 14B and 30B MoE: what a free flag gives | **Negative: MTP heads ship only with Qwen3.8, so on coder GGUFs the flag gives nothing and the server exits rc=1; baselines 118.95, 67.08 and 81.61 tok/s stand.** |
+| [V100-197](results/V100-197.md) | PXA v4.0.4 vs llama.cpp: a 27B on one card, one task | **Mixed: PXA decodes 2.66x faster (76.3 vs 28.7 tok/s) with 636 MiB less VRAM, but loses two MBPP tasks out of forty (0.575 vs 0.625).** |
+| [V100-199](results/V100-199.md) | 27B at 32k context with a q8_0 KV cache on one 16 GB card | **Yes: 32k context on a 27B is a solved case on one 16 GB V100 with q8_0 KV - 12.7 GB resident, needle exact at 20k and 30k, TTFT under 45 s.** |
 | [V100-10](results/V100-10.md) | Prefill and batching: where a V100 actually loses throughput | **Set num_batch=2048 explicitly on a V100 - it is ×3 over 128 and +31 % over the Ollama default, and the default is the main reason the card looks slow in off-the-shelf setups. The penalty…** |
 | [V100-16](results/V100-16.md) | volta-fa patches for llama.cpp: measured, not promised | **The promised +34 - 45 % is not there: +7.4 % on decode and +2.6 % on prefill, and most of that is FlashAttention itself (+8.7 % on decode), not the Volta patches. Moving off Ollama for 7 %…** |
 | [V100-19](results/V100-19.md) | GQA to MHA: the silent attention fallback that costs 7x | **Check the attention path before blaming the pipeline: on sm_70 a GQA model can run 7x slower with no error message, and the same shape then OOMs at 8192 tokens. Expanding K/V to MHA…** |
