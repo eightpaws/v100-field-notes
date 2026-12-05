@@ -1,0 +1,124 @@
+{
+ "card": "V100-198",
+ "gpu": "Tesla V100-SXM2-16GB",
+ "engine": "llama.cpp build 12359 (b1b770d90) sm_70",
+ "prompt": "Write a python function that merges two sorted lists.",
+ "n_predict": 128,
+ "runs": {
+  "7b_base": {
+   "model": "sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+   "args": [
+    "-ngl",
+    "99"
+   ],
+   "log": "/tmp/v198_7b_base.log",
+   "vram_mib": 4783,
+   "wall_s": 1.11,
+   "predicted_n": 128,
+   "decode_tok_s": 118.95,
+   "prompt_tok_s": 299.1,
+   "text_head": " The function should take two lists as input and return a new list that is sorted and contains all elements from both in",
+   "extra_model_failed": false,
+   "mtp_log": []
+  },
+  "7b_mtp": {
+   "model": "sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+   "args": [
+    "-ngl",
+    "99",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--parallel",
+    "1"
+   ],
+   "log": "/tmp/v198_7b_mtp.log",
+   "error": "server did not start rc=1",
+   "extra_model_failed": true,
+   "mtp_log": [
+    "0.00.513.593 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model",
+    "0.01.425.055 I common_speculative_init_result: creating MTP draft context against the target model '/var/lib/ollama/models/blobs/sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463'",
+    "0.01.425.085 W llama_init_from_model: context type MTP requested but model doesn't contain MTP layers"
+   ]
+  },
+  "14b_base": {
+   "model": "qwen2.5-coder-14b.gguf",
+   "args": [
+    "-ngl",
+    "99"
+   ],
+   "log": "/tmp/v198_14b_base.log",
+   "vram_mib": 9021,
+   "wall_s": 1.95,
+   "predicted_n": 128,
+   "decode_tok_s": 67.08,
+   "prompt_tok_s": 189.2,
+   "text_head": " The function should take two lists as input and return a new list that contains all the elements from both input lists ",
+   "extra_model_failed": false,
+   "mtp_log": []
+  },
+  "14b_mtp": {
+   "model": "qwen2.5-coder-14b.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--parallel",
+    "1"
+   ],
+   "log": "/tmp/v198_14b_mtp.log",
+   "error": "server did not start rc=1",
+   "extra_model_failed": true,
+   "mtp_log": [
+    "0.00.540.683 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model",
+    "0.02.105.041 I common_speculative_init_result: creating MTP draft context against the target model '/models/qwen2.5-coder-14b.gguf'",
+    "0.02.105.070 W llama_init_from_model: context type MTP requested but model doesn't contain MTP layers"
+   ]
+  },
+  "30b_base": {
+   "model": "qwen3-coder-30b-a3b-q4_k_m.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-ncmoe",
+    "8"
+   ],
+   "log": "/tmp/v198_30b_base.log",
+   "vram_mib": 15409,
+   "wall_s": 1.69,
+   "predicted_n": 128,
+   "decode_tok_s": 81.61,
+   "prompt_tok_s": 74.1,
+   "text_head": " The function should take two sorted lists as input and return a single sorted list that contains all elements from both",
+   "extra_model_failed": false,
+   "mtp_log": []
+  },
+  "30b_mtp": {
+   "model": "qwen3-coder-30b-a3b-q4_k_m.gguf",
+   "args": [
+    "-ngl",
+    "99",
+    "-ncmoe",
+    "8",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--parallel",
+    "1"
+   ],
+   "log": "/tmp/v198_30b_mtp.log",
+   "error": "server did not start rc=1",
+   "extra_model_failed": true,
+   "mtp_log": [
+    "0.00.575.869 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model",
+    "0.03.308.733 I common_speculative_init_result: creating MTP draft context against the target model '/root/colibri-model/qwen3-coder-30b-a3b-q4_k_m.gguf'",
+    "0.03.308.763 W llama_init_from_model: context type MTP requested but model doesn't contain MTP layers"
+   ]
+  }
+ }
+}
