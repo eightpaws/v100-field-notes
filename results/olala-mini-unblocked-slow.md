@@ -78,6 +78,15 @@ Fork: `/home/hermes/llama-olala` (branch olala-master, bd20ca9, with three local
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Results.**
+
+| Configuration | Prefill | Decode |
+|---|---|---|
+| GPU, `-ngl 99`, pp256/tg64, 2 repetitions | 785.3 +/- 7.5 tok/s | 43.5 +/- 0.3 tok/s |
+| CPU, `-ngl 0` | 81.5 tok/s | 21.6 tok/s |
+| `llama-cli` generation | prompt 522.7 tok/s | 42.4 tok/s |
+| Card criterion | - | 140 tok/s required, 42.4 measured (3.3x short) |
+
 **Result.** `llama-bench` Q5_K_M, 2 repetitions: GPU at `-ngl 99` pp256 785.3 +/- 7.5 tok/s, tg64 43.5 +/- 0.3 tok/s; CPU at `-ngl 0` 81.5 tok/s prefill, 21.6 tok/s decode. Through `llama-cli`: prompt 522.7 tok/s, generation 42.4 tok/s, code answer correct. The card expected 140 tok/s, so 42.4 fails that criterion by 3.3x.
 
 **Verdict.** Negative against the card's own bar: the model can be made to run on the fork, but the

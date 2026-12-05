@@ -71,6 +71,20 @@ Log `/srv/media/night/rag_nemotron.log`. The vikhr-nemo baseline lives in the sh
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Results.**
+
+| Metric | vikhr-nemo 12B | Nemotron-Bolt-E4B |
+|---|---|---|
+| recall@5 chunks | 83.8 % | 83.8 % |
+| recall@5 pages | 88.8 % | 88.8 % |
+| MRR | 0.809 | 0.809 |
+| Answer correct | 86.2 % | 58.8 % |
+| Answer incomplete | 7.5 % | 25.0 % |
+| Answer wrong | 6.2 % | 16.2 % |
+| Honest refusals | 100 % | 100 % |
+| p50 | 1.15 s | 0.52 s |
+| p95 | 1.66 s | 0.94 s |
+
 **Result.** 100 questions on one index: correct answers 86.2 % on vikhr-nemo 12B against 58.8 % on Nemotron-Bolt-E4B, recall@5 chunks identical at 83.8 %, p50 1.15 s against 0.52 s.
 
 **Verdict.** Negative for the RAG role: Nemotron is twice as fast but three times more often wrong against the local vikhr model, so for customer-facing retrieval it loses on accuracy.
