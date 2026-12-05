@@ -1111,109 +1111,109 @@
  },
  {
   "id": "4060ti-capabilities-vs-v100",
-  "title": "4060ti-capabilities-vs-v100",
+  "title": "What the 4060 Ti can do that the V100 cannot",
   "result_type": "unstated",
   "verdict": "The split is clean and measured: the 4060 Ti is the card that can train QLoRA at 398 tok/s (3B) and run bf16 paths, while the V100 is the card that serves inference with 900 GB/s and answers prefill-bound requests; routing training to the 4060 Ti and serving to the V100 is the rule these numbers support."
  },
  {
   "id": "background-swap-three-methods",
-  "title": "background-swap-three-methods",
+  "title": "Background replacement: three methods, the deterministic one won",
   "result_type": "positive",
   "verdict": "Positive for the catalogue path: the deterministic white background wins on untouchable product pixels and cost, while img2img and inpainting stay for interior scenes where a prompt cannot steer colour reliably. Three methods, three clear roles, no method pretending to do all three."
  },
  {
   "id": "code-loop-agentic",
-  "title": "code-loop-agentic",
+  "title": "Agentic repair loop - running the tests at every step still leaves 12B at zero",
   "result_type": "negative",
   "verdict": "Feedback is not the bottleneck: 0 of 8 with four iterations each, every patch syntactically valid and every one wrong, because the fixes need coordinated changes across files that the loop never allows."
  },
  {
   "id": "code-loop-real-fixes",
-  "title": "code-loop-real-fixes",
+  "title": "Code loop on real fixes - 0 of 18, and why that is the useful result",
   "result_type": "negative",
   "verdict": "Single-shot repair of real bugs with 12B models does not work: 0 of 18, though every patch was valid and safe. What does work in the same harness is retrieval (82.5 % recall@5 by file) and the safety gate."
  },
  {
   "id": "code-loop-whole-package",
-  "title": "code-loop-whole-package",
+  "title": "Whole package in context - 0 of 5, plus a separate finding about q4_0 KV",
   "result_type": "negative",
   "verdict": "Whole-package context does not rescue a 7B model: 0 of 5, and most returned files were unchanged. The useful outcome is the side finding that q4_0 KV corrupts generation while q8_0 does not."
  },
  {
   "id": "cudnn8-unblocks-graphics",
-  "title": "cudnn8-unblocks-graphics",
+  "title": "A cuDNN 8 environment unblocked three tasks",
   "result_type": "positive",
   "verdict": "Switching to cuDNN 8 is the fix for fp16 convolutions on sm_70: all three tasks run, 480p video included; 720p still runs out of memory, so on this card the limit is memory, not the build."
  },
  {
   "id": "gpu-unlock-baseline",
-  "title": "gpu-unlock-baseline",
+  "title": "GPU Unlock: baseline measured, unlock not installed",
   "result_type": "unstated",
   "verdict": "Baseline only: the stock card was measured and the unlock was deliberately not installed, so this note answers \"what we have now\", not \"what the unlock gives\". No pass/fail is claimed."
  },
  {
   "id": "iclight-color-drift",
-  "title": "iclight-color-drift",
+  "title": "IC-Light: light changes, product colour does not survive",
   "result_type": "mixed",
   "verdict": "Unsuitable for the catalogue: ΔE 24-37 against a threshold of 5-10."
  },
  {
   "id": "image-quality-checker",
-  "title": "image-quality-checker",
+  "title": "Card quality checker without a VLM - 11 663 images, 0.1 % printable",
   "result_type": "negative",
   "verdict": "The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups."
  },
  {
   "id": "inkling-2-mini-loop-cycles",
-  "title": "inkling-2-mini-loop-cycles",
+  "title": "Inkling 2 Mini on the V100: the loop core's cycles do not buy quality",
   "result_type": "unstated",
   "verdict": "Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs 17.1 s). Decode speed is unchanged at 34 tok/s. ## Configuration `Inkling-2-Mini-UD-Q3_K_XL.gguf`, 13.63 GB, 26.4 B parameters with 3.4 B active, 128 experts with 8 per token. llama.cpp master build129, `-ngl 99 -c 8192 --jinja`, three `--reasoning-effort` levels. The model fits entirely: **15 033 MiB** of 16 144 used, leaving almost nothing for context — 8192 tokens fit, 16k on the same card would not. ## Numbers 40 MBPP tasks per level, single run, acceptance by running the tests: | Level | pass@1 | Mean time | Mean answer | tok/s | Truncated by cap | |---|---|---|---|---|---| | none | 0.500 (20/40) | 17.1 s | 583 tok | 34.1 | 5 of 40 | | medium | **0.525** (21/40) | 18.3 s | 623 tok | 34.1 | 7 of 40 | | high | 0.475 (19/40) | 36.7 s | 1240 tok | 33.8 | 8 of 40 | At 40 tasks and p≈0.5 the spread is about ±0.15 at 95 %, so all three rows are statistically indistinguishable. Medium beat none by one task; high trailed by one and cost twice as much. Decode speed is identical across levels (33.8-34.1 tok/s): the loop core neither speeds up nor slows down with reasoning depth, only answer length grows. ## The trap that made the first measurement wrong The first high run used a 1400-token cap and reported 0.375 (15/40). That would have been read as \"high level is worse\", but 13 of 40 answers hit exactly 1400 — the model never got to write code after its reasoning. A rerun with a 3000 cap gave 0.475. A 10-point gap on the same level is the price of the cap, not of the model. Rule stands: for reasoning models, count truncated answers before looking at pass@1. ## What it means for the contour For this class of task (short MBPP functions) reasoning depth is not needed: 34 tok/s and 0.5 pass@1 on none, in half the time per task. High only pays where the task needs a long chain — and on our hardware a 27B model with an external plan (Ternary-Bonsai) gives 0.55 at 67 tok/s in 6.8 GB instead of 15. So Inkling is interesting not for MBPP quality but because 26.4 B parameters fit into 16 GB at Q3_K_XL with solid Russian text and agent-style answers. For an agentic contour it is a workable option, with one caveat: the model occupies 15 GB, so nothing else runs on the card alongside it. ## What these numbers do not prove - That the levels are equivalent on long tasks: MBPP is short functions where reasoning is barely needed. - That 0.475-0.525 is the model's ceiling: only levels were compared, no external models on the same 40 tasks. - That high does not help in agentic scenarios: different task type, untested. - That Q3_K_XL holds quality versus Q2: single quantisation. ## Reproduction ``` ssh the GPU guest /home/hermes/venvs/cu121/bin/python mbpp_inkling.py none medium high # 1400 cap MAXTOK=3000 /home/hermes/venvs/cu121/bin/python mbpp_inkling.py high # 3000 cap ``` Raw data: `/srv/media/night/v144_{none,medium,high}_40.json`, summary `v144_summary_40.json`, logs `/srv/media/night/mbpp_inkling*.log`."
  },
  {
   "id": "lora-monstera-no-benefit",
-  "title": "lora-monstera-no-benefit",
+  "title": "LoRA on monstera: training succeeded, no visible benefit",
   "result_type": "negative",
   "verdict": "Training ran to completion on 30 monstera images and changed nothing visible in the product shots, so this LoRA is not worth keeping; the same budget is better spent on reference images per SKU than on a brand-wide adapter."
  },
  {
   "id": "nemotron-bolt-e4b-fast-honest",
-  "title": "nemotron-bolt-e4b-fast-honest",
+  "title": "Nemotron-Bolt-E4B on the V100: 113 tok/s and honest answers",
   "result_type": "positive",
   "verdict": "Positive with a caveat: the model reaches 113 tok/s and answers honestly on the tested questions, so it qualifies as the fast working model; SenseNova is blocked outright by the engine."
  },
  {
   "id": "olala-mini-unblocked-slow",
-  "title": "olala-mini-unblocked-slow",
+  "title": "Olala-v1.0-mini-7A1B on the V100: unblocked, but slow",
   "result_type": "negative",
   "verdict": "Negative against the card's own bar: the model can be made to run on the fork, but the throughput it reaches is far below the 140 tok/s criterion, so the MoE shape bought memory headroom rather than speed."
  },
  {
   "id": "print-from-640-library",
-  "title": "print-from-640-library",
+  "title": "Printing from the 640 px library - x4 reaches A4, not A3",
   "result_type": "mixed",
   "verdict": "A4 at 310 dpi is print-ready after one x4 pass at 0.7 s per card; A3 is not (219 dpi) and needs a second tiled ESRGAN pass, which doubles sharpness on the same output size but costs about a hundred times more time."
  },
  {
   "id": "product-background-swap",
-  "title": "product-background-swap",
+  "title": "Background replacement with the product kept - SSIM 0.833, but details drift",
   "result_type": "mixed",
   "verdict": "Backgrounds can be replaced, the product cannot: product SSIM reaches 0.851 with depth conditioning while contour SSIM stays at 0.701, and the eye confirms redrawn petals and centres. Product cards need a manual cutout over a generated background."
  },
  {
   "id": "rag-nemotron-vs-vikhr",
-  "title": "rag-nemotron-vs-vikhr",
+  "title": "Shop RAG assistant: Nemotron is twice as fast and three times more wrong",
   "result_type": "negative",
   "verdict": "Negative for the RAG role: Nemotron is twice as fast but three times more often wrong against the local vikhr model, so for customer-facing retrieval it loses on accuracy."
  },
  {
   "id": "shop-assistant-similar-products",
-  "title": "shop-assistant-similar-products",
+  "title": "Assistant on similar products - 87.5 % on full names, 15 % on short ones",
   "result_type": "mixed",
   "verdict": "Retrieval is fine and first choice is not: the right variant is in the top five 90 % of the time but first only 15 %, so the assistant must list the varieties instead of picking one, which is now enforced in the system prompt."
  },
  {
   "id": "ternary-bonsai-27b",
-  "title": "ternary-bonsai-27b",
+  "title": "Ternary-Bonsai-2-27B on the V100: 27B in 6.8 GB at 67 tok/s",
   "result_type": "unstated",
   "verdict": "Mixed: the ternary 27B does run here and holds 6.8 GB, but the throughput it reaches decides whether the trade is worth it for the shop - see the measurement above."
  },
@@ -1225,13 +1225,13 @@
  },
  {
   "id": "video-cogvideox-blocked",
-  "title": "video-cogvideox-blocked",
+  "title": "CogVideoX on V100 - blocked by the build, not by the model",
   "result_type": "negative",
   "verdict": "With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146."
  },
  {
   "id": "vlm-card-controller-fails",
-  "title": "vlm-card-controller-fails",
+  "title": "Card controller: Qwen2.5-VL-3B calls everything good",
   "result_type": "negative",
   "verdict": "Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding."
  }
