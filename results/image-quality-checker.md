@@ -41,6 +41,18 @@ To finish it properly: download Qwen2.5-VL-3B (~2.5 GB) or InternVL2-2B, run it 
 
 **Repeats.** single pass over the whole library.
 
+**Results.**
+
+| Metric | Value |
+|---|---|
+| Files scored | 11 663 |
+| Print-ready for A4 (short side >= 2480) | 0.1 % |
+| Shorter than 768 px | 99.8 % |
+| Soft (below the 10th percentile of sharpness) | 10.0 % |
+| Median sharpness (Laplacian variance) | 202.5 |
+| Files with at least one flag | 100 % |
+| Clipping flag fired | 93.5 % (false positives on flower close-ups) |
+
 **Result.** 11 663 files scored: 0.1 % reaches A4 print size and 99.8 % is under 768 px; the clipping flag fired on 93.5 % of the library.
 
 **Verdict.** The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups.
