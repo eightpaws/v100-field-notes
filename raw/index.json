@@ -1252,5 +1252,17 @@
   "title": "27B at 32k context with a q8_0 KV cache on one 16 GB card",
   "result_type": "positive",
   "verdict": "Yes: 32k context on a 27B is a solved case on one 16 GB V100 with q8_0 KV - 12.7 GB resident, needle exact at 20k and 30k, TTFT under 45 s."
+ },
+ {
+  "id": "V100-201",
+  "title": "Klein batch: 20 SKUs, three scenes, the price of a catalogue in roubles",
+  "result_type": "mixed",
+  "verdict": "Mixed: 20 SKUs with three scenes take 19.8 min and 0.30 roubles of electricity, with a white edge of 250+ in 18 of 20 sets, but product preservation at SSIM 0.85 holds in only 9 of 20."
+ },
+ {
+  "id": "V100-200",
+  "title": "BiRefNet against grabCut on 30 real product photos: 68x faster, not accurate enough alone",
+  "result_type": "mixed",
+  "verdict": "Mixed: BiRefNet masks 68x faster than grabCut - 0.279 s against 18.94 s per frame at 2.36 GiB - but mean IoU against grabCut is 0.624 and 15 of 30 frames fall below 0.70, so it cannot be the only masker."
  }
 ]

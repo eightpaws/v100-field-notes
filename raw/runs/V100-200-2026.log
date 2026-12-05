@@ -1,0 +1,34 @@
+files: 30
+Loading weights:   0%|          | 0/754 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 131/754 [00:00<00:00, 1306.97it/s]Loading weights:  35%|███▍      | 262/754 [00:00<00:00, 1248.55it/s]Loading weights:  76%|███████▌  | 570/754 [00:00<00:00, 2062.61it/s]Loading weights: 100%|██████████| 754/754 [00:00<00:00, 2317.67it/s]
+model loaded 3.5 s dtype=fp16
+{"file": "fluffy_001", "size": [1920, 2560], "grabcut_s": 2.92, "birefnet_s": null, "iou": 0.9568, "biref_frac": 0.4662, "grab_frac": 0.4736, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_002", "size": [1084, 1344], "grabcut_s": 8.27, "birefnet_s": null, "iou": 0.5972, "biref_frac": 0.3036, "grab_frac": 0.49, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_003", "size": [1920, 2880], "grabcut_s": 40.98, "birefnet_s": null, "iou": 0.2531, "biref_frac": 0.063, "grab_frac": 0.2479, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_004", "size": [1920, 1935], "grabcut_s": 55.14, "birefnet_s": null, "iou": 0.254, "biref_frac": 0.1861, "grab_frac": 0.3813, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_005", "size": [1920, 1323], "grabcut_s": 17.02, "birefnet_s": null, "iou": 0.8904, "biref_frac": 0.4636, "grab_frac": 0.4189, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_006", "size": [1920, 2550], "grabcut_s": 61.17, "birefnet_s": null, "iou": 0.5369, "biref_frac": 0.5208, "grab_frac": 0.568, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_007", "size": [1920, 2041], "grabcut_s": 7.64, "birefnet_s": null, "iou": 0.8706, "biref_frac": 0.7253, "grab_frac": 0.6324, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_008", "size": [1920, 1440], "grabcut_s": 28.49, "birefnet_s": null, "iou": 0.0, "biref_frac": 0.0119, "grab_frac": 0.5846, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_009", "size": [1920, 1920], "grabcut_s": 2.82, "birefnet_s": null, "iou": 0.9925, "biref_frac": 0.55, "grab_frac": 0.5541, "biref_empty": false, "grab_degenerate": false}
+{"file": "fluffy_010", "size": [1920, 1280], "grabcut_s": 2.28, "birefnet_s": null, "iou": 0.9835, "biref_frac": 0.2295, "grab_frac": 0.2311, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_021", "size": [441, 640], "grabcut_s": 2.99, "birefnet_s": null, "iou": 0.7892, "biref_frac": 0.2769, "grab_frac": 0.3143, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_022", "size": [1772, 1833], "grabcut_s": 32.37, "birefnet_s": null, "iou": 0.369, "biref_frac": 0.3073, "grab_frac": 0.2875, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_023", "size": [330, 429], "grabcut_s": 0.9, "birefnet_s": null, "iou": 0.1553, "biref_frac": 0.8457, "grab_frac": 0.1314, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_024", "size": [1920, 1400], "grabcut_s": 3.01, "birefnet_s": null, "iou": 0.8806, "biref_frac": 0.2541, "grab_frac": 0.286, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_025", "size": [1920, 2571], "grabcut_s": 18.53, "birefnet_s": null, "iou": 0.3309, "biref_frac": 0.2747, "grab_frac": 0.4887, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_026", "size": [1920, 2560], "grabcut_s": 17.22, "birefnet_s": null, "iou": 0.7366, "biref_frac": 0.7899, "grab_frac": 0.582, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_027", "size": [1920, 1921], "grabcut_s": 4.98, "birefnet_s": null, "iou": 0.9474, "biref_frac": 0.2197, "grab_frac": 0.2319, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_028", "size": [1920, 1440], "grabcut_s": 19.84, "birefnet_s": null, "iou": 0.1781, "biref_frac": 0.0794, "grab_frac": 0.4051, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_029", "size": [1920, 2560], "grabcut_s": 34.39, "birefnet_s": null, "iou": 0.726, "biref_frac": 0.8404, "grab_frac": 0.6127, "biref_empty": false, "grab_degenerate": false}
+{"file": "label_030", "size": [1920, 2878], "grabcut_s": 15.68, "birefnet_s": null, "iou": 0.5411, "biref_frac": 0.2938, "grab_frac": 0.4135, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_011", "size": [1920, 1928], "grabcut_s": 38.14, "birefnet_s": null, "iou": 0.4312, "biref_frac": 0.2291, "grab_frac": 0.53, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_012", "size": [1920, 2639], "grabcut_s": 7.28, "birefnet_s": null, "iou": 0.7937, "biref_frac": 0.2574, "grab_frac": 0.3203, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_013", "size": [1920, 1280], "grabcut_s": 26.36, "birefnet_s": null, "iou": 0.5757, "biref_frac": 0.286, "grab_frac": 0.4953, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_014", "size": [1920, 2652], "grabcut_s": 2.74, "birefnet_s": null, "iou": 0.9643, "biref_frac": 0.4804, "grab_frac": 0.4777, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_015", "size": [1523, 1536], "grabcut_s": 23.62, "birefnet_s": null, "iou": 0.2469, "biref_frac": 0.0984, "grab_frac": 0.3634, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_016", "size": [1559, 1559], "grabcut_s": 46.74, "birefnet_s": null, "iou": 0.4613, "biref_frac": 0.2733, "grab_frac": 0.5872, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_017", "size": [1300, 1132], "grabcut_s": 15.79, "birefnet_s": null, "iou": 0.8697, "biref_frac": 0.4166, "grab_frac": 0.4536, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_018", "size": [240, 240], "grabcut_s": 0.13, "birefnet_s": null, "iou": 0.9864, "biref_frac": 0.3715, "grab_frac": 0.3766, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_019", "size": [1920, 1272], "grabcut_s": 21.13, "birefnet_s": null, "iou": 0.534, "biref_frac": 0.9071, "grab_frac": 0.4844, "biref_empty": false, "grab_degenerate": false}
+{"file": "product_020", "size": [1920, 2720], "grabcut_s": 9.56, "birefnet_s": null, "iou": 0.8682, "biref_frac": 0.3244, "grab_frac": 0.2843, "biref_empty": false, "grab_degenerate": false}
+SUMMARY {"card": "V100-200", "what": "BiRefNet fp16 vs grabCut on real product photos", "device": "cuda", "gpu": "Tesla V100-SXM2-16GB", "model": "ZhengPeng7/BiRefNet fp16 (local safetensors)", "n": 30, "grabcut_long_side": 1024, "avg_iou": 0.624, "median_iou": 0.6616, "iou_min": 0.0, "iou_max": 0.9925, "iou_std": 0.2988, "frac_below_0_7": 0.5, "birefnet_s_avg": 0.279, "birefnet_fps": 3.58, "grabcut_s_avg": 18.94, "biref_empty_frames": 0, "grab_degenerate_frames": 0, "vram_peak_gib": 2.36, "torch": "2.10.0+cu128"}
