@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **213** - 50 positive, 89 mixed, 68 negative, 6 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **213** - 50 positive, 90 mixed, 69 negative, 4 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -235,7 +235,7 @@ Read this before quoting a number.
 | [gpu-unlock-baseline](results/gpu-unlock-baseline.md) | GPU Unlock: baseline measured, unlock not installed | **Baseline only: the stock card was measured and the unlock was deliberately not installed, so this note answers "what we have now", not "what the unlock gives". No pass/fail is claimed.** |
 | [iclight-color-drift](results/iclight-color-drift.md) | IC-Light: light changes, product colour does not survive | **Unsuitable for the catalogue: ΔE 24-37 against a threshold of 5-10.** |
 | [image-quality-checker](results/image-quality-checker.md) | Card quality checker without a VLM - 11 663 images, 0.1 % printable | **The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups.** |
-| [inkling-2-mini-loop-cycles](results/inkling-2-mini-loop-cycles.md) | Inkling 2 Mini on the V100: the loop core's cycles do not buy quality | **Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs…** |
+| [inkling-2-mini-loop-cycles](results/inkling-2-mini-loop-cycles.md) | Inkling 2 Mini on the V100: the loop core's cycles do not buy quality | **Negative: Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs…** |
 | [lora-monstera-no-benefit](results/lora-monstera-no-benefit.md) | LoRA on monstera: training succeeded, no visible benefit | **Training ran to completion on 30 monstera images and changed nothing visible in the product shots, so this LoRA is not worth keeping; the same budget is better spent on reference images…** |
 | [nemotron-bolt-e4b-fast-honest](results/nemotron-bolt-e4b-fast-honest.md) | Nemotron-Bolt-E4B on the V100: 113 tok/s and honest answers | **Positive with a caveat: the model reaches 113 tok/s and answers honestly on the tested questions, so it qualifies as the fast working model; SenseNova is blocked outright by the engine.** |
 | [olala-mini-unblocked-slow](results/olala-mini-unblocked-slow.md) | Olala-v1.0-mini-7A1B on the V100: unblocked, but slow | **Negative against the card's own bar: the model can be made to run on the fork, but the throughput it reaches is far below the 140 tok/s criterion, so the MoE shape bought memory headroom…** |
