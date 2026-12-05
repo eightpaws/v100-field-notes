@@ -1,0 +1,64 @@
+{
+ "card": "V100-59",
+ "note": "prompt text is Russian and stays on the rig; only numeric observations are kept here",
+ "temperature": 0.9,
+ "dry_flags": [
+  "--dry-multiplier",
+  "0.8",
+  "--dry-base",
+  "1.75",
+  "--dry-allowed-length",
+  "2",
+  "--dry-penalty-last-n",
+  "256"
+ ],
+ "runs": [
+  {
+   "model": "Qwen2.5-Coder-7B-Q8_0",
+   "dry": false,
+   "port": 18321,
+   "load_sec": 4.1,
+   "wall_sec": 5.98,
+   "tokens": 500,
+   "tok_s": 83.6,
+   "repeat_ratio_4gram": 0.0,
+   "finish": "length",
+   "note": "output repeated the number on every line (61. 61); the 4-gram metric did not register it"
+  },
+  {
+   "model": "Qwen2.5-Coder-7B-Q8_0",
+   "dry": true,
+   "port": 18322,
+   "error": "server died at start"
+  },
+  {
+   "model": "Qwen2.5-Coder-7B-Q5_K_M",
+   "dry": false,
+   "port": 18323,
+   "load_sec": 12.0,
+   "wall_sec": 1.35,
+   "tokens": 132,
+   "tok_s": 98.0,
+   "repeat_ratio_4gram": 0.0,
+   "finish": "stop",
+   "note": "reached 400"
+  },
+  {
+   "model": "Qwen2.5-Coder-7B-Q5_K_M",
+   "dry": true,
+   "port": 18324,
+   "load_sec": 2.0,
+   "wall_sec": 1.46,
+   "tokens": 134,
+   "tok_s": 92.0,
+   "repeat_ratio_4gram": 0.0,
+   "finish": "stop",
+   "note": "reached 400"
+  },
+  {
+   "model": "GLM-4.7-Flash-Q4_K",
+   "dry": false,
+   "error": "unable to allocate CUDA0 buffer after 14.5 s"
+  }
+ ]
+}
