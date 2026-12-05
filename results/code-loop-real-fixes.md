@@ -40,7 +40,7 @@ What already works in this same harness: code retrieval (82.5 % recall@5 by file
 
 **Does not show.** Multi-file patches and larger models were out of scope here; the iterative variant is measured separately in code-loop-agentic.
 
-**Raw.** `raw/runs/code-loop-real-fixes.log` - stdout of the harness described under Method.
+**Raw.** [raw/runs/code-loop-real-fixes.log](../raw/runs/code-loop-real-fixes.log) - stdout of the harness described under Method.
 
 ## Method
 
