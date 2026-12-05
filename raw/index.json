@@ -27,7 +27,7 @@
   "id": "V100-05",
   "title": "IC-Light relighting: the product colour moves by 24-37 dE",
   "result_type": "negative",
-  "verdict": "| Metric | Value | Unit | |---|---|---| | pairs with a coloured scene | 30 | pairs | | dE mean, coloured scenes | 37.5 | dE76 | | dE max, coloured scenes | 65.9 | dE76 | | dE mean, neutral light | 24.1 | dE76 | | dE best frame, neutral light | 8.4 | dE76 | | acceptance threshold from the card | 3.0 | dE76 | | time per photo | 1.9-2.0 | s | | VRAM peak | 7132 | MiB | Ten products (houseplants, a dried bouquet, an orchid), each relit under warm interior, cold studio and sunny morning light, plus one neutral-light pass. Not a single frame stays inside the dE 3 threshold."
+  "verdict": "Not usable for a product card: the product itself changes colour 8 to 22 times beyond tolerance under any light, so the only honest use is repainting the scene behind a masked, untouched product."
  },
  {
   "id": "V100-06",
@@ -51,7 +51,7 @@
   "id": "V100-09",
   "title": "360° Product: Photogrammetry or Splines",
   "result_type": "mixed",
-  "verdict": "| Configuration | Gaussians | ms/iteration | iterations/s | VRAM peak, MiB | |---|---|---|---|---| | 480x640, kernels built in this run | 200 000 | 7.0 | 143 | 98 | | 480x640, kernels from cache | 500 000 | 9.8 | 102 | 221 | - JIT build of the CUDA extension for sm_70: **117.9 s**, then **0.9 s** when loaded from the torch extension cache. - Rendered image is finite and correctly shaped (1, 480, 640, 3), backward pass runs on all five Gaussian tensors. - Derived, not measured: 30 000 training iterations at 200k Gaussians would take about 3.5 min of rasterization time at the measured 7.0 ms/iteration. - pycolmap 4.2.1 reports `has_cuda=False`: `patch_match_stereo` and `stereo_fusion` exist in the API but the wheel carries no CUDA kernels, so dense photogrammetry on the GPU needs a source build."
+  "verdict": "3DGS kernels do compile and run on sm_70 (7.0 ms/iteration for 200k Gaussians at 480x640, 98 MiB VRAM), while GPU dense photogrammetry is not available from the pip wheel."
  },
  {
   "id": "V100-10",
@@ -201,7 +201,7 @@
   "id": "V100-38",
   "title": "ACE-Step 4B and work alongside SDXL",
   "result_type": "mixed",
-  "verdict": "**Verdict.** Test 25.11:** `music-studio` service starts, stops `imgd` (no coexistence in fact, despite the description claiming \"coexists with SDXL\"), loads weights and crashes on loading 5Hz LM: the last line in the log is \"loading 5Hz LM tokenizer\",."
+  "verdict": "The music service is non-functional on this build: it crashes on the 5Hz LM load and the manual launch never opens its port, so coexistence with SDXL cannot be measured."
  },
  {
   "id": "V100-39",
@@ -291,7 +291,7 @@
   "id": "V100-53",
   "title": "Cache prefix: equal comparison at equal prompt length",
   "result_type": "positive",
-  "verdict": "| Window, tokens | No cache | Repeat (cache) | Tail edit | Gain | |---|---|---|---|---| | 2053 | 575.0 ± 1.6 ms | 77.4 ± 1.0 ms | 80.0 ± 2.3 ms | 7.4x | | 6142 | 1916.2 ± 3.4 ms | 208.5 ± 1.5 ms | 213.8 ± 1.2 ms | 9.2x | | 12288 | 4516.7 ± 8.4 ms | 409.0 ± 3.4 ms | 410.0 ± 2.2 ms | 11.0x | Prefill throughput was 3571 tok/s at the 2k window and 2720 tok/s at 12k. The first cold run of the 2k window included model warm-up (609.3 ± 41.0 ms), so the no-cache series is used as the baseline. A cold probe with a unique head (nothing reusable) matched the no-cache numbers, which confirms that `cache_prompt: false` really disables reuse. A tail edit costs the same as a plain repeat: the unchanged prefix is reused in full."
+  "verdict": "At equal prompt length the prefix cache still wins 7.4x at 2k, 9.2x at 6k and 11.0x at 12k, and the gain grows with context instead of shrinking. The \"8x\" reported in V100-11 was an understatement, not an artifact of the different prompt lengths."
  },
  {
   "id": "V100-54",
@@ -367,9 +367,9 @@
  },
  {
   "id": "V100-67",
-  "title": "16 GB: Q4_K_M - 128 bits, Q5_K_M - 128 bits, Q6_K - 128 bits, Q8 - 128 bits",
+  "title": "16 GB: Q4_K_M - 128 bits, Q5_K_M - 160 bits, Q6_K - 256 bits, Q8 - 320 bits",
   "result_type": "mixed",
-  "verdict": "All four quanta scanned, quality is even.** | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512) | **132.2** | 0.600 (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | **112.5** | **0.675** (27/40) | | Q6_K | 6.25 GB | 5.82 GiB | 1169 | 104.2 | 0.600 (24/40) | | Q8_0 | 8.10 GB | 7.54 GiB | 1344 | 86.6 | 0.625 (25/40) | Spread 0.600-0.675 is 3 tasks out of 40, i.e., noise. Conclusion: **quality does not depend on quanta, speed drops by 35%** (132 → 87 tok/s from Q4 to Q8). Practical choice - Q4_K_M; Q5_K_M if there's free memory and single tasks are more important. No need to buy Q6_K and Q8_0: no quality, no speed. Profile is the same for Q4/Q5/Q6 on other blocks: format 4/5, RAG 0.5 (loses second question in composite), content doesn't write in volume, no tools, honesty and stability are fine. | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512 on V100-66) | 132.2 | **0.60** (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | **112.5** | **0.675** (27/40) | **Added Q6 and check:** | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512) | 132.2 | 0.600 (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | 112.5 | **0.675** (27/40) | | Q6_K | 6.25 GB | 5.82 GiB | 1169 | 104.2 | 0.600 (24/40) | Q6 doesn't add any quality over Q4 but costs 21% speed - not worth buying. Q5 wins 3 tasks out of 40 (+7.5 pp), which is near noise (one task = 2.5 pp), so conclusion is cautious: **Q5_K_M - reasonable compromise, Q4_K_M - for maximum speed, Q6_K - pointless**. Q8_0 is being tested. **Quality profile does not depend on quanta.** Full runs on other blocks with Q4, Q5, and Q6 gave the same picture: format **0.8** (4/5), RAG **0.5** (misses 14-day deadline), content failed (324"
+  "verdict": "Q5_K_M is the reasonable compromise, Q4_K_M for maximum speed, Q6_K pointless: no quality gain for 21% of decode."
  },
  {
   "id": "V100-68",
@@ -687,13 +687,13 @@
   "id": "V100-120",
   "title": "Russian text in generated code",
   "result_type": "mixed",
-  "verdict": "**Verdict.** 8 out of 10 tasks accepted without revision according to the task criteria: names in Latin 10/10, Russian text in place 10/10, long hyphens 0, typos 0, syntax valid 10/10."
+  "verdict": "Identifiers stay Latin, but technical terms get inflected: 8 of 10 tasks needed no edits."
  },
  {
   "id": "V100-121",
   "title": "Consistency of style with existing code",
   "result_type": "mixed",
-  "verdict": "**Verdict.** 20 runs (10 tasks x 2 models), temp 0, baseline Harness passed ruff/mypy/pytest 10/10."
+  "verdict": "Style match is shallow: lint is clean in 4 of 10 for both models, while tests pass in 8/10 (7B) and 10/10 (14B)."
  },
  {
   "id": "V100-122",
@@ -723,7 +723,7 @@
   "id": "V100-126",
   "title": "Generated code productivity",
   "result_type": "mixed",
-  "verdict": "**Verdict.** Ten tasks on 100,000 records, n=3, median."
+  "verdict": "Generated code is indistinguishable from the reference in speed (median 0.95x) and correct in 9 of 10 tasks."
  },
  {
   "id": "V100-127",
@@ -741,7 +741,7 @@
   "id": "V100-129",
   "title": "Censored 27B on one card",
   "result_type": "mixed",
-  "verdict": "**Verdict.** Dense 27B IQ3_S (10.95 GiB) fit entirely: decode 37.26 tok/s (tg64, n=3), prefill 837.69 on pp512 and 800.49 on pp8192, server with `-c 16384` launched in 9s with 12,977 MiB VRAM, peak 13,193 MiB."
+  "verdict": "A dense 27B fits 16 GB at IQ3_S with no offload and still passes MBPP at 0.675."
  },
  {
   "id": "V100-130",
@@ -783,7 +783,7 @@
   "id": "V100-142",
   "title": "VLM card controller: blind to framing",
   "result_type": "mixed",
-  "verdict": "| Metric | Value | Unit | |---|---|---| | accuracy (80 frames) | 0.85 | fraction | | recall over defects | 0.70 (28/40) | fraction | | false rejects on clean cards | 0/40 | frames | | blur, darkness, pixelisation | 8/8, 8/8, 8/8 | frames | | colour cast | 4/8, correct cause named in 1 | frames | | frame cropping | 0/8 (0/8 also with an explicit border question) | frames | | baseline \"always acceptable\" | 0.50 | accuracy | | latency per frame | 1.25 (p50), 1.21-1.34 | s | | prompt tokens per frame | 1423 | tokens | | VRAM | 6.7 | GB | The test set is synthetic: 40 accepted shop cards plus five defect classes of eight frames each (Gaussian blur radius 9, a 1.7x centre zoom that pushes the product out of frame, brightness 0.38, red/blue channel cast, 14x nearest-neighbour pixelisation). Warm start of the server is 4 s with model pages in cache, 28 s cold."
+  "verdict": "Usable as a filter for blur, darkness and pixelisation (24 of 24, zero false rejects), unusable as the only controller: framing crops are missed entirely, and framing is exactly where the heuristic failed."
  },
  {
   "id": "V100-143",
@@ -825,7 +825,7 @@
   "id": "V100-149",
   "title": "llama-server throughput with ten concurrent clients",
   "result_type": "mixed",
-  "verdict": "| Configuration | TTFT median | TTFT max | Burst throughput | Decode per client | VRAM | |---|---|---|---|---|---| | 1 client, `-np 1`, 4096 | 491 ± 6 ms | 510 ms | 111 tok/s | 111 tok/s | 5557 MiB | | 10 clients, `-np 1`, 4096 | 1565 ms (3.19×) | 3022 ms | 74 tok/s | 111 tok/s | 5557 MiB | | 10 clients, `-np 2`, 8192, cold | 3202 ms (6.52×) | 5922 ms | 39 tok/s | 32 tok/s | 5781 MiB | | 10 clients, `-np 2`, 8192, warm | 1130 ms (2.30×) | 2045 ms | 104 tok/s | 52 tok/s | 5781 MiB | | 10 clients, `-np 4`, 16384, cold | 3092 ms (6.29×) | 5714 ms | 40 tok/s | 32 tok/s | 6229 MiB | | 10 clients, `-np 4`, 16384, warm | 1077 ms (2.19×) | 1713 ms | 122-124 tok/s | 66 tok/s | 6229 MiB | Ratios are against the single-client TTFT of 491 ms. Cold means the first wave after the server start, warm means repeats 2-3 of the same ten prefixes; warm medians are stable within 3 ms at `-np 2` and 27 ms at `-np 4`."
+  "verdict": "Mixed: the cache does not collapse under ten different prompts - on the second pass every client is served with `prompt_n = 1` - but extra slots do not make the card faster: total throughput moves from 111 to 104-124 tok/s (+7-12 %) while decode per client falls from 111 to 52-66 tok/s, and the first burst after a server start costs 6.3-6.5× the single-client TTFT."
  },
  {
   "id": "V100-150",
@@ -1221,7 +1221,7 @@
   "id": "upscale-for-print",
   "title": "Upscaling for print: ESRGAN vs UltraSharp, SUPIR blocked by the channel",
   "result_type": "mixed",
-  "verdict": "| Method | Time | Peak VRAM | Sharpness at 2560 | delta-E mean | delta-E max | |---|---|---|---|---|---| | LANCZOS (base) | 0,1 s | - | - | - | - | | Real-ESRGAN x4plus | 0,9 s | 2 722 MiB | 5,5 | 3,9 | 6,1 | | 4x-UltraSharp | 0,7 s | 2 722 MiB | 15,5 | 4,9 | 7,4 | The source measured 22,5 on the same Laplacian; the sharpness values are comparable only within the \"at 2560\" column, because upscaling changes the noise scale. The card's colour threshold was delta-E <= 3 and neither GAN passed (3,9 and 4,9), so even the mild upscaler cannot go to print without colour correction. What the 1:1 crop shows: LANCZOS keeps no hairs and smears petals into patches. Real-ESRGAN gains contrast and separates some petals, but leaves waxy regions, blotchiness and over-sharpened edges, and still does not recover individual hairs - it predicts plausible texture rather than returning the real one. 4x-UltraSharp is three times sharper, and that is exactly where generation traces appear: a blocky peach-and-white shape that does not exist in the scene, white specks, brush strokes in the brown areas, scales turned into smears. SUPIR did not run: 1,75 GB of the checkpoint is missing (5 329 810 432 bytes expected, 3 580 401 865 on disk - a zip without a central directory, which torch refuses), and the channel could not deliver it. Hugging Face served 4-5 KB/s with four parallel streams totalling 19 KB/s, the local proxy answered `Network is unreachable`, and GitHub releases were throttled to 26 B/s, while Cloudflare on the same machine gave 25,4 MB/s."
+  "verdict": "Mixed. The GAN half is measured and inspected: Real-ESRGAN at 0,9 s per frame is acceptable for A4 after colour correction but adds no real texture, while 4x-UltraSharp in this form is unusable for product photos - the buyer would see details the product does not have. The diffusion half produced no number at all, so the original question (\"is a diffusion upscaler worth minutes per frame\") is still open."
  },
  {
   "id": "video-cogvideox-blocked",
