@@ -1,0 +1,19 @@
+=== CFG A: 7B Q4 on V100, no draft
+A run1 wall=2.17s pred_n=256 tok_s=122.7 draft_n=None accepted=None
+A run2 wall=2.12s pred_n=256 tok_s=123.1 draft_n=None accepted=None
+A run3 wall=2.11s pred_n=256 tok_s=123.0 draft_n=None accepted=None
+=== CFG B: 7B on V100 + 0.5B draft on V100
+B run1 wall=2.16s pred_n=256 tok_s=124.8 draft_n=206 accepted=180
+B run2 wall=2.09s pred_n=256 tok_s=125.3 draft_n=206 accepted=180
+B run3 wall=2.07s pred_n=256 tok_s=125.8 draft_n=206 accepted=180
+=== CFG C: 7B on V100 + 0.5B draft on PC via RPC
+C run1 wall=8.07s pred_n=256 tok_s=32.4 draft_n=206 accepted=180
+C run2 wall=8.52s pred_n=256 tok_s=31.0 draft_n=206 accepted=180
+C run3 wall=8.08s pred_n=256 tok_s=32.0 draft_n=206 accepted=180
+NET rx=695369 KiB tx=2669407 KiB for 3x256 tokens
+0.19.148.792 I common_speculative_init_result: loading draft model '/srv/media/ai-cache/downloads/qwen2.5-0.5b-instruct-q8_0.gguf'
+0.33.386.365 I slot print_timing: id  0 | task 0 | draft acceptance = 0.87379 (  180 accepted /   206 generated), mean len =  7.43
+0.41.906.980 I slot print_timing: id  0 | task 77 | draft acceptance = 0.87379 (  180 accepted /   206 generated), mean len =  7.43
+0.49.985.778 I slot print_timing: id  0 | task 154 | draft acceptance = 0.87379 (  180 accepted /   206 generated), mean len =  7.43
+=== DONE
+0 MiB

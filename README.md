@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **205** - 44 positive, 71 mixed, 56 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **206** - 44 positive, 71 mixed, 57 negative. Follow-ups queued: **24** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -216,6 +216,7 @@ Read this before quoting a number.
 | [V100-93](results/V100-93.md) | <!-- curated: do not overwrite --> | **Negative for the criterion. The split mode is 4.1x slower, not 15 % faster, and the margin is far outside any noise. The mechanism is visible in the numbers: the writer in mode (b) gave…** |
 | [V100-94](results/V100-94.md) | <!-- curated: do not overwrite --> | **Mixed: the 4060 Ti reaches 1885 images per hour on the turbo preset and 519 at 30 steps, but it is slower than the V100 in all three modes, so moving the factory would not speed…** |
 | [V100-95](results/V100-95.md) | <!-- curated: do not overwrite --> | **Mixed: the desktop card pre-fills faster at mid context and equals the V100 at 8.5k tokens, but decodes 1.9x slower, so no tested task finishes sooner on it. Inference stays on the V100;…** |
+| [V100-96](results/V100-96.md) | Cross-machine speculation: draft model on a second GPU over RPC | **Do not distribute speculative decoding across a 1 Gbit link: acceptance stays at 0.874 while decode drops from 122.9 to 31.8 tok/s, so the network, not the drafter, sets the rate.** |
 | [V100-97](results/V100-97.md) | <!-- curated: do not overwrite --> | **Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 → 13.38 s, n=3), on 7B it's 1.43x (10.62 → 7.43 s, n=2).** |
 | [V100-98](results/V100-98.md) | <!-- curated: do not overwrite --> | **A two-card pool doubles prefill (2405 vs 1181 tok/s) but decodes 29% slower than one card with experts in RAM: take it for long prompts, not for generation.** |
 | [V100-99](results/V100-99.md) | Prompt-expander: LLM writes prompt for photographer | **The hypothesis was partially confirmed, and the solution depends on the prompt length. 20 product positions via vikhr-nemo-12b: valid JSON 20/20, all three keys 20/20, English without…** |

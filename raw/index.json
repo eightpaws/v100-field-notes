@@ -540,6 +540,12 @@
   "verdict": "Mixed: the desktop card pre-fills faster at mid context and equals the V100 at 8.5k tokens, but decodes 1.9x slower, so no tested task finishes sooner on it. Inference stays on the V100; the desktop card is useful only where Volta lacks the hardware - and that is a diffusion/bf16 question, not a tokens-per-second question."
  },
  {
+  "id": "V100-96",
+  "title": "Cross-machine speculation: draft model on a second GPU over RPC",
+  "result_type": "negative",
+  "verdict": "Do not distribute speculative decoding across a 1 Gbit link: acceptance stays at 0.874 while decode drops from 122.9 to 31.8 tok/s, so the network, not the drafter, sets the rate"
+ },
+ {
   "id": "V100-97",
   "title": "Batch half-and-half: 20 tasks for both cards",
   "result_type": "mixed",
