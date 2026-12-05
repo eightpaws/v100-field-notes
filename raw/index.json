@@ -813,7 +813,7 @@
   "id": "V100-147",
   "title": "Cache prefix: equal prompt lengths",
   "result_type": "unstated",
-  "verdict": "At equal prompt length of 4096 tokens, prefix cache provides an 8.25x speedup: without cache, 1179.8 ± 2.0 ms (full prefill of 4096 tokens, 3472 tok/s), repeating the same prefix 143.0 ± 1.2 ms (`prompt_n=1`, `cache_n=4096`). This results in an '×8' gain on V100-11 that is not length-dependent: it is reproducible at 4096 tokens, with the point at 4096 falling between 7.4x at 2k and 9.2x at 6k on V100-53.** | Metric | No Cache | With Cache | Unit | |---|---|---|---| | Prompt Eval | 1179.8 ± 2.0 | 143.0 ± 1.2 | ms | | Prefill | 3472 | - | tok/s | | Prompt_n | 4096 | 1 | tokens | | VRAM Peak | 5785 | - | MiB | | Gain | **8.25x** |"
+  "verdict": "At equal prompt length the prefix cache is worth 8.25x, 1180 ms down to 143 ms, which confirms that the gain seen at 6k is not an artefact of prompt length."
  },
  {
   "id": "V100-148",
