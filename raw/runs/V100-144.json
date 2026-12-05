@@ -1,28 +1,31 @@
 {
  "card": "V100-144",
- "note": "three reasoning_effort levels, 12 MBPP tasks each, llama-server port 18415",
+ "note": "three reasoning_effort levels, full 40-task MBPP each, llama-server port 18415",
  "engine": "llama.cpp master build129, CUDA 12.9, -ngl 99 -c 8192 --jinja",
  "model": "Inkling-2-Mini-UD-Q3_K_XL 13631779296 B",
+ "vram_mib": 15033,
  "entries": [
   {
    "level": "none",
-   "tasks": 12,
-   "passed": 7,
-   "runs": 12,
-   "pass@1": 0.583,
-   "avg_sec": 18.34,
+   "tasks": 40,
+   "passed": 20,
+   "pass@1": 0.5,
    "tok_s": 34.1,
+   "token_limit": 1400,
+   "truncated": 5,
+   "avg_sec": 17.09,
+   "avg_tok": 583.1,
    "per_task": [
     {
      "task": 1,
      "ok": false,
-     "sec": 25.3,
+     "sec": 25.4,
      "tok": 867
     },
     {
      "task": 2,
      "ok": false,
-     "sec": 13.72,
+     "sec": 13.7,
      "tok": 468
     },
     {
@@ -34,132 +37,302 @@
     {
      "task": 4,
      "ok": true,
-     "sec": 11.27,
+     "sec": 11.2,
      "tok": 384
     },
     {
      "task": 5,
      "ok": false,
-     "sec": 45.04,
-     "tok": 1536
+     "sec": 40.9,
+     "tok": 1400
     },
     {
      "task": 6,
      "ok": false,
-     "sec": 45.07,
-     "tok": 1536
+     "sec": 41.0,
+     "tok": 1400
     },
     {
      "task": 7,
      "ok": true,
-     "sec": 9.25,
+     "sec": 9.3,
      "tok": 312
     },
     {
      "task": 8,
      "ok": true,
-     "sec": 4.19,
+     "sec": 4.2,
      "tok": 138
     },
     {
      "task": 9,
      "ok": false,
-     "sec": 19.06,
+     "sec": 19.0,
      "tok": 654
     },
     {
      "task": 10,
      "ok": true,
-     "sec": 12.89,
+     "sec": 12.9,
      "tok": 440
     },
     {
      "task": 11,
      "ok": true,
-     "sec": 16.88,
+     "sec": 16.8,
      "tok": 577
     },
     {
      "task": 12,
      "ok": true,
-     "sec": 7.93,
+     "sec": 7.9,
      "tok": 267
+    },
+    {
+     "task": 13,
+     "ok": false,
+     "sec": 15.3,
+     "tok": 525
+    },
+    {
+     "task": 14,
+     "ok": true,
+     "sec": 6.4,
+     "tok": 213
+    },
+    {
+     "task": 15,
+     "ok": false,
+     "sec": 40.0,
+     "tok": 1369
+    },
+    {
+     "task": 16,
+     "ok": false,
+     "sec": 10.1,
+     "tok": 342
+    },
+    {
+     "task": 17,
+     "ok": true,
+     "sec": 5.5,
+     "tok": 185
+    },
+    {
+     "task": 18,
+     "ok": true,
+     "sec": 7.3,
+     "tok": 247
+    },
+    {
+     "task": 19,
+     "ok": true,
+     "sec": 7.0,
+     "tok": 235
+    },
+    {
+     "task": 20,
+     "ok": false,
+     "sec": 40.9,
+     "tok": 1400
+    },
+    {
+     "task": 21,
+     "ok": false,
+     "sec": 7.3,
+     "tok": 246
+    },
+    {
+     "task": 22,
+     "ok": false,
+     "sec": 7.2,
+     "tok": 245
+    },
+    {
+     "task": 23,
+     "ok": true,
+     "sec": 5.3,
+     "tok": 175
+    },
+    {
+     "task": 24,
+     "ok": true,
+     "sec": 11.1,
+     "tok": 380
+    },
+    {
+     "task": 25,
+     "ok": false,
+     "sec": 15.0,
+     "tok": 514
+    },
+    {
+     "task": 26,
+     "ok": false,
+     "sec": 8.7,
+     "tok": 294
+    },
+    {
+     "task": 27,
+     "ok": true,
+     "sec": 6.6,
+     "tok": 223
+    },
+    {
+     "task": 28,
+     "ok": true,
+     "sec": 20.4,
+     "tok": 701
+    },
+    {
+     "task": 29,
+     "ok": false,
+     "sec": 17.3,
+     "tok": 592
+    },
+    {
+     "task": 30,
+     "ok": true,
+     "sec": 15.1,
+     "tok": 517
+    },
+    {
+     "task": 31,
+     "ok": false,
+     "sec": 23.7,
+     "tok": 812
+    },
+    {
+     "task": 32,
+     "ok": true,
+     "sec": 18.9,
+     "tok": 648
+    },
+    {
+     "task": 33,
+     "ok": false,
+     "sec": 13.1,
+     "tok": 447
+    },
+    {
+     "task": 34,
+     "ok": false,
+     "sec": 14.4,
+     "tok": 494
+    },
+    {
+     "task": 35,
+     "ok": false,
+     "sec": 31.0,
+     "tok": 1058
+    },
+    {
+     "task": 36,
+     "ok": false,
+     "sec": 41.1,
+     "tok": 1400
+    },
+    {
+     "task": 37,
+     "ok": true,
+     "sec": 16.3,
+     "tok": 558
+    },
+    {
+     "task": 38,
+     "ok": true,
+     "sec": 14.2,
+     "tok": 484
+    },
+    {
+     "task": 39,
+     "ok": false,
+     "sec": 40.9,
+     "tok": 1400
+    },
+    {
+     "task": 40,
+     "ok": true,
+     "sec": 11.5,
+     "tok": 390
     }
    ]
   },
   {
    "level": "medium",
-   "tasks": 12,
-   "passed": 9,
-   "runs": 12,
-   "pass@1": 0.75,
-   "avg_sec": 18.24,
+   "tasks": 40,
+   "passed": 21,
+   "pass@1": 0.525,
    "tok_s": 34.1,
+   "token_limit": 1400,
+   "truncated": 7,
+   "avg_sec": 18.26,
+   "avg_tok": 623.1,
    "per_task": [
     {
      "task": 1,
      "ok": false,
-     "sec": 44.92,
-     "tok": 1536
+     "sec": 41.1,
+     "tok": 1400
     },
     {
      "task": 2,
      "ok": false,
-     "sec": 9.17,
+     "sec": 9.2,
      "tok": 309
     },
     {
      "task": 3,
      "ok": true,
-     "sec": 19.95,
+     "sec": 20.0,
      "tok": 686
     },
     {
      "task": 4,
      "ok": true,
-     "sec": 10.54,
+     "sec": 10.6,
      "tok": 358
     },
     {
      "task": 5,
      "ok": false,
-     "sec": 44.9,
-     "tok": 1536
+     "sec": 40.9,
+     "tok": 1400
     },
     {
      "task": 6,
      "ok": true,
-     "sec": 5.28,
+     "sec": 5.3,
      "tok": 174
     },
     {
      "task": 7,
      "ok": true,
-     "sec": 10.08,
+     "sec": 10.1,
      "tok": 343
     },
     {
      "task": 8,
      "ok": true,
-     "sec": 4.05,
+     "sec": 4.0,
      "tok": 133
     },
     {
      "task": 9,
      "ok": true,
-     "sec": 24.72,
+     "sec": 24.7,
      "tok": 848
     },
     {
      "task": 10,
      "ok": true,
-     "sec": 9.24,
+     "sec": 9.3,
      "tok": 313
     },
     {
      "task": 11,
      "ok": true,
-     "sec": 27.38,
+     "sec": 27.4,
      "tok": 941
     },
     {
@@ -167,52 +340,222 @@
      "ok": true,
      "sec": 8.7,
      "tok": 293
+    },
+    {
+     "task": 13,
+     "ok": false,
+     "sec": 33.3,
+     "tok": 1145
+    },
+    {
+     "task": 14,
+     "ok": true,
+     "sec": 6.7,
+     "tok": 223
+    },
+    {
+     "task": 15,
+     "ok": false,
+     "sec": 40.8,
+     "tok": 1400
+    },
+    {
+     "task": 16,
+     "ok": false,
+     "sec": 12.1,
+     "tok": 411
+    },
+    {
+     "task": 17,
+     "ok": true,
+     "sec": 4.2,
+     "tok": 138
+    },
+    {
+     "task": 18,
+     "ok": true,
+     "sec": 6.3,
+     "tok": 210
+    },
+    {
+     "task": 19,
+     "ok": true,
+     "sec": 5.7,
+     "tok": 192
+    },
+    {
+     "task": 20,
+     "ok": false,
+     "sec": 40.9,
+     "tok": 1400
+    },
+    {
+     "task": 21,
+     "ok": false,
+     "sec": 7.7,
+     "tok": 260
+    },
+    {
+     "task": 22,
+     "ok": false,
+     "sec": 7.0,
+     "tok": 237
+    },
+    {
+     "task": 23,
+     "ok": true,
+     "sec": 7.8,
+     "tok": 265
+    },
+    {
+     "task": 24,
+     "ok": false,
+     "sec": 7.8,
+     "tok": 264
+    },
+    {
+     "task": 25,
+     "ok": false,
+     "sec": 15.1,
+     "tok": 517
+    },
+    {
+     "task": 26,
+     "ok": false,
+     "sec": 6.7,
+     "tok": 226
+    },
+    {
+     "task": 27,
+     "ok": true,
+     "sec": 7.3,
+     "tok": 246
+    },
+    {
+     "task": 28,
+     "ok": true,
+     "sec": 17.9,
+     "tok": 614
+    },
+    {
+     "task": 29,
+     "ok": false,
+     "sec": 13.3,
+     "tok": 455
+    },
+    {
+     "task": 30,
+     "ok": true,
+     "sec": 14.0,
+     "tok": 478
+    },
+    {
+     "task": 31,
+     "ok": false,
+     "sec": 28.3,
+     "tok": 971
+    },
+    {
+     "task": 32,
+     "ok": true,
+     "sec": 27.2,
+     "tok": 934
+    },
+    {
+     "task": 33,
+     "ok": false,
+     "sec": 11.9,
+     "tok": 404
+    },
+    {
+     "task": 34,
+     "ok": false,
+     "sec": 23.4,
+     "tok": 803
+    },
+    {
+     "task": 35,
+     "ok": false,
+     "sec": 40.9,
+     "tok": 1400
+    },
+    {
+     "task": 36,
+     "ok": false,
+     "sec": 40.9,
+     "tok": 1400
+    },
+    {
+     "task": 37,
+     "ok": true,
+     "sec": 26.4,
+     "tok": 905
+    },
+    {
+     "task": 38,
+     "ok": true,
+     "sec": 14.0,
+     "tok": 463
+    },
+    {
+     "task": 39,
+     "ok": false,
+     "sec": 40.8,
+     "tok": 1400
+    },
+    {
+     "task": 40,
+     "ok": true,
+     "sec": 10.8,
+     "tok": 365
     }
    ]
   },
   {
    "level": "high",
-   "tasks": 12,
-   "passed": 7,
-   "runs": 12,
-   "pass@1": 0.583,
-   "avg_sec": 27.47,
-   "tok_s": 34.2,
+   "tasks": 40,
+   "passed": 19,
+   "pass@1": 0.475,
+   "tok_s": 33.8,
+   "token_limit": 3000,
+   "truncated": 8,
+   "avg_sec": 36.73,
+   "avg_tok": 1240.2,
    "per_task": [
     {
      "task": 1,
      "ok": false,
-     "sec": 44.91,
-     "tok": 1536
+     "sec": 89.3,
+     "tok": 3000
     },
     {
      "task": 2,
      "ok": false,
-     "sec": 28.47,
+     "sec": 28.5,
      "tok": 976
     },
     {
      "task": 3,
      "ok": true,
-     "sec": 25.24,
+     "sec": 25.3,
      "tok": 866
     },
     {
      "task": 4,
      "ok": false,
-     "sec": 14.98,
+     "sec": 15.0,
      "tok": 512
     },
     {
      "task": 5,
      "ok": false,
-     "sec": 45.0,
-     "tok": 1536
+     "sec": 89.1,
+     "tok": 3000
     },
     {
      "task": 6,
      "ok": true,
-     "sec": 40.1,
+     "sec": 40.3,
      "tok": 1372
     },
     {
@@ -224,19 +567,19 @@
     {
      "task": 8,
      "ok": true,
-     "sec": 3.95,
+     "sec": 4.0,
      "tok": 129
     },
     {
      "task": 9,
-     "ok": false,
-     "sec": 44.89,
-     "tok": 1536
+     "ok": true,
+     "sec": 69.0,
+     "tok": 2341
     },
     {
      "task": 10,
      "ok": true,
-     "sec": 12.33,
+     "sec": 12.4,
      "tok": 420
     },
     {
@@ -248,8 +591,176 @@
     {
      "task": 12,
      "ok": true,
-     "sec": 11.42,
+     "sec": 11.4,
      "tok": 388
+    },
+    {
+     "task": 13,
+     "ok": false,
+     "sec": 89.3,
+     "tok": 3000
+    },
+    {
+     "task": 14,
+     "ok": true,
+     "sec": 6.9,
+     "tok": 230
+    },
+    {
+     "task": 15,
+     "ok": false,
+     "sec": 89.1,
+     "tok": 3000
+    },
+    {
+     "task": 16,
+     "ok": false,
+     "sec": 16.3,
+     "tok": 555
+    },
+    {
+     "task": 17,
+     "ok": true,
+     "sec": 5.7,
+     "tok": 190
+    },
+    {
+     "task": 18,
+     "ok": true,
+     "sec": 11.5,
+     "tok": 391
+    },
+    {
+     "task": 19,
+     "ok": true,
+     "sec": 5.4,
+     "tok": 180
+    },
+    {
+     "task": 20,
+     "ok": false,
+     "sec": 89.3,
+     "tok": 3000
+    },
+    {
+     "task": 21,
+     "ok": false,
+     "sec": 14.4,
+     "tok": 486
+    },
+    {
+     "task": 22,
+     "ok": false,
+     "sec": 11.1,
+     "tok": 375
+    },
+    {
+     "task": 23,
+     "ok": true,
+     "sec": 10.3,
+     "tok": 352
+    },
+    {
+     "task": 24,
+     "ok": false,
+     "sec": 16.7,
+     "tok": 571
+    },
+    {
+     "task": 25,
+     "ok": false,
+     "sec": 29.6,
+     "tok": 1010
+    },
+    {
+     "task": 26,
+     "ok": false,
+     "sec": 15.4,
+     "tok": 522
+    },
+    {
+     "task": 27,
+     "ok": true,
+     "sec": 10.3,
+     "tok": 347
+    },
+    {
+     "task": 28,
+     "ok": true,
+     "sec": 27.0,
+     "tok": 925
+    },
+    {
+     "task": 29,
+     "ok": false,
+     "sec": 24.2,
+     "tok": 827
+    },
+    {
+     "task": 30,
+     "ok": false,
+     "sec": 89.4,
+     "tok": 3000
+    },
+    {
+     "task": 31,
+     "ok": false,
+     "sec": 79.9,
+     "tok": 2686
+    },
+    {
+     "task": 32,
+     "ok": true,
+     "sec": 48.2,
+     "tok": 1634
+    },
+    {
+     "task": 33,
+     "ok": false,
+     "sec": 15.4,
+     "tok": 519
+    },
+    {
+     "task": 34,
+     "ok": false,
+     "sec": 31.4,
+     "tok": 1071
+    },
+    {
+     "task": 35,
+     "ok": false,
+     "sec": 28.3,
+     "tok": 966
+    },
+    {
+     "task": 36,
+     "ok": false,
+     "sec": 89.5,
+     "tok": 3000
+    },
+    {
+     "task": 37,
+     "ok": true,
+     "sec": 55.4,
+     "tok": 1876
+    },
+    {
+     "task": 38,
+     "ok": true,
+     "sec": 18.8,
+     "tok": 637
+    },
+    {
+     "task": 39,
+     "ok": false,
+     "sec": 89.6,
+     "tok": 3000
+    },
+    {
+     "task": 40,
+     "ok": true,
+     "sec": 7.9,
+     "tok": 261
     }
    ]
   }

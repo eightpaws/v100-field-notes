@@ -800,8 +800,8 @@
  {
   "id": "V100-144",
   "title": "Inkling 2 Mini: looped MoE, depth without weight growth",
-  "result_type": "mixed",
-  "verdict": "Mixed — the knob moves the token budget, not the speed: decode sits at 33 tok/s on all three levels, while `high` spends 51% more tokens per answer and is not better than `medium` (7/12 against 9/12). Loop depth is not a free quality dial on this card."
+  "result_type": "negative",
+  "verdict": "Negative - loop depth is not a quality dial on this card: full 40-task MBPP gives 0.500 / 0.525 / 0.475 for none / medium / high (inside +-0.15 noise), while high spends twice the tokens (1240 against 583) and twice the time (36.7 s against 17.1 s) per answer for no gain."
  },
  {
   "id": "V100-145",
