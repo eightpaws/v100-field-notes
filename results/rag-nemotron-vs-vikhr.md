@@ -7,10 +7,10 @@ Whether to move the shop assistant's answerer from vikhr-nemo 12B to Nemotron-Bo
 
 Same harness, same index, same 100 questions. Only the answerer server changed:
 
-- **vikhr-nemo 12B** — llama.cpp, Q4, port 18460, 16k context.
-- **Nemotron-Bolt-E4B** — llama.cpp (master 28148b5), UD-Q4_K_XL, port 18461, 8k context, `-fa on`, 4.0 GiB VRAM.
+- **vikhr-nemo 12B** - llama.cpp, Q4, port 18460, 16k context.
+- **Nemotron-Bolt-E4B** - llama.cpp (master 28148b5), UD-Q4_K_XL, port 18461, 8k context, `-fa on`, 4.0 GiB VRAM.
 
-Retrieval was untouched, so recall and MRR matched exactly — a check that the comparison is fair.
+Retrieval was untouched, so recall and MRR matched exactly - a check that the comparison is fair.
 
 ## Results
 
@@ -26,7 +26,7 @@ Retrieval was untouched, so recall and MRR matched exactly — a check that the 
 | p50 | 1.15 s | **0.52 s** |
 | p95 | 1.66 s | **0.94 s** |
 
-Twice the speed, worse quality on both axes: fewer correct and three times more outright wrong. Refusals stay honest in both — where the context is missing, both models stay silent.
+Twice the speed, worse quality on both axes: fewer correct and three times more outright wrong. Refusals stay honest in both - where the context is missing, both models stay silent.
 
 ## Why
 

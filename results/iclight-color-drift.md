@@ -9,7 +9,7 @@ The official IC-Light code (`lllyasviel/IC-Light`), model `iclight_sd15_fc`, Rea
 
 10 product cards from the library, three scenes: warm interior, cool studio, morning sun. Plus a separate run with neutral light: "even daylight, no colour cast, light grey seamless background".
 
-Metric — ΔE (CIE76) at three points of the product: centre and two points to the sides.
+Metric - ΔE (CIE76) at three points of the product: centre and two points to the sides.
 
 ## Results
 
@@ -33,7 +33,7 @@ Neutral light shifts less (ΔE 24.1) but stays unstable: 8.4 on one bottle, 35.0
 
 ## Why
 
-IC-Light does not transport illumination onto the original pixels — it repaints the frame, feeding the source as a condition into the UNet. Colour and texture therefore depend on the prompt and on what the model "remembers" about such a product. Shape holds well: pot, leaf count and composition match the original, with no seam artefacts.
+IC-Light does not transport illumination onto the original pixels - it repaints the frame, feeding the source as a condition into the UNet. Colour and texture therefore depend on the prompt and on what the model "remembers" about such a product. Shape holds well: pot, leaf count and composition match the original, with no seam artefacts.
 
 ## Verdict
 

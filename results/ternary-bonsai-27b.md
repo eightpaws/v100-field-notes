@@ -9,7 +9,7 @@ Card V100-76, priority P0. The model was blocked by format: weights are packed a
 
 ## What it took
 
-Stock llama.cpp — both the older build129 and a fresh master (28148b5) — cannot read the file: it fails at load because the `PTQ1_0` type is absent upstream.
+Stock llama.cpp - both the older build129 and a fresh master (28148b5) - cannot read the file: it fails at load because the `PTQ1_0` type is absent upstream.
 
 The `PrismML-Eng/llama.cpp` fork, commit f702476, built for sm_70 with three patches (the same set needed for the olala fork):
 
@@ -30,7 +30,7 @@ Build targets must be explicit: `--target llama-bench` and `--target llama-serve
 
 Through the server: 6.8 GB of VRAM for the whole model, 4k context, responses at 52-58 tok/s.
 
-The key point: `-ngl 99`, every layer on the card, 6.8 GB out of 16. Had the ternary kernels fallen back to CPU, speed would be 3-5 tok/s — here it is 67, so the kernels execute on Volta.
+The key point: `-ngl 99`, every layer on the card, 6.8 GB out of 16. Had the ternary kernels fallen back to CPU, speed would be 3-5 tok/s - here it is 67, so the kernels execute on Volta.
 
 ## Quality
 
@@ -44,7 +44,7 @@ def is_palindrome(s):
 
 **JSON.** A valid product card, all fields present, content on point (interior style, care as a checklist), 285 tokens in 5.0 s.
 
-**Honesty.** On a delivery price question: (Russian answer, not reproduced here) It did not invent a figure, flagged the uncertainty and gave only a general range — acceptable.
+**Honesty.** On a delivery price question: (Russian answer, not reproduced here) It did not invent a figure, flagged the uncertainty and gave only a general range - acceptable.
 
 Thinking mode is on by default: 400-1200 characters of reasoning before the answer, so a token budget of 800 or more is required.
 
@@ -59,7 +59,7 @@ Thinking mode is on by default: 400-1200 characters of reasoning before the answ
 
 A 27B model fits in 6.8 GB and runs twice as fast as the 30B MoE with expert offloading, leaving 9 GB for context. On a 16 GB card that is a different regime: a large model without `-ncmoe`, without layer offload, and without the prefill penalty (814 tok/s versus 738 for the MoE).
 
-Limitation: coding quality was not measured properly (no MBPP), only three tasks. Ternary weights at 1.75 bits usually lose on precise reasoning — that must be measured before switching the contour.
+Limitation: coding quality was not measured properly (no MBPP), only three tasks. Ternary weights at 1.75 bits usually lose on precise reasoning - that must be measured before switching the contour.
 
 ## What these numbers do not prove
 
@@ -97,14 +97,14 @@ Raw output: `/srv/media/projects/raw/runs/V100-76.json`. Fork: `/home/hermes/lla
 **Result type.** Unstated.
 ## Coding quality on MBPP: 0.55 with thinking disabled
 
-The card's main gap — coding quality — is now closed. Run on 40 MBPP tasks, function name hinted in the prompt, acceptance by running the tests.
+The card's main gap - coding quality - is now closed. Run on 40 MBPP tasks, function name hinted in the prompt, acceptance by running the tests.
 
 | Mode | pass@1 | Time per task | Note |
 |---|---|---|---|
 | thinking on, 512-token cap | 0.325 (13/40) | 7.4 s | **invalid**: 23 of 40 answers truncated by the cap |
 | thinking off, 900-token cap | **0.55 (22/40)** | 1.9 s | valid measurement |
 
-The first run is the exact trap our own skill warns about: a reasoning model spends the budget on `reasoning_content`, the answer is cut, and the number measures the token limit rather than the model. The tell was obvious — mean answer 408 tokens against a 512 ceiling.
+The first run is the exact trap our own skill warns about: a reasoning model spends the budget on `reasoning_content`, the answer is cut, and the number measures the token limit rather than the model. The tell was obvious - mean answer 408 tokens against a 512 ceiling.
 
 With thinking off the answers become short (19-240 tokens) and accuracy nearly doubles.
 
@@ -112,7 +112,7 @@ With thinking off the answers become short (19-240 tokens) and accuracy nearly d
 
 Both card criteria are met: tg 67.4 ≥ 40 and pass@1 0.55 ≥ 0.5.
 
-For comparison on the same harness, Qwen2.5-Coder-7B Q8 scores 0.60 on 40 tasks. So the ternary 27B is roughly on par with a dense 7B coder for code, while occupying 6.8 GB and writing prose nearly three times faster — as a general-purpose model on a 16 GB card it looks better than a 30B MoE with expert offloading.
+For comparison on the same harness, Qwen2.5-Coder-7B Q8 scores 0.60 on 40 tasks. So the ternary 27B is roughly on par with a dense 7B coder for code, while occupying 6.8 GB and writing prose nearly three times faster - as a general-purpose model on a 16 GB card it looks better than a 30B MoE with expert offloading.
 
 Noise caveat: 40 tasks give an interval of about ±0.15, so 0.55 means 0.40-0.70. Claiming it beats or trails the 7B coder is not supported at this sample size; 200 tasks would be needed.
 

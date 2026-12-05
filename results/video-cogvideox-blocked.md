@@ -1,10 +1,10 @@
 <!-- curated: do not overwrite -->
-# CogVideoX on V100 — blocked by the build, not by the model
+# CogVideoX on V100 - blocked by the build, not by the model
 
 > **Current numbers live in [V100-146](V100-146.md).** This card keeps the cuDNN 9 failure record: with a cuDNN 8 environment the same model produces 480p clips on this card.
 
 > **Superseded on 26.11.2026.** The fix proposed here was built and measured in **V100-141**: with a cuDNN 8
-> environment (`venvs/cu121`, torch 2.3.1) CogVideoX runs on this card — 480x320x17 frames in 46 s, 11 119 MiB
+> environment (`venvs/cu121`, torch 2.3.1) CogVideoX runs on this card - 480x320x17 frames in 46 s, 11 119 MiB
 > peak. This card stays as the record of what cuDNN 9 does wrong, not as a statement about the hardware.
 
 _Testing video generation on the card: CogVideoX-5B is already on disk (17 GB). The goal was an actual clip plus frame checks, not just an exit code. No clip was produced, for the same reason on both paths._
@@ -42,13 +42,13 @@ There is no VAE tiling in `CogVideoXPipeline`: `enable_vae_slicing` and `enable_
 Video on this V100 is unavailable, and the limit is the build rather than the model: cuDNN 9 with PyTorch 2.10 cannot run fp16 convolutions on sm_70, and without cuDNN memory runs out. The same root cause produced three failures in this session: Real-ESRGAN, SDXL inpainting (worked around by disabling cuDNN plus CPU offload) and CogVideoX.
 
 Practical options:
-1. Build a cuDNN 8 environment — all three likely start working.
+1. Build a cuDNN 8 environment - all three likely start working.
 2. Keep video on the 4060 Ti: cuDNN 9 is fine on Ada, but that machine needs its own torch venv.
 3. Generate frames with SDXL and interpolate, skipping video models entirely.
 
 ## What remains unmeasured
 
-The card asked for 720p with tiling and frame checks. There are no frames, so frame metrics (sharpness, motion, frozen frames) were not collected — the script computes them, but no file was produced. Once a working build exists, the run is a single command.
+The card asked for 720p with tiling and frame checks. There are no frames, so frame metrics (sharpness, motion, frozen frames) were not collected - the script computes them, but no file was produced. Once a working build exists, the run is a single command.
 
 **Repeats.** single run per configuration; no successful clip to repeat.
 

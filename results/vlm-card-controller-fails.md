@@ -29,13 +29,13 @@ Timing: 1.8 s per card in single mode, 5.6 and 4.4 s per sheet of 12. VRAM peak 
 
 ## What it means
 
-The problem is neither resolution nor pixel count — the full frame was supplied, not a thumbnail. The 3B model does not follow the one-word instruction and does not surface a defect it is not expecting. The 12-tile grid confuses it further: every rejection collapsed into "too small".
+The problem is neither resolution nor pixel count - the full frame was supplied, not a thumbnail. The 3B model does not follow the one-word instruction and does not surface a defect it is not expecting. The 12-tile grid confuses it further: every rejection collapsed into "too small".
 
 As a card controller this model is worse than the heuristic: the heuristic at least yields numbers and its false positives are visible, whereas here rejection disappears entirely and defects ship to the catalogue silently.
 
 ## What to do instead
 
-1. **Heuristic plus thresholds**: sharpness, product coverage, margins at the edges — computed deterministically and spot-checked by eye. Edge false positives are fixed not by a model but by a product mask (the depth-based mask from card V100-102 is already available).
+1. **Heuristic plus thresholds**: sharpness, product coverage, margins at the edges - computed deterministically and spot-checked by eye. Edge false positives are fixed not by a model but by a product mask (the depth-based mask from card V100-102 is already available).
 2. **If a VLM is required**, use 7-8B (Qwen2.5-VL-7B, InternVL2-8B) and always include 2-3 examples in the prompt: without examples the 3B showed complete failure to follow the format.
 3. **Keep the labels**: 24 labelled cards, `meta.json` and the verdicts live in `/srv/media/projects/qa-vlm/`. Any future model can be compared on recall and precision against them.
 

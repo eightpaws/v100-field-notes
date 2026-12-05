@@ -295,9 +295,9 @@
  },
  {
   "id": "V100-54",
-  "title": "Volt-forever: Honest native base with included cuDNN",
+  "title": "cuDNN on Volta: works with cuDNN 8, halves VRAM, costs 1.8 s per frame",
   "result_type": "mixed",
-  "verdict": "Partially: cuDNN-on is not available on our stack. torch 2.10.0+cu128 with cuDNN 9 on convolution reports `GET was unable to find an engine to execute this computation`, cuDNN version is not readable through torch (`cudnn.version() == None`), meaning the V100-27 card base was removed specifically for cuDNN-off, and \"11 times slower\" should be interpreted as such. With cuDNN off, a 1024x1024 frame in fp16 does not fit: OOM at 4.5GB with 13.35GB already occupied - tiling or 768px is needed. Artifact /srv/media/night/v100_54.json, log /root/runs/V100-54/run.log."
+  "verdict": "On this stack cuDNN is a memory lever, not a speed lever: half the VRAM for 31 % more time per frame. The honest baseline for V100-27 is cuDNN-off on the same build, 5.70 s."
  },
  {
   "id": "V100-55",
@@ -391,9 +391,9 @@
  },
  {
   "id": "V100-71",
-  "title": "The cost of 1M tokens on your own hardware is",
-  "result_type": "mixed",
-  "verdict": "**Verdict.** Cost of 1M output tokens on own hardware.** Power consumption measured via `nvidia-smi power.draw`: idle **20.7-46.6 W**, under load (7B, 65% utilization) **159.0 W**, peak rated 300 W."
+  "title": "What 1M output tokens cost on our own card: 1.33 rubles",
+  "result_type": "positive",
+  "verdict": "Electricity is not the cost driver for local inference: 1.33 RUB per million tokens against 20.6 W idle means the card is cheap to keep busy and cheap to leave idle."
  },
  {
   "id": "V100-72",

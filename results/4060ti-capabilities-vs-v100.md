@@ -10,7 +10,7 @@ Card V100-95, priority P1: are there tasks better routed to the PC not for speed
 | fp16 | **97.8 TFLOPS** | 42.1 | V100 is 2.3× faster |
 | bf16 | 10.8 (**11 %** of fp16) | **43.7** (104 % of fp16) | on V100 this is software emulation |
 | fp8 e4m3 | none (`_scaled_mm` needs sm_80+) | **78.5 TFLOPS** | V100 has no hardware fp8 at all |
-| fp8 e5m2 | none | none (matmul unsupported on Ada too) | — |
+| fp8 e5m2 | none | none (matmul unsupported on Ada too) | - |
 
 Plus what earlier cards established: FlashAttention 2 requires sm_80 or newer (V100-88), Marlin INT4 runs on Ada while sm_70 needs a workaround (V100-87).
 
@@ -43,7 +43,7 @@ This is the task where the PC wins at equal quality: bf16 and fp16 carry the sam
 - That bf16 on V100 is always 9× slower: it depends on tensor shape; this is one 8192³ slice and one training step.
 - That fp8 on the PC speeds up a real model: measured raw matmul, without activation quantisation or overheads.
 - That Marlin INT4 is faster on the PC: vLLM was not brought up under Windows and no Marlin figures were taken on Ada.
-- Memory bandwidth and decode throughput were not measured: 288 GB/s on the 4060 Ti vs 900 GB/s on the V100 — a separate test.
+- Memory bandwidth and decode throughput were not measured: 288 GB/s on the 4060 Ti vs 900 GB/s on the V100 - a separate test.
 
 ## Reproduction
 

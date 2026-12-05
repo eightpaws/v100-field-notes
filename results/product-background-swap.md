@@ -1,5 +1,5 @@
 <!-- curated: do not overwrite -->
-# Background replacement with the product kept — SSIM 0.833, but details drift
+# Background replacement with the product kept - SSIM 0.833, but details drift
 
 _Whether product photos can get a new background without a reshoot. Local SDXL inpainting (`stable-diffusion-xl-1.0-inpainting-0.1`, already on disk in InvokeAI); the background mask was built from corner colour and edge connectivity, the product left outside the mask._
 
@@ -20,7 +20,7 @@ Peak VRAM 5 296 MiB at 512 px width with CPU offload.
 
 ## What that means in practice
 
-The numbers look fine: background replaced across three quarters of the frame, product geometry held (SSIM 0.83). The eye says otherwise. Comparing the original and the result of "biznes": the bouquet is recognisable and the composition is unchanged, but **the flowers are redrawn** — different orchid centres, added golden buds, petals merged together. The model did not preserve the product; it painted a similar bouquet.
+The numbers look fine: background replaced across three quarters of the frame, product geometry held (SSIM 0.83). The eye says otherwise. Comparing the original and the result of "biznes": the bouquet is recognisable and the composition is unchanged, but **the flowers are redrawn** - different orchid centres, added golden buds, petals merged together. The model did not preserve the product; it painted a similar bouquet.
 
 Fine for an advertising banner, not for a product card: the customer would get a variety that never ships.
 
@@ -29,9 +29,9 @@ Fine for an advertising banner, not for a product card: the customer would get a
 The mask was built from colour and edge connectivity, so gaps between flowers fell inside the mask and the model painted its own content there. Strength 0.95 forces redrawing even outside the mask because edges are feathered.
 
 What would actually preserve the product:
-1. Background-only mask with no gaps — depth-based fill (Depth-Anything-V2-Small is already downloaded) or manual outlining.
-2. Strength down to 0.7–0.8 plus ControlNet-depth instead of free regeneration.
-3. Preservation measured on contours and petal colour patches, not whole-product SSIM — SSIM 0.9 hides redrawn details.
+1. Background-only mask with no gaps - depth-based fill (Depth-Anything-V2-Small is already downloaded) or manual outlining.
+2. Strength down to 0.7 - 0.8 plus ControlNet-depth instead of free regeneration.
+3. Preservation measured on contours and petal colour patches, not whole-product SSIM - SSIM 0.9 hides redrawn details.
 
 ## How it was run
 

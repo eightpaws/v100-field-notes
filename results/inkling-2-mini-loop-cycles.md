@@ -1,7 +1,7 @@
 <!-- curated: do not overwrite -->
 # Inkling 2 Mini on the V100: the loop core's cycles do not buy quality
 
-Card V100-144, priority P2. The question was not "is it fast" but "does quality grow with `reasoning_effort`" — that is, do three passes through the same weights in the loop core pay off. Answer: on MBPP they do not.
+Card V100-144, priority P2. The question was not "is it fast" but "does quality grow with `reasoning_effort`" - that is, do three passes through the same weights in the loop core pay off. Answer: on MBPP they do not.
 
 **Result.** 40 MBPP tasks per level, single run, acceptance by running the tests: pass@1 0.500 (none), 0.525 (medium), 0.475 (high); mean time per task 17.1 / 18.3 / 36.7 s; decode 34.1 / 34.1 / 33.8 tok/s; 5, 7 and 8 of 40 answers truncated by the token cap. At 40 tasks and p~0.5 the spread is about +/- 0.15 at 95 %, so the three levels are statistically indistinguishable. The model occupies 15 033 MiB of 16 144 at 8192 context.
 
@@ -12,7 +12,7 @@ Card V100-144, priority P2. The question was not "is it fast" but "does quality 
 
 `Inkling-2-Mini-UD-Q3_K_XL.gguf`, 13.63 GB, 26.4 B parameters with 3.4 B active, 128 experts with 8 per token. llama.cpp master build129, `-ngl 99 -c 8192 --jinja`, three `--reasoning-effort` levels.
 
-The model fits entirely: **15 033 MiB** of 16 144 used, leaving almost nothing for context — 8192 tokens fit, 16k on the same card would not.
+The model fits entirely: **15 033 MiB** of 16 144 used, leaving almost nothing for context - 8192 tokens fit, 16k on the same card would not.
 
 ## Numbers
 
@@ -30,13 +30,13 @@ Decode speed is identical across levels (33.8-34.1 tok/s): the loop core neither
 
 ## The trap that made the first measurement wrong
 
-The first high run used a 1400-token cap and reported 0.375 (15/40). That would have been read as "high level is worse", but 13 of 40 answers hit exactly 1400 — the model never got to write code after its reasoning.
+The first high run used a 1400-token cap and reported 0.375 (15/40). That would have been read as "high level is worse", but 13 of 40 answers hit exactly 1400 - the model never got to write code after its reasoning.
 
 A rerun with a 3000 cap gave 0.475. A 10-point gap on the same level is the price of the cap, not of the model. Rule stands: for reasoning models, count truncated answers before looking at pass@1.
 
 ## What it means for the contour
 
-For this class of task (short MBPP functions) reasoning depth is not needed: 34 tok/s and 0.5 pass@1 on none, in half the time per task. High only pays where the task needs a long chain — and on our hardware a 27B model with an external plan (Ternary-Bonsai) gives 0.55 at 67 tok/s in 6.8 GB instead of 15.
+For this class of task (short MBPP functions) reasoning depth is not needed: 34 tok/s and 0.5 pass@1 on none, in half the time per task. High only pays where the task needs a long chain - and on our hardware a 27B model with an external plan (Ternary-Bonsai) gives 0.55 at 67 tok/s in 6.8 GB instead of 15.
 
 So Inkling is interesting not for MBPP quality but because 26.4 B parameters fit into 16 GB at Q3_K_XL with solid Russian text and agent-style answers. For an agentic contour it is a workable option, with one caveat: the model occupies 15 GB, so nothing else runs on the card alongside it.
 
