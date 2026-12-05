@@ -1,0 +1,47 @@
+{
+ "card": "V100-205",
+ "harness": "code_eval.py --no-think --temperature 0 --max-tokens 512",
+ "driver": "run204_207.py e205a/e205b",
+ "runs": [
+  {
+   "engine": "PXA v4.0.4",
+   "model": "qwen38-27b-pxqn-onecard.gguf (3.97 bits)",
+   "flags": "-c 4096",
+   "tasks": 200,
+   "repeats": 1,
+   "passed": 93,
+   "pass@1": 0.465,
+   "tok_s": 77.6,
+   "avg_sec": 1.37,
+   "peak_vram_mib": 14583,
+   "eval_seconds": 292.0,
+   "subset": {
+    "first40_passed": 23,
+    "first40_n": 40,
+    "rest_passed": 70,
+    "rest_n": 160
+   }
+  },
+  {
+   "engine": "llama.cpp build129 + MTP",
+   "model": "Qwen3.8-27B-UD-Q4_K_M",
+   "flags": "-ngl 60 -c 4096 --spec-type draft-mtp --spec-draft-n-max 2 --parallel 1",
+   "tasks": 200,
+   "repeats": 1,
+   "passed": 95,
+   "pass@1": 0.475,
+   "tok_s": 30.9,
+   "avg_sec": 3.53,
+   "peak_vram_mib": 14959,
+   "eval_seconds": 724.1,
+   "subset": {
+    "first40_passed": 25,
+    "first40_n": 40,
+    "rest_passed": 70,
+    "rest_n": 160
+   }
+  }
+ ],
+ "speed_ratio": 2.51,
+ "note": "one pass per engine, temperature 0; first 40 tasks reproduce V100-197 exactly"
+}

@@ -1282,5 +1282,29 @@
   "title": "DRY against a line-level loop: the loop was the requested format",
   "result_type": "negative",
   "verdict": "Negative: the \"61. 61\" loop flagged in V100-59 is the requested answer format - both modes emitted 74 ascending lines with no repeats, and DRY costs 5.6 percent of decode."
+ },
+ {
+  "id": "V100-205",
+  "title": "PXA vs llama.cpp on 200 MBPP tasks: equal quality, 2.5x speed",
+  "result_type": "positive",
+  "verdict": "Positive: on 200 MBPP tasks PXA scores 0.465 against 0.475 (1 point apart, CI +/- 9.8) while decoding 2.51x faster at 77.6 tok/s; the earlier gap was a property of forty easy tasks."
+ },
+ {
+  "id": "V100-204",
+  "title": "sm70-attn fork at 28k prefill: no gain at head_dim 128",
+  "result_type": "negative",
+  "verdict": "Negative: at 28 064 tokens the sm70-attn fork reached 878.1 tok/s prefill against 887.0 for the base build (-1.0 percent) with decode flat at 37.4, because its D256 kernels need head_dim 256 and this model has 128."
+ },
+ {
+  "id": "V100-206",
+  "title": "PXA on stock Q4_K_M weights: 1.33x, not 2.66x",
+  "result_type": "mixed",
+  "verdict": "Mixed: on identical UD-Q4_K_M weights PXA scores 0.650 at 38.1 tok/s against 0.625 at 28.7 for llama.cpp, so the engine is worth 1.33x and the rest of the 2.66x comes from the PXQN codec, which costs quality."
+ },
+ {
+  "id": "V100-207",
+  "title": "q8_0 against f16 KV at 32k on 27B: f16 fits after all",
+  "result_type": "mixed",
+  "verdict": "Mixed: f16 KV fits 32k at 14 089 MiB with 875.7 tok/s prefill and 38.0 decode, and q8_0 buys 930 MiB of headroom for 4.2 percent of decode, so q8_0 is not a precondition for 32k context."
  }
 ]
