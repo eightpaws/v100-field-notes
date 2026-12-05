@@ -106,7 +106,7 @@ Raw output: `/srv/media/projects/raw/runs/V100-76.json`. Fork: `/home/hermes/lla
 
 **Verdict.** Mixed: the ternary 27B does run here and holds 6.8 GB, but the throughput it reaches decides whether the trade is worth it for the shop - see the measurement above.
 
-**Result type.** Unstated.
+**Result type.** Mixed.
 ## Coding quality on MBPP: 0.55 with thinking disabled
 
 The card's main gap - coding quality - is now closed. Run on 40 MBPP tasks, function name hinted in the prompt, acceptance by running the tests.
