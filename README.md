@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **213** - 45 positive, 77 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **213** - 45 positive, 77 mixed, 64 negative, 27 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
