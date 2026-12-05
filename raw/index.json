@@ -597,7 +597,7 @@
   "id": "V100-105",
   "title": "Polyglot: eight languages on one harness",
   "result_type": "positive",
-  "verdict": "6 languages (Python, JavaScript, PHP, Ruby, Go, Java) x 10 functions x 21 statements per language, three models, temperature 0, one run 3 min 4 sec. Qwen2.5-Coder-7B Q8 - 6/6 languages (all 21/21 statements), DeepSeek-Coder-V2-Lite - 6/6, Qwen3-Coder-30B-A3B with `-ncmoe 8` - 5/6: PHP model did not return code in block at all. Syntax validity checked by compiler, not parser in prompt: `py_compile`, `node --check`, `php -l`, `ruby -c`, `go build`, `javac`. Server startup: 2.0 sec / 30.0 sec / 50.1 sec."
+  "verdict": "Positive: Qwen2.5-Coder-7B Q8 and DeepSeek-Coder-V2-Lite pass all six languages and Qwen3-Coder-30B-A3B passes five of six, so the write-check loop closes for six languages on one 16 GB card."
  },
  {
   "id": "V100-106",
@@ -621,7 +621,7 @@
   "id": "V100-109",
   "title": "Medium-sized project from scratch: FastAPI, Postgres, authorization, tests, Docker",
   "result_type": "negative",
-  "verdict": "The project has been assembled but does not launch. Qwen2.5-Coder-7B Q8 produced 11 files and 634 lines according to plan (main, models, schemas, auth, notes, tests, README, Dockerfile, requirements), bandit found 25 issues, all LOW, none HIGH or MEDIUM. However, pytest does not build, uvicorn crashes on import. Criterion \"runs and tests green without changes\" is not met. **Four defect classes, each found by running, not reading:** 1. `int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\"))` without default value - crash at startup if no `.env`. 2. Tests use relative imports (`from .main import`) in catalog without `__init__.py` - test build fails. 3. `models.py` imports `from .database import Base`, but `database.py` was not in plan - model invented dependency it didn't create. 4. Pydantic schema `UserInDB` inherited from ORM-base (`Base`) instead of `BaseModel` - SQLAlchemy refuses to parse annotations, service does not start. First two fixed by one line each, third and fourth require moving responsibility between files, i.e., understanding, not renaming."
+  "verdict": "Negative: the project assembles into 11 files and 634 lines but neither starts nor passes tests without human fixes, and all four defect classes surface only when the code is run."
  },
  {
   "id": "V100-110",
