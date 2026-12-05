@@ -13,7 +13,7 @@ Upstream does not know the architecture. Support lives in the `OVHai-LLM/llama.c
 
 Building for sm_70 required three local patches:
 
-1. **UI assets**: the build died in `scripts/ui-assets.cmake` — the downloaded directory did not match the expected list. Worked around by skipping the `llama-ui-assets` target, which is not needed here.
+1. **UI assets**: the build died in `scripts/ui-assets.cmake` - the downloaded directory did not match the expected list. Worked around by skipping the `llama-ui-assets` target, which is not needed here.
 2. **`ui.h`**: `server-http.cpp` includes a header generated together with the UI. A stub declaring `llama_ui_asset` and an empty `llama_ui_get_assets()` was added, otherwise `llama-cli` does not link at all.
 3. **`-lllama-ui`**: the server part linked against a library that does not exist with the UI disabled. Replaced with an empty archive by absolute path.
 
@@ -38,9 +38,9 @@ def is_palindrome(s):
 
 ## Why the criterion failed
 
-The card required tg ≥ 140 tok/s and pass@1 ≥ 0.55 on MBPP. At 42.4 against 140 — three times short — quality testing is moot per the card's own condition.
+The card required tg ≥ 140 tok/s and pass@1 ≥ 0.55 on MBPP. At 42.4 against 140 - three times short - quality testing is moot per the card's own condition.
 
-Separately: the model runs in thinking mode and spent about 600 tokens on reasoning before the code. With a 220-token limit only the reasoning comes out — production needs `-n 800` or more.
+Separately: the model runs in thinking mode and spent about 600 tokens on reasoning before the code. With a 220-token limit only the reasoning comes out - production needs `-n 800` or more.
 
 The speed is suspiciously low for 1 B active parameters: DeepSeek-Coder-V2-Lite reached 183 tok/s on the same card. The likely cause is that the fork's CUDA path for Mamba3 is unoptimised on sm_70, so decode is compute-bound rather than memory-bound. That is a hypothesis, not verified.
 
@@ -48,7 +48,7 @@ The speed is suspiciously low for 1 B active parameters: DeepSeek-Coder-V2-Lite 
 
 The model does not enter the contour: slower than the dense 12B on the same coding tasks, and it needs a separate patched engine. Keeping it in the build makes no sense; the fork can be removed.
 
-If the model is ever needed, test it on Ada (4060 Ti), where the fork has a separate quantised-precision path — speed there may differ.
+If the model is ever needed, test it on Ada (4060 Ti), where the fork has a separate quantised-precision path - speed there may differ.
 
 ## What these numbers do not prove
 

@@ -11,9 +11,9 @@ Card status per the README:
 
 | Generation | Our cards | Status |
 |---|---|---|
-| Ampere (RTX 30) | — | stable, 100+ reports |
+| Ampere (RTX 30) | - | stable, 100+ reports |
 | Ada (RTX 40) | **4060 Ti 16 GB** | experimental |
-| Turing (RTX 20) | — | experimental |
+| Turing (RTX 20) | - | experimental |
 | Volta | **V100** | not supported |
 
 For Windows the author points to a third-party port and warns to be "very careful" with installers.
@@ -31,7 +31,7 @@ Windows 11, RTX 4060 Ti 16 GB, driver 617.14, torch 2.11.0+cu128, 8192×8192 mat
 | bf16 (always fp32) | 40.3 | 0.027 s |
 | fp32 without tensor cores | 19.6 | 0.056 s |
 
-Key observation: bf16 gives 40.3 TFLOPS, exactly twice fp32 (19.6). In the project's published data an RTX 4070 Ti shows 81 TFLOPS before unlock against 40 TFLOPS fp32 — the same two-to-one ratio. After unlock it shows 150 TFLOPS, four times fp32.
+Key observation: bf16 gives 40.3 TFLOPS, exactly twice fp32 (19.6). In the project's published data an RTX 4070 Ti shows 81 TFLOPS before unlock against 40 TFLOPS fp32 - the same two-to-one ratio. After unlock it shows 150 TFLOPS, four times fp32.
 
 So our card matches the "capped" profile: half of what is possible. If the unlock works, the reference is about 80 TFLOPS bf16 rather than 40.
 

@@ -5,11 +5,11 @@ Card V100-78. Two models checked for fast shop copy. One qualified, the other st
 
 ## SenseNova-Loop-9B: blocked for good
 
-The file is intact (5.82 GB, Q4_K_M), but neither build 129 nor a fresh llama.cpp master (28148b5) knows the `sensenova_loop` architecture: master supports only `sensenova_u1`. So this is not a matter of updating the build — upstream carries a different model variant. Keeping the file makes no sense.
+The file is intact (5.82 GB, Q4_K_M), but neither build 129 nor a fresh llama.cpp master (28148b5) knows the `sensenova_loop` architecture: master supports only `sensenova_u1`. So this is not a matter of updating the build - upstream carries a different model variant. Keeping the file makes no sense.
 
 ## Nemotron-Bolt-E4B: qualified
 
-`NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf` from unsloth: 4.70 GiB on disk, 7.52 B parameters, and the GGUF architecture is named `gemma4` — which explains why new builds load it while the older 129 does not.
+`NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf` from unsloth: 4.70 GiB on disk, 7.52 B parameters, and the GGUF architecture is named `gemma4` - which explains why new builds load it while the older 129 does not.
 
 `llama-bench`, 2 repetitions:
 

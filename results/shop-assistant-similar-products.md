@@ -1,7 +1,7 @@
 <!-- curated: do not overwrite -->
-# Assistant on similar products — 87.5 % on full names, 15 % on short ones
+# Assistant on similar products - 87.5 % on full names, 15 % on short ones
 
-_Testing the weak spot of any shop search: 936 products where many differ by one word — "Primula Belarina, Pink Ice" versus "Pink Champagne", "Adenium, Multi-graft 17" versus "27". 58 groups of similar products were found, the largest with 43 variants._
+_Testing the weak spot of any shop search: 936 products where many differ by one word - "Primula Belarina, Pink Ice" versus "Pink Champagne", "Adenium, Multi-graft 17" versus "27". 58 groups of similar products were found, the largest with 43 variants._
 
 **Question.** How often does the shop assistant find the right variant when the customer names the product but not the variety?
 
@@ -27,7 +27,7 @@ Conclusion: never pick a variety on the customer's behalf when they did not name
 
 The system prompt now requires that, when the data holds several varieties of one name and no variety was given, the assistant lists the options with price and stock instead of choosing. A context hint was added too: the assistant detects that the retrieved hits share a base name and appends "the data holds several varieties of this product".
 
-Verification after the change: "is Primula belarina in stock?" answers "currently none of this variety is in stock", which is correct — all six Belarina varieties carry "in stock: no" in the data. "Is Adenium in stock?" answers that none of the varieties are available, also correct.
+Verification after the change: "is Primula belarina in stock?" answers "currently none of this variety is in stock", which is correct - all six Belarina varieties carry "in stock: no" in the data. "Is Adenium in stock?" answers that none of the varieties are available, also correct.
 
 ## How it was measured
 

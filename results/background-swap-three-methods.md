@@ -40,9 +40,9 @@ Same mask, no diffusion: the product is cut out with a 2 px soft edge and compos
 
 ## Recommendation for the shop
 
-- **White background for the catalogue** — method 3. Flat white, untouched product, seconds per card, no surprises.
-- **Interior background** — method 2, but colour cannot be steered by prompt, it needs trial and eyes.
-- **Change light and texture without changing the scene** — method 1 at strength 0.45.
+- **White background for the catalogue** - method 3. Flat white, untouched product, seconds per card, no surprises.
+- **Interior background** - method 2, but colour cannot be steered by prompt, it needs trial and eyes.
+- **Change light and texture without changing the scene** - method 1 at strength 0.45.
 
 ## What these numbers do not prove
 

@@ -1,5 +1,5 @@
 <!-- curated: do not overwrite -->
-# Whole package in context — 0 of 5, plus a separate finding about q4_0 KV
+# Whole package in context - 0 of 5, plus a separate finding about q4_0 KV
 
 _Whether agentic repair helps when the model gets the entire package (20 files, 12 638 lines) and may edit several files. Context raised to 65 536 tokens; the prompt was cut to 80 KB (about 19 k tokens by the server's own counter)._
 
@@ -24,11 +24,11 @@ Model Qwen2.5-Coder-7B on the same `pypa/packaging` commits used in earlier runs
 
 The first run produced incoherent text: `def add,,b):`, `-> ->`` ->`, broken quotes. A short-prompt control reproduced it. The cause was not context length but **KV cache quantisation**: the server started with `-ctk q4_0 -ctv q4_0`, and on this model that cache corrupts generation even at a 45-token prompt. Switching to `-ctk q8_0 -ctv q8_0` immediately produced a clean `def add(a, b): return a + b`.
 
-Practical rule: **q4_0 KV is a last resort for context length only, and every enable needs a coherence check** — one short request. q8_0 on a 7B model holds 64k without damaging output.
+Practical rule: **q4_0 KV is a last resort for context length only, and every enable needs a coherence check** - one short request. q8_0 on a 7B model holds 64k without damaging output.
 
 ## What this means for the code loop
 
-Three approaches in a row scored zero: single file (0/18), test-driven loop (0/8), whole package (0/5). Neither context delivery nor feedback is the bottleneck; 7B–12B models cannot reason about unfamiliar code at this difficulty. Real repair needs a 30B+ class with the full package, a human in the loop, or dropping the task.
+Three approaches in a row scored zero: single file (0/18), test-driven loop (0/8), whole package (0/5). Neither context delivery nor feedback is the bottleneck; 7B - 12B models cannot reason about unfamiliar code at this difficulty. Real repair needs a 30B+ class with the full package, a human in the loop, or dropping the task.
 
 What does work and stays in the loop: code retrieval (82.5 % recall@5 by file) and the safety gate (0 dangerous insertions across 28 patches in all series).
 

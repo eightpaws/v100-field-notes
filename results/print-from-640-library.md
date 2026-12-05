@@ -1,5 +1,5 @@
 <!-- curated: do not overwrite -->
-# Printing from the 640 px library — x4 reaches A4, not A3
+# Printing from the 640 px library - x4 reaches A4, not A3
 
 _Tested on real cards from the library rather than on synthetic images: take a 640 px file, upscale x4 with Real-ESRGAN (cuDNN 8 environment), then check dpi and sharpness._
 
@@ -23,13 +23,13 @@ _Tested on real cards from the library rather than on synthetic images: take a 6
 
 ## How to read the sharpness numbers
 
-Absolute values are not comparable across resolutions: doubling the size halves Laplacian variance. The honest comparison is at one size — and there ESRGAN is **three times sharper** than LANCZOS (5.2 versus 1.7), meaning the upscale adds texture rather than mush.
+Absolute values are not comparable across resolutions: doubling the size halves Laplacian variance. The honest comparison is at one size - and there ESRGAN is **three times sharper** than LANCZOS (5.2 versus 1.7), meaning the upscale adds texture rather than mush.
 
 ## What it means for print
 
 - **A4 is printable**: 2560 px across 210 mm = 310 dpi, above the 300 threshold.
 - **A3 is not**: 2560 px across 297 mm = 219 dpi, visibly soft.
-- A3 needs a second x2 step (5120 px, 438 dpi) or generation at a higher resolution. The second ESRGAN pass was not tested — that is a separate card.
+- A3 needs a second x2 step (5120 px, 438 dpi) or generation at a higher resolution. The second ESRGAN pass was not tested - that is a separate card.
 
 ## Practical pipeline
 
@@ -48,7 +48,7 @@ A single x4 pass gives 2560 px, while A3 needs 4961. Two variants were compared 
 | cactus | 2.24 | **4.25** |
 | **average** | **2.15** | **4.20** |
 
-At the same 4961 px output sharpness doubled (+95 %), which is 424 dpi on A3 — comfortably above the 300 threshold.
+At the same 4961 px output sharpness doubled (+95 %), which is 424 dpi on A3 - comfortably above the 300 threshold.
 
 One important detail: the second pass without tiling runs out of memory (asks 12.5 GiB for one layer); with `tile=256` it completes by processing roughly a hundred tiles per card. Time per card is tens of seconds versus 0.7 s for the first pass, so A3 costs about a hundred times more time than A4.
 

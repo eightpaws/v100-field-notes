@@ -1,7 +1,7 @@
 <!-- curated: do not overwrite -->
 # LoRA on monstera: training succeeded, no visible benefit
 
-Card V100-101 — "LoRA for product and brand". Trained on 30 monstera images from the library, RealVisXL V5 base, 800 steps, 512 resolution. Training took 18 minutes at 8.6 GiB VRAM.
+Card V100-101 - "LoRA for product and brand". Trained on 30 monstera images from the library, RealVisXL V5 base, 800 steps, 512 resolution. Training took 18 minutes at 8.6 GiB VRAM.
 
 ## What worked mechanically
 

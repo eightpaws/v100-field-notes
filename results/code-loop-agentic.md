@@ -1,7 +1,7 @@
 <!-- curated: do not overwrite -->
-# Agentic repair loop — running the tests at every step still leaves 12B at zero
+# Agentic repair loop - running the tests at every step still leaves 12B at zero
 
-_Follow-up to the real-fix experiment. This time the model does not patch blind: the loop is apply → run pytest → read the output → fix again, up to four steps per task. Same `pypa/packaging` task set, same acceptance criterion — the test's exit code._
+_Follow-up to the real-fix experiment. This time the model does not patch blind: the loop is apply → run pytest → read the output → fix again, up to four steps per task. Same `pypa/packaging` task set, same acceptance criterion - the test's exit code._
 
 **Question.** Does an apply-run-read-fix loop with pytest feedback fix real bugs that single-pass repair missed?
 
@@ -21,11 +21,11 @@ Model: DeepSeek-Coder-V2-Lite. Same commits as the single-pass run, which also s
 
 ## What it means
 
-The loop itself works: the model reads the failure text, patches, fails again, patches again — four times. Every patch is syntactically valid, contains no forbidden constructs, and every one misses.
+The loop itself works: the model reads the failure text, patches, fails again, patches again - four times. Every patch is syntactically valid, contains no forbidden constructs, and every one misses.
 
 The failure pattern explains it: these fixes require coordinated changes across the parser, the requirement model and the validators, while the model holds one file. Four iterations on one file do not become a cross-file change; that requires handing it the whole package and allowing several files per step.
 
-**Practical consequence for the loop we are building:** 12B-class local models are not yet suitable for repairing real bugs, even with tests in the loop. They are suitable for narrow tasks — implement a function to satisfy a test, fix a single line from a traceback, explain a failure. Tasks of that size are solvable (see the gate: zero dangerous insertions, valid syntax throughout).
+**Practical consequence for the loop we are building:** 12B-class local models are not yet suitable for repairing real bugs, even with tests in the loop. They are suitable for narrow tasks - implement a function to satisfy a test, fix a single line from a traceback, explain a failure. Tasks of that size are solvable (see the gate: zero dangerous insertions, valid syntax throughout).
 
 ## Cost and method
 

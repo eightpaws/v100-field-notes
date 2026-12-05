@@ -1,7 +1,7 @@
 <!-- curated: do not overwrite -->
 # A cuDNN 8 environment unblocked three tasks
 
-_Three failures in a row — Real-ESRGAN, SDXL inpainting and CogVideoX — shared one cause: cuDNN 9 in the PyTorch 2.10 build cannot find an engine for fp16 convolutions on sm_70. A separate environment `venvs/cu121` was built: torch 2.3.1+cu121, cuDNN **8.9.2**, numpy 1.26, diffusers 0.31, transformers 4.46. All three tasks now run._
+_Three failures in a row - Real-ESRGAN, SDXL inpainting and CogVideoX - shared one cause: cuDNN 9 in the PyTorch 2.10 build cannot find an engine for fp16 convolutions on sm_70. A separate environment `venvs/cu121` was built: torch 2.3.1+cu121, cuDNN **8.9.2**, numpy 1.26, diffusers 0.31, transformers 4.46. All three tasks now run._
 
 **Question.** Does a separate cuDNN 8 environment unblock Real-ESRGAN, SDXL inpainting and CogVideoX-480p on sm_70?
 
@@ -13,10 +13,10 @@ Six promo images, scheme "original 768 → downscale to 384 → back to 768", co
 
 | Metric | LANCZOS | Real-ESRGAN | Original |
 |---|---|---|---|
-| PSNR | **39.4 dB** | 33.5 dB | — |
-| SSIM | **0.980** | 0.942 | — |
+| PSNR | **39.4 dB** | 33.5 dB | - |
+| SSIM | **0.980** | 0.942 | - |
 | Sharpness (Laplacian std) | 6.4 | **18.3** | 12.0 |
-| Seconds per image | 0.01 | 0.78 | — |
+| Seconds per image | 0.01 | 0.78 | - |
 
 This explains why neural upscaling "loses" on PSNR: it adds detail that was never in the original, so it deviates pixel-wise, but it restores sharpness **above the source** (18.3 versus 12.0), while LANCZOS halves it (6.4). For print that matters: LANCZOS gives smooth mush, ESRGAN gives texture. Peak VRAM 2 445 MiB.
 
@@ -49,13 +49,13 @@ Numbers match the earlier pass (0.833): disabling cuDNN had never been necessary
 
 The clip was written and the frames are alive: motion in every transition, even sharpness (minimum 231 of 272). First working video result on this card.
 
-**720×480, 25 frames: OOM.** 1.32 GiB short on a VAE normalisation layer. So 720p is out of reach on 16 GB even with cuDNN 8 — it needs 24 GB, per-frame assembly, or VAE tiling that the pipeline does not provide.
+**720×480, 25 frames: OOM.** 1.32 GiB short on a VAE normalisation layer. So 720p is out of reach on 16 GB even with cuDNN 8 - it needs 24 GB, per-frame assembly, or VAE tiling that the pipeline does not provide.
 
 ## What changes
 
 - Graphics on the V100 is no longer a dead end: ESRGAN, SDXL and video all run in `venvs/cu121`.
 - The older `venvs/video` (torch 2.10, cuDNN 9) is kept for ACE-Step, which has its own requirements.
-- Rule going forward: for any fp16 convolution on sm_70 use the cu121 environment; on `GET was unable to find an engine`, do not disable cuDNN — switch environments.
+- Rule going forward: for any fp16 convolution on sm_70 use the cu121 environment; on `GET was unable to find an engine`, do not disable cuDNN - switch environments.
 
 **Repeats.** single run per task; six images for the upscale, three for the swap.
 
