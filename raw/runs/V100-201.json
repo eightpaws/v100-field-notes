@@ -1,0 +1,234 @@
+{
+ "card": "V100-201",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "model": "FLUX.2-klein-4B",
+ "skus": 10,
+ "scenes": [
+  "catalog",
+  "interior",
+  "flatlay"
+ ],
+ "frames": 30,
+ "total_s": 606.8,
+ "sec_per_frame": 20.23,
+ "border_by_scene": {
+  "catalog": 253.7,
+  "interior": 114.2,
+  "flatlay": 211.9
+ },
+ "ssim_mean": 0.81,
+ "hours_gpu": 0.169,
+ "rub": 0.15,
+ "rows": [
+  {
+   "sku": 0,
+   "scene": "catalog",
+   "sec": 28.04,
+   "border_mean": 254.2,
+   "ssim_in_mask": 0.968
+  },
+  {
+   "sku": 0,
+   "scene": "interior",
+   "sec": 18.01,
+   "border_mean": 125.8,
+   "ssim_in_mask": 0.677
+  },
+  {
+   "sku": 0,
+   "scene": "flatlay",
+   "sec": 16.53,
+   "border_mean": 207.9,
+   "ssim_in_mask": 0.593
+  },
+  {
+   "sku": 1,
+   "scene": "catalog",
+   "sec": 17.39,
+   "border_mean": 254.9,
+   "ssim_in_mask": 0.894
+  },
+  {
+   "sku": 1,
+   "scene": "interior",
+   "sec": 16.9,
+   "border_mean": 116.5,
+   "ssim_in_mask": 0.848
+  },
+  {
+   "sku": 1,
+   "scene": "flatlay",
+   "sec": 17.06,
+   "border_mean": 223.4,
+   "ssim_in_mask": 0.795
+  },
+  {
+   "sku": 2,
+   "scene": "catalog",
+   "sec": 17.11,
+   "border_mean": 254.8,
+   "ssim_in_mask": 0.903
+  },
+  {
+   "sku": 2,
+   "scene": "interior",
+   "sec": 16.8,
+   "border_mean": 91.1,
+   "ssim_in_mask": 0.868
+  },
+  {
+   "sku": 2,
+   "scene": "flatlay",
+   "sec": 16.87,
+   "border_mean": 212.5,
+   "ssim_in_mask": 0.821
+  },
+  {
+   "sku": 3,
+   "scene": "catalog",
+   "sec": 17.03,
+   "border_mean": 254.7,
+   "ssim_in_mask": 0.701
+  },
+  {
+   "sku": 3,
+   "scene": "interior",
+   "sec": 16.61,
+   "border_mean": 111.1,
+   "ssim_in_mask": 0.731
+  },
+  {
+   "sku": 3,
+   "scene": "flatlay",
+   "sec": 16.58,
+   "border_mean": 218.8,
+   "ssim_in_mask": 0.703
+  },
+  {
+   "sku": 4,
+   "scene": "catalog",
+   "sec": 16.86,
+   "border_mean": 252.9,
+   "ssim_in_mask": 0.949
+  },
+  {
+   "sku": 4,
+   "scene": "interior",
+   "sec": 16.68,
+   "border_mean": 107.0,
+   "ssim_in_mask": 0.799
+  },
+  {
+   "sku": 4,
+   "scene": "flatlay",
+   "sec": 16.71,
+   "border_mean": 208.3,
+   "ssim_in_mask": 0.83
+  },
+  {
+   "sku": 5,
+   "scene": "catalog",
+   "sec": 17.05,
+   "border_mean": 254.6,
+   "ssim_in_mask": 0.904
+  },
+  {
+   "sku": 5,
+   "scene": "interior",
+   "sec": 16.65,
+   "border_mean": 125.0,
+   "ssim_in_mask": 0.792
+  },
+  {
+   "sku": 5,
+   "scene": "flatlay",
+   "sec": 16.69,
+   "border_mean": 223.7,
+   "ssim_in_mask": 0.744
+  },
+  {
+   "sku": 6,
+   "scene": "catalog",
+   "sec": 17.03,
+   "border_mean": 252.7,
+   "ssim_in_mask": 0.782
+  },
+  {
+   "sku": 6,
+   "scene": "interior",
+   "sec": 16.99,
+   "border_mean": 115.4,
+   "ssim_in_mask": 0.807
+  },
+  {
+   "sku": 6,
+   "scene": "flatlay",
+   "sec": 16.75,
+   "border_mean": 200.5,
+   "ssim_in_mask": 0.756
+  },
+  {
+   "sku": 7,
+   "scene": "catalog",
+   "sec": 16.87,
+   "border_mean": 252.7,
+   "ssim_in_mask": 0.978
+  },
+  {
+   "sku": 7,
+   "scene": "interior",
+   "sec": 16.75,
+   "border_mean": 122.5,
+   "ssim_in_mask": 0.832
+  },
+  {
+   "sku": 7,
+   "scene": "flatlay",
+   "sec": 16.81,
+   "border_mean": 201.1,
+   "ssim_in_mask": 0.771
+  },
+  {
+   "sku": 8,
+   "scene": "catalog",
+   "sec": 16.75,
+   "border_mean": 251.0,
+   "ssim_in_mask": 0.84
+  },
+  {
+   "sku": 8,
+   "scene": "interior",
+   "sec": 16.54,
+   "border_mean": 120.3,
+   "ssim_in_mask": 0.847
+  },
+  {
+   "sku": 8,
+   "scene": "flatlay",
+   "sec": 16.68,
+   "border_mean": 211.1,
+   "ssim_in_mask": 0.838
+  },
+  {
+   "sku": 9,
+   "scene": "catalog",
+   "sec": 16.53,
+   "border_mean": 254.4,
+   "ssim_in_mask": 0.838
+  },
+  {
+   "sku": 9,
+   "scene": "interior",
+   "sec": 16.51,
+   "border_mean": 107.3,
+   "ssim_in_mask": 0.773
+  },
+  {
+   "sku": 9,
+   "scene": "flatlay",
+   "sec": 16.44,
+   "border_mean": 212.1,
+   "ssim_in_mask": 0.73
+  }
+ ]
+}
