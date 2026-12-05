@@ -458,8 +458,8 @@
  {
   "id": "V100-82",
   "title": "262K context on a single 16 GB card",
-  "result_type": "positive",
-  "verdict": "Yes for a small model: 262k fits on 16 GB with quantised KV. The ceiling is set by model size, not by the card: 0.5–1B reaches 262k, a dense 7B is realistic at 64k, and a 30B MoE at 8–16k."
+  "result_type": "mixed",
+  "verdict": "Mixed: 262k fits only for a 0.5B model; the 7B coder is capped at 131 072 by its training length, and q4_0 KV returns garbage at 118k while q8_0 finds the needle."
  },
  {
   "id": "V100-83",

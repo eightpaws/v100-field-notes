@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **206** - 44 positive, 72 mixed, 57 negative, 33 without a stated type. Follow-ups queued: **24** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **206** - 43 positive, 73 mixed, 57 negative, 33 without a stated type. Follow-ups queued: **24** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -202,7 +202,7 @@ Read this before quoting a number.
 | [V100-79](results/V100-79.md) | <!-- curated: do not overwrite --> | **Build 51831d47 stays as the default: the card criterion ("upgrade only if prefill does not drop more than 10 %") fails on MoE by a wide margin, and there is nothing to gain on dense…** |
 | [V100-80](results/V100-80.md) | <!-- curated: do not overwrite --> | **Usable: a 26B MoE at 13.6 GB answers correctly on a 16 GB Volta card at about 29 tok/s, provided the client allows a long thinking budget and reads reasoning_content as part of the…** |
 | [V100-81](results/V100-81.md) | MOE cache experts in RAM instead of `-ncmoe` | **Experts cache on sm_70 is not profitable: it doesn't fit on the card with -ncmoe 8, and when it fits (with -ncmoe 12), it loses to the current scheme. Qwen3-Coder-30B-A3B Q4_K_M, -fa…** |
-| [V100-82](results/V100-82.md) | <!-- curated: do not overwrite --> | **Yes for a small model: 262k fits on 16 GB with quantised KV. The ceiling is set by model size, not by the card: 0.5–1B reaches 262k, a dense 7B is realistic at 64k, and a 30B MoE at…** |
+| [V100-82](results/V100-82.md) | 262K context on a single 16 GB card | **Mixed: 262k fits only for a 0.5B model; the 7B coder is capped at 131 072 by its training length, and q4_0 KV returns garbage at 118k while q8_0 finds the needle.** |
 | [V100-83](results/V100-83.md) | Strata-V100: third engine for verification | **Run Coder IQ1_M (25.11.2026, VM 200, V100-SXM2-16GB). \| Check \| Result \| \|---\|---\| \| Start Model \| Experts 23.42 GiB in RAM (3.86 GiB/s), expert cache 4134 slots / 7.87 GiB VRAM,…** |
 | [V100-84](results/V100-84.md) | QWEN38-MTP flags from the recipe | **The MTP flag is present in the build (--spec-type draft-mtp in build129), but there's nothing to test it on: the only Qwen3.8-27B on disk is a third-party quantum pxqn-onecard (13.57…** |
 | [V100-85](results/V100-85.md) | <!-- curated: do not overwrite --> | **Negative. The 2-bit quant does what it promises on memory - a 29B MoE resident in 16 GB at 71 tok/s decode - but code quality lands at 0.425, below the card's 0.55 bar and below even a…** |
