@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **211** - 45 positive, 75 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **14** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **212** - 45 positive, 76 mixed, 58 negative, 33 without a stated type. Follow-ups queued: **14** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -185,6 +185,7 @@ Read this before quoting a number.
 | [V100-56](results/V100-56.md) | 32k with q8_0 KV and 64k with q4_0 KV on a 7B model | **Both settings work: 32k with q8_0 and 64k with q4_0 KV fit on one 16 GB card, and decode stays at 126 tok/s at either context length. Compressed KV is what makes 64k possible at all; the…** |
 | [V100-57](results/V100-57.md) | Q8_0 KV: Confirm double decoding or attribute to noise | **A q8_0 KV cache does not double decode speed: it comes out slightly slower than the f16 baseline at p512/n128, so the card premise is refuted rather than confirmed.** |
 | [V100-58](results/V100-58.md) | Throughput, batching, quality | **The fork's batching is real and repeatable at eight clients (about 710 tok/s), but a single stream is slower than llama.cpp and start-up is thirty times longer, so the win belongs to a…** |
+| [V100-59](results/V100-59.md) | DRY sampler against line-level loops | **DRY made no measurable difference on the quant where it ran (92.0 vs 98.0 tok/s, a 6 % gap inside noise), and the run that looped has no DRY counterpart.** |
 | [V100-60](results/V100-60.md) | Gather all eight patches on their base commit. | **The claimed +34-45% is not reproducible on this card: the applied patches cost 4.4% of decode, so flash attention itself is what pays here and the volta-fa patches on top of it are not** |
 | [V100-61](results/V100-61.md) | GQA to MHA expansion: nothing in the pipeline can carry it | **Unstated is the honest label here: the check had no carrier, which is not the same as "the effect does not exist". The kernel-level 7.2x from V100-19 stands and is untouched by this card.** |
 | [V100-62](results/V100-62.md) | 720p with VAE tiling: check the frames, not just the return code | **720p with VAE tiling is viable - no tile seams at 1280×704 / 97 frames on 13.55 GiB. The weak point is not tiling but overall softness and blown highlights at 30 steps with the 5B model;…** |
