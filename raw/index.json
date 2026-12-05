@@ -597,7 +597,7 @@
   "id": "V100-104",
   "title": "GPU Unlock: Thawing cores 4060 Ti, +24% on 4060",
   "result_type": "mixed",
-  "verdict": "Measurement \"before\" is present, lock release was not set."
+  "verdict": "Baseline only: the unlock was never installed, so no gain was measured; upstream is Linux-only, treats Ada as experimental and does not support Volta."
  },
  {
   "id": "V100-105",
