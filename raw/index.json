@@ -405,7 +405,7 @@
   "id": "V100-73",
   "title": "Goods cards per hour: image generation throughput",
   "result_type": "positive",
-  "verdict": "At 768 px the card renders one image in 1.7 s, about 2100 per hour; at 1024 px it runs out of memory. Measured on DreamShaperXL-Turbo (6 steps, guidance 1.5, fp16) through diffusers from a local single-file checkpoint. Two gotchas decide whether anything runs at all: cuDNN 9 on sm_70 cannot find an engine for convolutions (`GET was unable to find an engine to execute this computation`), on the HF SDXL repo and on local checkpoints alike, which is fixed by `torch.backends.cudnn.enabled = False`; after that 512 and 768 work, but 1024 falls out of memory because without cuDNN convolutions go through im2col and need about four times the VRAM. The VAE cannot run in fp32 either: latent fp16 raises `Input type (c10::Half) and bias type (float)`, so the VAE stays fp16 with slicing and tiling enabled."
+  "verdict": "493 finished 4096 px images per hour at 7.3 s per print, twelve times the card bar of 40, but only while the RAG model is unloaded from the card."
  },
  {
   "id": "V100-74",
@@ -986,7 +986,7 @@
  {
   "id": "V100-177",
   "title": "Prompt frame: system prompt and few-shot against a bare request",
-  "result_type": "unstated",
+  "result_type": "mixed",
   "verdict": "Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all."
  },
  {
