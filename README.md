@@ -4,7 +4,7 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **213** - 50 positive, 90 mixed, 69 negative, 4 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **213** - 50 positive, 89 mixed, 70 negative, 4 without a stated type. Follow-ups queued: **3** - each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -109,7 +109,7 @@ Read this before quoting a number.
 | [V100-141](results/V100-141.md) | cuDNN 8 environment for graphics and video models | **Positive: cuDNN 8 restores the missing convolution path on sm_70, and all three pipelines run with cuDNN enabled. It removes the engine failure, not the memory ceiling - 720p video still…** |
 | [V100-142](results/V100-142.md) | VLM card controller: blind to framing | **Usable as a filter for blur, darkness and pixelisation (24 of 24, zero false rejects), unusable as the only controller: framing crops are missed entirely, and framing is exactly where…** |
 | [V100-143](results/V100-143.md) | Raw archive: nine of thirteen missing logs recovered | **Mixed, and the useful half is positive: for nine cards the "missing raw" was a naming and search problem, not a lost run. For four it is a genuine loss and the caveat stands until they…** |
-| [V100-144](results/V100-144.md) | Inkling 2 Mini: looped MoE, depth without weight growth | **Mixed - the knob moves the token budget, not the speed: decode sits at 33 tok/s on all three levels, while high spends 51% more tokens per answer and is not better than medium (7/12…** |
+| [V100-144](results/V100-144.md) | Inkling 2 Mini: looped MoE, depth without weight growth | **Negative - loop depth is not a quality dial: 40-task MBPP gives 0.500 / 0.525 / 0.475 across levels, inside the noise band, while high spends twice the tokens and time for no gain.** |
 | [V100-145](results/V100-145.md) | Gemma 4 26B-A4B in 4 bits: 16-GB sweet spot on Volta | **Fits entirely and is the fastest model measured on this card: 2.4x the decode of the RAM-offloaded Flash-Next MoE (V100-130) at equal or better code quality, because the whole model sits…** |
 | [V100-146](results/V100-146.md) | CogVideoX-5B: 480p runs to full clip length, 720x480 runs out of memory | **480p works to the model's full 49 frames in 110 s at 12 281 MiB peak, 720x480 runs out of memory on 16 GB; the earlier blocked verdict was the cuDNN 9 build, not the GPU.** |
 | [V100-147](results/V100-147.md) | Cache prefix: equal prompt lengths | **Positive: At equal prompt length the prefix cache is worth 8.25x, 1180 ms down to 143 ms, which confirms that the gain seen at 6k is not an artefact of prompt length.** |
