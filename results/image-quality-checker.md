@@ -41,6 +41,8 @@ To finish it properly: download Qwen2.5-VL-3B (~2.5 GB) or InternVL2-2B, run it 
 
 **Repeats.** single pass over the whole library.
 
+**Result.** 11 663 files scored: 0.1 % reaches A4 print size and 99.8 % is under 768 px; the clipping flag fired on 93.5 % of the library.
+
 **Verdict.** The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups.
 
 **Result type.** Negative.

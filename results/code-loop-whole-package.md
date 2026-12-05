@@ -34,6 +34,8 @@ What does work and stays in the loop: code retrieval (82.5 % recall@5 by file) a
 
 **Repeats.** five tasks, one pass each.
 
+**Result.** 0 of 5 tasks fixed with the 12 638-line package in a 64k context (prompt cut to 80 KB of 201 KB); most returned files unchanged.
+
 **Verdict.** Whole-package context does not rescue a 7B model: 0 of 5, and most returned files were unchanged. The useful outcome is the side finding that q4_0 KV corrupts generation while q8_0 does not.
 
 **Result type.** Negative.

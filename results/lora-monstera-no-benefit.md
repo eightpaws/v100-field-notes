@@ -63,6 +63,8 @@ Scripts: `lora_prep.py`, `train_lora_029.py`, `lora_control2.py` in `/srv/media/
 **Result type.** Negative - the LoRA trained without error and produced no visible change on the
 product shots, so the criterion (a measurable likeness gain on 30 monstera images) was not met.
 
+**Result.** 800 steps on 30 images, 18 min at 8.6 GiB VRAM, training loss 0.045 at the last step; SSIM to base 0.741 without the trigger and 0.731 with it, 0.888 between the two LoRA variants.
+
 **Verdict.** Training ran to completion on 30 monstera images and changed nothing visible in the
 product shots, so this LoRA is not worth keeping; the same budget is better spent on reference
 images per SKU than on a brand-wide adapter.

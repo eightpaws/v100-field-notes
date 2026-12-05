@@ -41,6 +41,8 @@ The set is built from the assistant corpus automatically: group by the first par
 
 **Repeats.** 40 questions per measurement, three measurements, one shop.
 
+**Result.** 936 products in 58 name groups, 40 questions per measurement, three measurements: the right variant is in the top five 90 % of the time and first only 15 %.
+
 **Verdict.** Retrieval is fine and first choice is not: the right variant is in the top five 90 % of the time but first only 15 %, so the assistant must list the varieties instead of picking one, which is now enforced in the system prompt.
 
 **Result type.** Mixed.

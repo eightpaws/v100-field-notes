@@ -74,6 +74,8 @@ Baseline captured, unlock not installed: there is no official path on Windows, a
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** 8192x8192 matmul: fp16 38.8 TFLOPS (0.028 s per matmul), fp16 with fp32 accumulate 40.1 (0.027 s), bf16 40.3 (0.027 s), fp32 without tensor cores 19.6 (0.056 s). Unlock not installed, so no post-unlock figure exists.
+
 **Verdict.** Baseline only: the stock card was measured and the unlock was deliberately not installed,
 so this note answers "what we have now", not "what the unlock gives". No pass/fail is claimed.
 

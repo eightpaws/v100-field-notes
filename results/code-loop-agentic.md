@@ -40,6 +40,8 @@ Script `/srv/media/projects/code-real/agent_loop.py`, results `loop_result.json`
 
 **Repeats.** eight tasks, up to four steps each, single run.
 
+**Result.** 0 of 8 tasks fixed with up to four apply-run-read-fix iterations; every patch was syntactically valid and every one wrong.
+
 **Verdict.** Feedback is not the bottleneck: 0 of 8 with four iterations each, every patch syntactically valid and every one wrong, because the fixes need coordinated changes across files that the loop never allows.
 
 **Result type.** Negative.

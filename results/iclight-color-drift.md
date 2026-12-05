@@ -68,6 +68,8 @@ Scripts: `iclight_run.py` (three scenes), `iclight_neutral.py` (neutral light). 
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** Colour drift delta-E 24-37 between the relit product and the source, against a catalogue threshold of 5-10.
+
 **Verdict.** Unsuitable for the catalogue: ΔE 24-37 against a threshold of 5-10.
 
 **Result type.** Mixed.

@@ -52,6 +52,8 @@ The card asked for 720p with tiling and frame checks. There are no frames, so fr
 
 **Repeats.** single run per configuration; no successful clip to repeat.
 
+**Result.** No clip produced: fp16 convolutions find no cuDNN 9 engine on sm_70, and with cuDNN disabled the VAE asks 17.8 GiB against 16 GiB of VRAM.
+
 **Verdict.** With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146.
 
 **Result type.** Negative.

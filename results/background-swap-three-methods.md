@@ -71,6 +71,8 @@ Scripts: `bg_controlnet.py`, `bg_sweep.py`, `bg_mask.py`, `bg_prompts.py`, `bg_w
 
 **Repeats.** Not recorded: repeatability was not documented for this run - treat the numbers as a single run unless the result says otherwise.
 
+**Result.** img2img with depth control at strength 0.45-0.75: mean SSIM 0.825 across five cards, 2.1 s per card, 8 693 MiB peak. Inpainting: 4.1 s per card, 7 823 MiB, background lands at 142 +/- 33 instead of the requested 255. Deterministic composite: background 255.0 +/- 0.2 on all five cards.
+
 **Verdict.** Positive for the catalogue path: the deterministic white background wins on untouchable
 product pixels and cost, while img2img and inpainting stay for interior scenes where a prompt cannot
 steer colour reliably. Three methods, three clear roles, no method pretending to do all three.

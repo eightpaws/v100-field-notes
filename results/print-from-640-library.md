@@ -56,6 +56,8 @@ Final print scheme: 640 px original → ESRGAN x4 (0.7 s) → A4 at 310 dpi; for
 
 **Repeats.** single run per card; the A3 two-pass comparison on three cards.
 
+**Result.** A4 lands at 310 dpi after one x4 pass at 0.7 s per card; A3 lands at 219 dpi and needs a second tiled pass.
+
 **Verdict.** A4 at 310 dpi is print-ready after one x4 pass at 0.7 s per card; A3 is not (219 dpi) and needs a second tiled ESRGAN pass, which doubles sharpness on the same output size but costs about a hundred times more time.
 
 **Result type.** Mixed.

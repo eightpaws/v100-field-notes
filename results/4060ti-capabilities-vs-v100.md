@@ -71,6 +71,8 @@ Scripts `caps_bench.py`, `caps_fp8.py`, `train_step_bench.py` live in the PC hom
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** 3B QLoRA training at 398 tok/s on the RTX 4060 Ti; the V100 answers prefill-bound serving with 900 GB/s of HBM bandwidth. One card at a time, same tasks.
+
 **Verdict.** The split is clean and measured: the 4060 Ti is the card that can train QLoRA at 398 tok/s
 (3B) and run bf16 paths, while the V100 is the card that serves inference with 900 GB/s and answers
 prefill-bound requests; routing training to the 4060 Ti and serving to the V100 is the rule these

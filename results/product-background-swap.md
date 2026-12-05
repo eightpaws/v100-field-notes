@@ -67,6 +67,8 @@ Script `/srv/media/projects/depth-bg/bg_depth.py`, results `result_controlnet.js
 
 **Repeats.** three images per pass, two passes, single run each.
 
+**Result.** Product SSIM 0.851 with depth conditioning, contour SSIM 0.701; three images per pass, two passes.
+
 **Verdict.** Backgrounds can be replaced, the product cannot: product SSIM reaches 0.851 with depth conditioning while contour SSIM stays at 0.701, and the eye confirms redrawn petals and centres. Product cards need a manual cutout over a generated background.
 
 **Result type.** Mixed.

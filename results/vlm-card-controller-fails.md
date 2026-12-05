@@ -66,6 +66,8 @@ Scripts: `qa_sheets.py`, `qa_vlm.py`, `qa_vlm_single.py`, `qa_vlm_strict.py`. Lo
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** 24 labelled cards (18 good, 6 defective): the contact sheet found 2 of 6 defects at 40 % rejection precision, single-card mode answered YES for all 24, the strict prompt answered ok for all 10; VRAM peak 7 634 MiB.
+
 **Verdict.** Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller
 it carries no signal - a human or a mechanical check still has to do the deciding.
 
