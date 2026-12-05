@@ -59,6 +59,8 @@ The clip was written and the frames are alive: motion in every transition, even 
 
 **Repeats.** single run per task; six images for the upscale, three for the swap.
 
+**Result.** With `venvs/cu121` (torch 2.3.1+cu121, cuDNN 8.9.2) all three previously failing tasks run. Real-ESRGAN, six promo images: PSNR 33.5 dB against 39.4 dB for LANCZOS, SSIM 0.942 against 0.980, Laplacian sharpness 18.3 against 6.4 (source 12.0), 0.78 s per image, peak VRAM 2 445 MiB. SDXL inpainting: product SSIM 0.838 average, background replaced 76.9 %, 7.8 s per image after a 40.1 s first run. CogVideoX-480p clip (480x320x17) also runs; its timings are in the section below.
+
 **Verdict.** Switching to cuDNN 8 is the fix for fp16 convolutions on sm_70: all three tasks run, 480p video included; 720p still runs out of memory, so on this card the limit is memory, not the build.
 
 **Result type.** Positive.

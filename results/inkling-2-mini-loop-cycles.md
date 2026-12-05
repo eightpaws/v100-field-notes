@@ -3,6 +3,8 @@
 
 Card V100-144, priority P2. The question was not "is it fast" but "does quality grow with `reasoning_effort`" — that is, do three passes through the same weights in the loop core pay off. Answer: on MBPP they do not.
 
+**Result.** 40 MBPP tasks per level, single run, acceptance by running the tests: pass@1 0.500 (none), 0.525 (medium), 0.475 (high); mean time per task 17.1 / 18.3 / 36.7 s; decode 34.1 / 34.1 / 33.8 tok/s; 5, 7 and 8 of 40 answers truncated by the token cap. At 40 tasks and p~0.5 the spread is about +/- 0.15 at 95 %, so the three levels are statistically indistinguishable. The model occupies 15 033 MiB of 16 144 at 8192 context.
+
 **Verdict.** Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs 17.1 s). Decode speed is unchanged at 34 tok/s.
 
 

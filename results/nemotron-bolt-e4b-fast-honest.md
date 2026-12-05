@@ -75,6 +75,8 @@ ssh the GPU guest 'cd /srv/media/ai-cache/downloads/nemotron-bolt && \
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** `llama-bench`, 2 repetitions: pp256 4 281 +/- 1 200 tok/s, tg64 113.1 +/- 0.4 tok/s. Real generation through `llama-cli`: 98.8-100.3 tok/s, prefill 269-449 tok/s. Quality: JSON product card 5 of 5 valid, honesty check passed. SenseNova-Loop-9B does not load at all: its architecture is unknown to both build 129 and master 28148b5.
+
 **Verdict.** Positive with a caveat: the model reaches 113 tok/s and answers honestly on the tested questions, so it qualifies as the fast working model; SenseNova is blocked outright by the engine.
 
 **Result type.** Positive.

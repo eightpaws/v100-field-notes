@@ -90,6 +90,8 @@ Raw output: `/srv/media/projects/raw/runs/V100-76.json`. Fork: `/home/hermes/lla
 
 **Question.** See the card title: the premise is stated in the field notes and was not carried into this export.
 
+**Result.** `llama-bench` with `-ngl 99` on an idle card: pp256 814.3 +/- 11.9 tok/s, tg64 67.44 +/- 0.11 tok/s (2 repetitions). Through `llama-server`: 6.8 GB VRAM for the whole model at 4k context, 52-58 tok/s per response. 5.93 GB on disk, 1.75 bits per weight, all layers on the card - had the ternary kernels fallen back to CPU, decode would be 3-5 tok/s.
+
 **Verdict.** Mixed: the ternary 27B does run here and holds 6.8 GB, but the throughput it reaches decides whether the trade is worth it for the shop - see the measurement above.
 
 **Result type.** Unstated.
