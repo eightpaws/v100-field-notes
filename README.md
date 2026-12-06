@@ -4,8 +4,8 @@ Field notes from one **Tesla V100-SXM2 16 GB** running inside a Proxmox VM (24 v
 Every number below was measured on the card, not copied from a project README. Negative results are
 published on purpose: they are the expensive part of anyone's time.
 
-Closed experiments: **235** — 41 positive, 76 mixed,
-53 negative. Follow-ups queued: **2** — each card names the re-run that closes its caveat, and the results are published here as they land.
+Closed experiments: **238** — 41 positive, 77 mixed,
+55 negative. Follow-ups queued: **2** — each card names the re-run that closes its caveat, and the results are published here as they land.
 
 ## Test rig
 
@@ -258,6 +258,9 @@ Read this before quoting a number.
 | [V100-97](results/V100-97.md) | Batch half-and-half: 20 tasks for both cards | **Mixed.** Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 → 13.38 s, n=3), on 7B it's 1.43x (10.62 → 7.43 s, n=2). Quality… |
 | [V100-98](results/V100-98.md) | Llama.cpp RPC: one model on two cards | **Mixed.** 27.11.2026, llama.cpp b12811 (00d5c142c, ready binaries ubuntu-cuda-12.8), Qwen3-30B-A3B Q4_K_M 17.28 GB (does not fit in 16 GB of one card). Split V100 + 4060 Ti via `--rpc` (`-dev… |
 | [V100-99](results/V100-99.md) | Prompt-expander: LLM writes prompt for photographer | **Positive.** 20 product positions through vikhr-nemo-12b: valid JSON 20/20, all three keys 20/20, English without Cyrillic 20/20, 2.52 s per position on average (first one 16.5 s, cold load), 98-131… |
+| [V100-208](results/V100-208.md) | Per-patch A/B of eight Volta FA commits on llama.cpp | **Negative.** No: the eight volta-fa patches give neither the claimed +34-45 % nor any measurable part of it, and the last two commits cost 1.9 % of decode when the KV cache is quantised. |
+| [V100-212](results/V100-212.md) | DRY sampling on a 14B model: nothing to suppress, 4.5 % slower | **Negative.** No: at temperature 0.9 a 14B instruct model does not loop on these enumerations at all, so DRY has nothing to suppress and only costs 4.5 % of decode. The effect seen in V100-24 stays a… |
+| [V100-245](results/V100-245.md) | Wrong code can be faster than the reference, but not usually | **Mixed.** Mixed: wrong code is faster than the reference in 2 of 4 cases, one of them twice as fast, so a timing gate near 3x would not prove correctness; but the median wrong answer is 1.73x… |
 | [background-swap-three-methods](results/background-swap-three-methods.md) | Background replacement: three methods, the deterministic one won | **Positive.** img2img with depth control at strength 0.45-0.75: mean SSIM 0.825 across five cards, 2.1 s per card, 8 693 MiB peak. Inpainting: 4.1 s per card, 7 823 MiB, background lands at 142 +/- 33… |
 | [code-loop-agentic](results/code-loop-agentic.md) | Agentic repair loop - running the tests at every step still leaves 12B at zero | **Negative.** 0 of 8 tasks fixed with up to four apply-run-read-fix iterations; every patch was syntactically valid and every one wrong. |
 | [code-loop-real-fixes](results/code-loop-real-fixes.md) | Code loop on real fixes - 0 of 18, and why that is the useful result | **Negative.** 18 real `pypa/packaging` commits, one pass each: vikhr-nemo 12B fixed 0 of 10, DeepSeek-Coder-V2-Lite 0 of 8; syntactically valid Python 8 of 10 and 8 of 8; 0 dangerous insertions… |
