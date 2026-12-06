@@ -1,0 +1,315 @@
+{
+ "card": "V100-209",
+ "what": "attention kernel matrix: MHA vs GQA vs MQA, math vs fused",
+ "source": "stand /srv/media/night/v100_209_attn_{2048,8192}.json",
+ "series_2048": [
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 2048,
+   "mode": "auto",
+   "tfs": 25.57,
+   "ms": 1.3,
+   "peak_mib": 32
+  },
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 2048,
+   "mode": "math",
+   "tfs": 4.23,
+   "ms": 8.1,
+   "peak_mib": 1248
+  },
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 2048,
+   "mode": "mem_eff",
+   "tfs": 24.82,
+   "ms": 1.4,
+   "peak_mib": 40
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 2048,
+   "mode": "auto",
+   "tfs": 36.87,
+   "ms": 1.9,
+   "peak_mib": 72
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 2048,
+   "mode": "math",
+   "tfs": 6.62,
+   "ms": 10.4,
+   "peak_mib": 1336
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 2048,
+   "mode": "mem_eff",
+   "tfs": 38.62,
+   "ms": 1.8,
+   "peak_mib": 72
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 2048,
+   "mode": "auto",
+   "error": "The size of tensor a (32) must match the size of tensor b (8) at non-singleton dimension 1"
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 2048,
+   "mode": "math",
+   "error": "The size of tensor a (32) must match the size of tensor b (8) at non-singleton dimension 1"
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 2048,
+   "mode": "mem_eff",
+   "error": "No available kernel. Aborting execution."
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 2048,
+   "mode": "auto",
+   "tfs": 6.9,
+   "ms": 10.0,
+   "peak_mib": 1243
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 2048,
+   "mode": "math",
+   "tfs": 6.9,
+   "ms": 10.0,
+   "peak_mib": 1243
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 2048,
+   "mode": "mem_eff",
+   "error": "No available kernel. Aborting execution."
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 2048,
+   "mode": "auto",
+   "tfs": 26.33,
+   "ms": 0.5,
+   "peak_mib": 21
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 2048,
+   "mode": "math",
+   "tfs": 4.4,
+   "ms": 2.9,
+   "peak_mib": 474
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 2048,
+   "mode": "mem_eff",
+   "tfs": 26.17,
+   "ms": 0.5,
+   "peak_mib": 21
+  }
+ ],
+ "series_8192": [
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 8192,
+   "mode": "auto",
+   "tfs": 30.18,
+   "ms": 18.2,
+   "peak_mib": 128
+  },
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 8192,
+   "mode": "math",
+   "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 15.77 GiB of which 7.03 GiB is free. Including non-PyTorch memory, this process has 8.73 GiB memory in use. Of the allocat"
+  },
+  {
+   "layout": "MHA 32/32 d64",
+   "H": 32,
+   "KV": 32,
+   "D": 64,
+   "seq": 8192,
+   "mode": "mem_eff",
+   "tfs": 32.77,
+   "ms": 16.8,
+   "peak_mib": 136
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 8192,
+   "mode": "auto",
+   "tfs": 38.33,
+   "ms": 28.7,
+   "peak_mib": 264
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 8192,
+   "mode": "math",
+   "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 15.77 GiB of which 6.69 GiB is free. Including non-PyTorch memory, this process has 9.07 GiB memory in use. Of the allocat"
+  },
+  {
+   "layout": "MHA 32/32 d128",
+   "H": 32,
+   "KV": 32,
+   "D": 128,
+   "seq": 8192,
+   "mode": "mem_eff",
+   "tfs": 37.41,
+   "ms": 29.4,
+   "peak_mib": 264
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 8192,
+   "mode": "auto",
+   "error": "The size of tensor a (32) must match the size of tensor b (8) at non-singleton dimension 1"
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 8192,
+   "mode": "math",
+   "error": "The size of tensor a (32) must match the size of tensor b (8) at non-singleton dimension 1"
+  },
+  {
+   "layout": "GQA 32/8  d128",
+   "H": 32,
+   "KV": 8,
+   "D": 128,
+   "seq": 8192,
+   "mode": "mem_eff",
+   "error": "No available kernel. Aborting execution."
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 8192,
+   "mode": "auto",
+   "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 15.77 GiB of which 7.04 GiB is free. Including non-PyTorch memory, this process has 8.72 GiB memory in use. Of the allocat"
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 8192,
+   "mode": "math",
+   "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 15.77 GiB of which 7.04 GiB is free. Including non-PyTorch memory, this process has 8.72 GiB memory in use. Of the allocat"
+  },
+  {
+   "layout": "MQA 32/1  d128",
+   "H": 32,
+   "KV": 1,
+   "D": 128,
+   "seq": 8192,
+   "mode": "mem_eff",
+   "error": "No available kernel. Aborting execution."
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 8192,
+   "mode": "auto",
+   "tfs": 30.67,
+   "ms": 6.7,
+   "peak_mib": 56
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 8192,
+   "mode": "math",
+   "tfs": 3.97,
+   "ms": 52.0,
+   "peak_mib": 7052
+  },
+  {
+   "layout": "MHA 12/12 d64",
+   "H": 12,
+   "KV": 12,
+   "D": 64,
+   "seq": 8192,
+   "mode": "mem_eff",
+   "tfs": 31.38,
+   "ms": 6.6,
+   "peak_mib": 56
+  }
+ ]
+}

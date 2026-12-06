@@ -1,0 +1,226 @@
+{
+ "card": "V100-242",
+ "what": "idempotency of generated clients, 9 scenarios, two models",
+ "source": "stand /root/runs/V100-242/gen242.json; generated files stay there",
+ "removed_strings": 16,
+ "entries": {
+  "card": "V100-242",
+  "engine": "llama.cpp build129 (af5c583)",
+  "runs": [
+   {
+    "model": "qwen25coder7b-q8",
+    "gen_s": 6.0,
+    "lines": 56,
+    "usage": {
+     "completion_tokens": 492,
+     "prompt_tokens": 436,
+     "total_tokens": 928,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "passed": 8,
+    "total": 9,
+    "rows": [
+     {
+      "scenario": "create_order",
+      "ok": true,
+      "note": "id=ord-1",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.03
+     },
+     {
+      "scenario": "key_sent",
+      "ok": true,
+      "note": "[russian text removed: 45 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "key_is_uuid4",
+      "ok": true,
+      "note": "[russian text removed: 13 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "retry_500_no_duplicate",
+      "ok": true,
+      "note": "[russian text removed: 51 chars]",
+      "requests": 2,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 1,
+      "s": 1.01
+     },
+     {
+      "scenario": "retry_429_no_duplicate",
+      "ok": true,
+      "note": "[russian text removed: 31 chars]",
+      "requests": 2,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 1,
+      "s": 0.0
+     },
+     {
+      "scenario": "lost_response_no_duplicate",
+      "ok": true,
+      "note": "[russian text removed: 44 chars]",
+      "requests": 2,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 1,
+      "s": 0.0
+     },
+     {
+      "scenario": "key_unique_per_call",
+      "ok": false,
+      "note": "[russian text removed: 30 chars]",
+      "requests": 2,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 1,
+      "s": 0.0
+     },
+     {
+      "scenario": "body_same_on_retry",
+      "ok": true,
+      "note": "[russian text removed: 12 chars]",
+      "requests": 2,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 1,
+      "s": 1.01
+     },
+     {
+      "scenario": "no_retry_on_422",
+      "ok": true,
+      "note": "[russian text removed: 21 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 0,
+      "dedupe_hits": 0,
+      "s": 0.0
+     }
+    ]
+   },
+   {
+    "model": "qwen25coder14b-q4",
+    "gen_s": 10.7,
+    "lines": 73,
+    "usage": {
+     "completion_tokens": 689,
+     "prompt_tokens": 436,
+     "total_tokens": 1125,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "passed": 5,
+    "total": 9,
+    "rows": [
+     {
+      "scenario": "create_order",
+      "ok": true,
+      "note": "id=ord-1",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.03
+     },
+     {
+      "scenario": "key_sent",
+      "ok": true,
+      "note": "[russian text removed: 45 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "key_is_uuid4",
+      "ok": true,
+      "note": "[russian text removed: 13 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "retry_500_no_duplicate",
+      "ok": false,
+      "note": "[russian text removed: 50 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "retry_429_no_duplicate",
+      "ok": false,
+      "note": "[russian text removed: 31 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "lost_response_no_duplicate",
+      "ok": false,
+      "note": "[russian text removed: 62 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "key_unique_per_call",
+      "ok": true,
+      "note": "[russian text removed: 30 chars]",
+      "requests": 2,
+      "unique_keys": 2,
+      "orders": 2,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "body_same_on_retry",
+      "ok": false,
+      "note": "[russian text removed: 28 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 1,
+      "dedupe_hits": 0,
+      "s": 0.0
+     },
+     {
+      "scenario": "no_retry_on_422",
+      "ok": true,
+      "note": "[russian text removed: 26 chars]",
+      "requests": 1,
+      "unique_keys": 1,
+      "orders": 0,
+      "dedupe_hits": 0,
+      "s": 0.0
+     }
+    ]
+   }
+  ]
+ }
+}

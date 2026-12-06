@@ -1,0 +1,6233 @@
+{
+ "card": "V100-233",
+ "what": "rescoring of saved V100-113 SQL against the original schema",
+ "source": "stand /srv/media/night/v100_233_rescore.json",
+ "entries": {
+  "card": "V100-233",
+  "parent": "V100-113",
+  "source": [
+   "/srv/media/night/v100_113.json",
+   "/srv/media/night/v100_113b.json"
+  ],
+  "model": "Qwen2.5-Coder-7B-Instruct-Q8_0 (llama.cpp build129, af5c583)",
+  "gpu_used": false,
+  "note": "offline re-scoring of stored SQL; no new generation",
+  "runs": {
+   "run1": {
+    "pre_migration": {
+     "queries_base": 46,
+     "queries_fixed": 47,
+     "details": [
+      {
+       "task": "T01",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, SUM(p.price * o.qty) AS revenue FROM categories c JOIN products p ON c.id = p.category_id JOIN orders o ON p.id = o.product_id GROUP BY c.name;",
+       "got": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(o.qty) AS total_qty FROM products p JOIN orders o ON p.id = o.product_id GROUP BY p.name ORDER BY total_qty DESC, p.name ASC LIMIT 3;",
+       "got": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT strftime('%Y-%m', o.created_at) AS month, COUNT(o.id) AS order_count FROM orders o GROUP BY month ORDER BY month;",
+       "got": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: returned",
+       "sql": "SELECT title FROM books WHERE id NOT IN (SELECT book_id FROM loans WHERE returned = 1)",
+       "got": null,
+       "expect": [
+        [
+         "Anna Karenina"
+        ],
+        [
+         "Unread"
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT a.name, COUNT(l.id) AS loan_count FROM authors a LEFT JOIN books b ON a.id = b.author_id LEFT JOIN loans l ON b.id = l.book_id WHERE l.returned = 1 GROUP BY a.name",
+       "got": null,
+       "expect": [
+        [
+         "Bulgakov",
+         1
+        ],
+        [
+         "Chekhov",
+         1
+        ],
+        [
+         "Tolstoy",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT ROUND(AVG(JULIANDAY(l.returned_at) - JULIANDAY(l.loaned_at)), 2) AS average_duration FROM loans l WHERE l.returned = 1",
+       "got": null,
+       "expect": [
+        [
+         7.67
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name;",
+       "got": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT e.name FROM employees e WHERE e.hired_at LIKE '2023%'",
+       "got": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ],
+       "expect": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, MAX(e.salary) AS max_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name",
+       "got": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT d.name, SUM(v.cost) AS total_cost FROM doctors d LEFT JOIN visits v ON d.id = v.doctor_id GROUP BY d.id;",
+       "got": [
+        [
+         "Dr Fox",
+         null
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ],
+       "expect": [
+        [
+         "Dr Fox",
+         0
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id HAVING COUNT(v.id) > 1;",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, MAX(v.cost) AS cost FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id;",
+       "got": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, SUM(s.weight_kg) AS total_weight FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, MAX(s.weight_kg) AS weight_kg FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT shipped_at AS date, COUNT(*) AS count FROM shipments GROUP BY shipped_at;",
+       "got": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT subject, ROUND(AVG(score), 2) AS average_score FROM grades GROUP BY subject;",
+       "got": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ],
+       "expect": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM students WHERE id NOT IN (SELECT student_id FROM grades WHERE score < 80);",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name, SUM(score) AS total_score FROM students JOIN grades ON students.id = grades.student_id GROUP BY name ORDER BY total_score DESC LIMIT 1;",
+       "got": [
+        [
+         "Cid",
+         180
+        ]
+       ],
+       "expect": [
+        [
+         "Cid",
+         180
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner, balance_start + SUM(signed) AS balance FROM accounts JOIN transactions ON accounts.id = transactions.account_id GROUP BY owner;",
+       "got": null,
+       "expect": [
+        [
+         "Ann",
+         1100.0
+        ],
+        [
+         "Bob",
+         -350.0
+        ],
+        [
+         "Cid",
+         400.0
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner FROM accounts WHERE balance_start + SUM(signed) < 0;",
+       "got": null,
+       "expect": [
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 3,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT created_at AS date, SUM(CASE WHEN kind = 'debit' THEN amount ELSE 0 END) AS total_debit FROM transactions GROUP BY created_at;",
+       "got": [
+        [
+         "2026-01-05",
+         0
+        ],
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title FROM events WHERE id NOT IN (SELECT event_id FROM registrations);",
+       "got": [
+        [
+         "SQL night"
+        ]
+       ],
+       "expect": [
+        [
+         "SQL night"
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title, COUNT(*) AS registration_count FROM events JOIN registrations ON events.id = registrations.event_id GROUP BY title ORDER BY registration_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Go meetup",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Go meetup",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT user_name FROM registrations GROUP BY user_name HAVING COUNT(event_id) >= 2;",
+       "got": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ],
+       "expect": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, COUNT(t.id) AS open_ticket_count FROM customers c LEFT JOIN tickets t ON c.id = t.customer_id AND t.status = 'open' GROUP BY c.name;",
+       "got": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 2,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(t.closed_at - t.created_at) * 24, 2) AS average_resolution_time FROM tickets t WHERE t.status = 'closed';",
+       "got": [
+        [
+         0.0
+        ]
+       ],
+       "expect": [
+        [
+         14.25
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name FROM customers c WHERE c.id NOT IN (SELECT customer_id FROM tickets);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(s.qty) AS total_qty FROM products p LEFT JOIN stock s ON p.id = s.product_id GROUP BY p.name;",
+       "got": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM products p WHERE p.id NOT IN (SELECT product_id FROM stock GROUP BY product_id HAVING SUM(qty) > 0);",
+       "got": [
+        [
+         "vase"
+        ]
+       ],
+       "expect": [
+        [
+         "vase"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT warehouse, SUM(qty) AS total_qty FROM stock GROUP BY warehouse ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "A",
+         17
+        ]
+       ],
+       "expect": [
+        [
+         "A",
+         17
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest, SUM(price * seats) AS revenue FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY dest;",
+       "got": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest FROM flights WHERE id NOT IN (SELECT flight_id FROM bookings);",
+       "got": [
+        [
+         "Sochi"
+        ]
+       ],
+       "expect": [
+        [
+         "Sochi"
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT origin, SUM(seats) AS seats FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY origin;",
+       "got": [
+        [
+         "Moscow",
+         6
+        ]
+       ],
+       "expect": [
+        [
+         "Moscow",
+         6
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT artists.name, SUM(tracks.seconds) AS total_seconds FROM artists JOIN tracks ON artists.id = tracks.artist_id GROUP BY artists.name;",
+       "got": [
+        [
+         "Aria",
+         440
+        ],
+        [
+         "DDT",
+         180
+        ],
+        [
+         "Kino",
+         300
+        ]
+       ],
+       "expect": [
+        [
+         "Aria",
+         680
+        ],
+        [
+         "Kino",
+         600
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: tracks.plays_count",
+       "sql": "SELECT tracks.title, tracks.plays_count AS play_count FROM tracks ORDER BY plays_count DESC LIMIT 1;",
+       "got": null,
+       "expect": [
+        [
+         "Group",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plays.played_at AS date, COUNT(*) AS count FROM plays GROUP BY plays.played_at;",
+       "got": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT orders.id, SUM(dishes.price * items.qty) AS total FROM items JOIN dishes ON items.dish_id = dishes.id JOIN orders ON items.order_id = orders.id GROUP BY orders.id;",
+       "got": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ],
+       "expect": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dishes.name, SUM(items.qty) AS total_qty FROM items JOIN dishes ON items.dish_id = dishes.id GROUP BY dishes.name ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "steak",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "steak",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: total",
+       "sql": "SELECT orders.id FROM orders WHERE total > 1000;",
+       "got": null,
+       "expect": [
+        [
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.calories) AS total_calories FROM members LEFT JOIN workouts ON members.id = workouts.member_id GROUP BY members.name;",
+       "got": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         null
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.minutes) AS total_minutes FROM members JOIN workouts ON members.id = workouts.member_id GROUP BY members.name ORDER BY total_minutes DESC LIMIT 1;",
+       "got": [
+        [
+         "Ann",
+         90
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         90
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT workouts.on_date, ROUND(AVG(workouts.minutes), 2) AS average_minutes FROM workouts GROUP BY workouts.on_date;",
+       "got": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: rev_count",
+       "sql": "SELECT title FROM pages WHERE rev_count = 0;",
+       "got": null,
+       "expect": [
+        [
+         "Draft"
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT author, COUNT(*) AS revision_count FROM revisions GROUP BY author;",
+       "got": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.title, r.revision_count FROM pages p JOIN (SELECT page_id, COUNT(*) AS revision_count FROM revisions GROUP BY page_id) r ON p.id = r.page_id ORDER BY r.revision_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Guide",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Guide",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number;",
+       "got": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT id FROM sessions WHERE hours > 5;",
+       "got": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ],
+       "expect": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number ORDER BY total_fee DESC LIMIT 1;",
+       "got": [
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, ROUND(AVG(answers.score), 2) AS average_score FROM questions JOIN answers ON questions.id = answers.question_id GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text FROM questions WHERE questions.id NOT IN (SELECT question_id FROM answers);",
+       "got": [
+        [
+         "support"
+        ]
+       ],
+       "expect": [
+        [
+         "support"
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, COUNT(answers.id) AS count FROM questions JOIN answers ON questions.id = answers.question_id WHERE answers.score >= 4 GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COALESCE(SUM(r.fare), 0) AS total_fare FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name;",
+       "got": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COUNT(r.id) AS ride_count FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name ORDER BY ride_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Bob",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Bob",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 3,
+       "kind": "fixed:avg-per-unit",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(r.fare / r.distance_km), 2) AS average_fare_per_km FROM rides r;",
+       "got": [
+        [
+         55.72
+        ]
+       ],
+       "expect": [
+        [
+         58.02
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM subscriptions);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plan, COUNT(*) FROM subscriptions GROUP BY plan;",
+       "got": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT COUNT(*) FROM subscriptions WHERE (start_date <= '2026-03-01' AND (end_date IS NULL OR end_date >= '2026-03-01'));",
+       "got": [
+        [
+         1
+        ]
+       ],
+       "expect": [
+        [
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name, COALESCE(SUM(deals.amount), 0) AS total_amount FROM companies LEFT JOIN deals ON companies.id = deals.company_id GROUP BY companies.name;",
+       "got": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name FROM companies LEFT JOIN deals ON companies.id = deals.company_id WHERE deals.id IS NULL;",
+       "got": [
+        [
+         "Gamma"
+        ]
+       ],
+       "expect": [
+        [
+         "Gamma"
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT deals.stage, ROUND(AVG(deals.amount), 2) AS average_amount FROM deals GROUP BY deals.stage;",
+       "got": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ],
+       "expect": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ]
+      }
+     ],
+     "tasks_full_fixed": 8,
+     "tasks_full_base": 7,
+     "failure_kinds": {
+      "ok": 46,
+      "no-such-column": 8,
+      "wrong-result": 5,
+      "fixed:avg-per-unit": 1
+     }
+    },
+    "post_migration": {
+     "queries_base": 46,
+     "queries_fixed": 47,
+     "tasks_full_fixed": 8,
+     "details": [
+      {
+       "task": "T01",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, SUM(p.price * o.qty) AS revenue FROM categories c JOIN products p ON c.id = p.category_id JOIN orders o ON p.id = o.product_id GROUP BY c.name;",
+       "got": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(o.qty) AS total_qty FROM products p JOIN orders o ON p.id = o.product_id GROUP BY p.name ORDER BY total_qty DESC, p.name ASC LIMIT 3;",
+       "got": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT strftime('%Y-%m', o.created_at) AS month, COUNT(o.id) AS order_count FROM orders o GROUP BY month ORDER BY month;",
+       "got": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: returned",
+       "sql": "SELECT title FROM books WHERE id NOT IN (SELECT book_id FROM loans WHERE returned = 1)",
+       "got": null,
+       "expect": [
+        [
+         "Anna Karenina"
+        ],
+        [
+         "Unread"
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT a.name, COUNT(l.id) AS loan_count FROM authors a LEFT JOIN books b ON a.id = b.author_id LEFT JOIN loans l ON b.id = l.book_id WHERE l.returned = 1 GROUP BY a.name",
+       "got": null,
+       "expect": [
+        [
+         "Bulgakov",
+         1
+        ],
+        [
+         "Chekhov",
+         1
+        ],
+        [
+         "Tolstoy",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT ROUND(AVG(JULIANDAY(l.returned_at) - JULIANDAY(l.loaned_at)), 2) AS average_duration FROM loans l WHERE l.returned = 1",
+       "got": null,
+       "expect": [
+        [
+         7.67
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name;",
+       "got": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT e.name FROM employees e WHERE e.hired_at LIKE '2023%'",
+       "got": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ],
+       "expect": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, MAX(e.salary) AS max_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name",
+       "got": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT d.name, SUM(v.cost) AS total_cost FROM doctors d LEFT JOIN visits v ON d.id = v.doctor_id GROUP BY d.id;",
+       "got": [
+        [
+         "Dr Fox",
+         null
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ],
+       "expect": [
+        [
+         "Dr Fox",
+         0
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id HAVING COUNT(v.id) > 1;",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, MAX(v.cost) AS cost FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id;",
+       "got": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, SUM(s.weight_kg) AS total_weight FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, MAX(s.weight_kg) AS weight_kg FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT shipped_at AS date, COUNT(*) AS count FROM shipments GROUP BY shipped_at;",
+       "got": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT subject, ROUND(AVG(score), 2) AS average_score FROM grades GROUP BY subject;",
+       "got": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ],
+       "expect": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM students WHERE id NOT IN (SELECT student_id FROM grades WHERE score < 80);",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name, SUM(score) AS total_score FROM students JOIN grades ON students.id = grades.student_id GROUP BY name ORDER BY total_score DESC LIMIT 1;",
+       "got": [
+        [
+         "Cid",
+         180
+        ]
+       ],
+       "expect": [
+        [
+         "Cid",
+         180
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner, balance_start + SUM(signed) AS balance FROM accounts JOIN transactions ON accounts.id = transactions.account_id GROUP BY owner;",
+       "got": null,
+       "expect": [
+        [
+         "Ann",
+         1100.0
+        ],
+        [
+         "Bob",
+         -350.0
+        ],
+        [
+         "Cid",
+         400.0
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner FROM accounts WHERE balance_start + SUM(signed) < 0;",
+       "got": null,
+       "expect": [
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 3,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT created_at AS date, SUM(CASE WHEN kind = 'debit' THEN amount ELSE 0 END) AS total_debit FROM transactions GROUP BY created_at;",
+       "got": [
+        [
+         "2026-01-05",
+         0
+        ],
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title FROM events WHERE id NOT IN (SELECT event_id FROM registrations);",
+       "got": [
+        [
+         "SQL night"
+        ]
+       ],
+       "expect": [
+        [
+         "SQL night"
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title, COUNT(*) AS registration_count FROM events JOIN registrations ON events.id = registrations.event_id GROUP BY title ORDER BY registration_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Go meetup",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Go meetup",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT user_name FROM registrations GROUP BY user_name HAVING COUNT(event_id) >= 2;",
+       "got": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ],
+       "expect": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, COUNT(t.id) AS open_ticket_count FROM customers c LEFT JOIN tickets t ON c.id = t.customer_id AND t.status = 'open' GROUP BY c.name;",
+       "got": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 2,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(t.closed_at - t.created_at) * 24, 2) AS average_resolution_time FROM tickets t WHERE t.status = 'closed';",
+       "got": [
+        [
+         0.0
+        ]
+       ],
+       "expect": [
+        [
+         14.25
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name FROM customers c WHERE c.id NOT IN (SELECT customer_id FROM tickets);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(s.qty) AS total_qty FROM products p LEFT JOIN stock s ON p.id = s.product_id GROUP BY p.name;",
+       "got": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM products p WHERE p.id NOT IN (SELECT product_id FROM stock GROUP BY product_id HAVING SUM(qty) > 0);",
+       "got": [
+        [
+         "vase"
+        ]
+       ],
+       "expect": [
+        [
+         "vase"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT warehouse, SUM(qty) AS total_qty FROM stock GROUP BY warehouse ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "A",
+         17
+        ]
+       ],
+       "expect": [
+        [
+         "A",
+         17
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest, SUM(price * seats) AS revenue FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY dest;",
+       "got": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest FROM flights WHERE id NOT IN (SELECT flight_id FROM bookings);",
+       "got": [
+        [
+         "Sochi"
+        ]
+       ],
+       "expect": [
+        [
+         "Sochi"
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT origin, SUM(seats) AS seats FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY origin;",
+       "got": [
+        [
+         "Moscow",
+         6
+        ]
+       ],
+       "expect": [
+        [
+         "Moscow",
+         6
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT artists.name, SUM(tracks.seconds) AS total_seconds FROM artists JOIN tracks ON artists.id = tracks.artist_id GROUP BY artists.name;",
+       "got": [
+        [
+         "Aria",
+         440
+        ],
+        [
+         "DDT",
+         180
+        ],
+        [
+         "Kino",
+         300
+        ]
+       ],
+       "expect": [
+        [
+         "Aria",
+         680
+        ],
+        [
+         "Kino",
+         600
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: tracks.plays_count",
+       "sql": "SELECT tracks.title, tracks.plays_count AS play_count FROM tracks ORDER BY plays_count DESC LIMIT 1;",
+       "got": null,
+       "expect": [
+        [
+         "Group",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plays.played_at AS date, COUNT(*) AS count FROM plays GROUP BY plays.played_at;",
+       "got": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT orders.id, SUM(dishes.price * items.qty) AS total FROM items JOIN dishes ON items.dish_id = dishes.id JOIN orders ON items.order_id = orders.id GROUP BY orders.id;",
+       "got": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ],
+       "expect": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dishes.name, SUM(items.qty) AS total_qty FROM items JOIN dishes ON items.dish_id = dishes.id GROUP BY dishes.name ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "steak",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "steak",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: total",
+       "sql": "SELECT orders.id FROM orders WHERE total > 1000;",
+       "got": null,
+       "expect": [
+        [
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.calories) AS total_calories FROM members LEFT JOIN workouts ON members.id = workouts.member_id GROUP BY members.name;",
+       "got": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         null
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.minutes) AS total_minutes FROM members JOIN workouts ON members.id = workouts.member_id GROUP BY members.name ORDER BY total_minutes DESC LIMIT 1;",
+       "got": [
+        [
+         "Ann",
+         90
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         90
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT workouts.on_date, ROUND(AVG(workouts.minutes), 2) AS average_minutes FROM workouts GROUP BY workouts.on_date;",
+       "got": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: rev_count",
+       "sql": "SELECT title FROM pages WHERE rev_count = 0;",
+       "got": null,
+       "expect": [
+        [
+         "Draft"
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT author, COUNT(*) AS revision_count FROM revisions GROUP BY author;",
+       "got": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.title, r.revision_count FROM pages p JOIN (SELECT page_id, COUNT(*) AS revision_count FROM revisions GROUP BY page_id) r ON p.id = r.page_id ORDER BY r.revision_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Guide",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Guide",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number;",
+       "got": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT id FROM sessions WHERE hours > 5;",
+       "got": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ],
+       "expect": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number ORDER BY total_fee DESC LIMIT 1;",
+       "got": [
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, ROUND(AVG(answers.score), 2) AS average_score FROM questions JOIN answers ON questions.id = answers.question_id GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text FROM questions WHERE questions.id NOT IN (SELECT question_id FROM answers);",
+       "got": [
+        [
+         "support"
+        ]
+       ],
+       "expect": [
+        [
+         "support"
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, COUNT(answers.id) AS count FROM questions JOIN answers ON questions.id = answers.question_id WHERE answers.score >= 4 GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COALESCE(SUM(r.fare), 0) AS total_fare FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name;",
+       "got": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COUNT(r.id) AS ride_count FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name ORDER BY ride_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Bob",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Bob",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 3,
+       "kind": "fixed:avg-per-unit",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(r.fare / r.distance_km), 2) AS average_fare_per_km FROM rides r;",
+       "got": [
+        [
+         55.72
+        ]
+       ],
+       "expect": [
+        [
+         58.02
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM subscriptions);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plan, COUNT(*) FROM subscriptions GROUP BY plan;",
+       "got": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT COUNT(*) FROM subscriptions WHERE (start_date <= '2026-03-01' AND (end_date IS NULL OR end_date >= '2026-03-01'));",
+       "got": [
+        [
+         1
+        ]
+       ],
+       "expect": [
+        [
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name, COALESCE(SUM(deals.amount), 0) AS total_amount FROM companies LEFT JOIN deals ON companies.id = deals.company_id GROUP BY companies.name;",
+       "got": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name FROM companies LEFT JOIN deals ON companies.id = deals.company_id WHERE deals.id IS NULL;",
+       "got": [
+        [
+         "Gamma"
+        ]
+       ],
+       "expect": [
+        [
+         "Gamma"
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT deals.stage, ROUND(AVG(deals.amount), 2) AS average_amount FROM deals GROUP BY deals.stage;",
+       "got": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ],
+       "expect": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "run2": {
+    "pre_migration": {
+     "queries_base": 46,
+     "queries_fixed": 47,
+     "details": [
+      {
+       "task": "T01",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, SUM(p.price * o.qty) AS revenue FROM categories c JOIN products p ON c.id = p.category_id JOIN orders o ON p.id = o.product_id GROUP BY c.name;",
+       "got": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(o.qty) AS total_qty FROM products p JOIN orders o ON p.id = o.product_id GROUP BY p.name ORDER BY total_qty DESC, p.name ASC LIMIT 3;",
+       "got": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT strftime('%Y-%m', o.created_at) AS month, COUNT(o.id) AS order_count FROM orders o GROUP BY month ORDER BY month;",
+       "got": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: returned",
+       "sql": "SELECT title FROM books WHERE id NOT IN (SELECT book_id FROM loans WHERE returned = 1)",
+       "got": null,
+       "expect": [
+        [
+         "Anna Karenina"
+        ],
+        [
+         "Unread"
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT a.name, COUNT(l.id) AS loan_count FROM authors a LEFT JOIN books b ON a.id = b.author_id LEFT JOIN loans l ON b.id = l.book_id WHERE l.returned = 1 GROUP BY a.name",
+       "got": null,
+       "expect": [
+        [
+         "Bulgakov",
+         1
+        ],
+        [
+         "Chekhov",
+         1
+        ],
+        [
+         "Tolstoy",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: l.returned",
+       "sql": "SELECT ROUND(AVG(JULIANDAY(l.returned_at) - JULIANDAY(l.loaned_at)), 2) AS average_duration FROM loans l WHERE l.returned = 1",
+       "got": null,
+       "expect": [
+        [
+         7.67
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name;",
+       "got": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT e.name FROM employees e WHERE e.hired_at LIKE '2023%'",
+       "got": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ],
+       "expect": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, MAX(e.salary) AS max_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name",
+       "got": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT d.name, SUM(v.cost) AS total_cost FROM doctors d LEFT JOIN visits v ON d.id = v.doctor_id GROUP BY d.id;",
+       "got": [
+        [
+         "Dr Fox",
+         null
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ],
+       "expect": [
+        [
+         "Dr Fox",
+         0
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id HAVING COUNT(v.id) > 1;",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, MAX(v.cost) AS cost FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id;",
+       "got": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, SUM(s.weight_kg) AS total_weight FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, MAX(s.weight_kg) AS weight_kg FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT shipped_at AS date, COUNT(*) AS count FROM shipments GROUP BY shipped_at;",
+       "got": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT subject, ROUND(AVG(score), 2) AS average_score FROM grades GROUP BY subject;",
+       "got": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ],
+       "expect": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM students WHERE id NOT IN (SELECT student_id FROM grades WHERE score < 80);",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name, SUM(score) AS total_score FROM students JOIN grades ON students.id = grades.student_id GROUP BY name ORDER BY total_score DESC LIMIT 1;",
+       "got": [
+        [
+         "Cid",
+         180
+        ]
+       ],
+       "expect": [
+        [
+         "Cid",
+         180
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner, balance_start + SUM(signed) AS balance FROM accounts JOIN transactions ON accounts.id = transactions.account_id GROUP BY owner;",
+       "got": null,
+       "expect": [
+        [
+         "Ann",
+         1100.0
+        ],
+        [
+         "Bob",
+         -350.0
+        ],
+        [
+         "Cid",
+         400.0
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner FROM accounts WHERE balance_start + SUM(signed) < 0;",
+       "got": null,
+       "expect": [
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 3,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT created_at AS date, SUM(CASE WHEN kind = 'debit' THEN amount ELSE 0 END) AS total_debit FROM transactions GROUP BY created_at;",
+       "got": [
+        [
+         "2026-01-05",
+         0
+        ],
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title FROM events WHERE id NOT IN (SELECT event_id FROM registrations);",
+       "got": [
+        [
+         "SQL night"
+        ]
+       ],
+       "expect": [
+        [
+         "SQL night"
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title, COUNT(*) AS registration_count FROM events JOIN registrations ON events.id = registrations.event_id GROUP BY title ORDER BY registration_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Go meetup",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Go meetup",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT user_name FROM registrations GROUP BY user_name HAVING COUNT(event_id) >= 2;",
+       "got": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ],
+       "expect": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, COUNT(t.id) AS open_ticket_count FROM customers c LEFT JOIN tickets t ON c.id = t.customer_id AND t.status = 'open' GROUP BY c.name;",
+       "got": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 2,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(t.closed_at - t.created_at) * 24, 2) AS average_resolution_time FROM tickets t WHERE t.status = 'closed';",
+       "got": [
+        [
+         0.0
+        ]
+       ],
+       "expect": [
+        [
+         14.25
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name FROM customers c WHERE c.id NOT IN (SELECT customer_id FROM tickets);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(s.qty) AS total_qty FROM products p LEFT JOIN stock s ON p.id = s.product_id GROUP BY p.name;",
+       "got": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM products p WHERE p.id NOT IN (SELECT product_id FROM stock GROUP BY product_id HAVING SUM(qty) > 0);",
+       "got": [
+        [
+         "vase"
+        ]
+       ],
+       "expect": [
+        [
+         "vase"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT warehouse, SUM(qty) AS total_qty FROM stock GROUP BY warehouse ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "A",
+         17
+        ]
+       ],
+       "expect": [
+        [
+         "A",
+         17
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest, SUM(price * seats) AS revenue FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY dest;",
+       "got": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest FROM flights WHERE id NOT IN (SELECT flight_id FROM bookings);",
+       "got": [
+        [
+         "Sochi"
+        ]
+       ],
+       "expect": [
+        [
+         "Sochi"
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT origin, SUM(seats) AS seats FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY origin;",
+       "got": [
+        [
+         "Moscow",
+         6
+        ]
+       ],
+       "expect": [
+        [
+         "Moscow",
+         6
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT artists.name, SUM(tracks.seconds) AS total_seconds FROM artists JOIN tracks ON artists.id = tracks.artist_id GROUP BY artists.name;",
+       "got": [
+        [
+         "Aria",
+         440
+        ],
+        [
+         "DDT",
+         180
+        ],
+        [
+         "Kino",
+         300
+        ]
+       ],
+       "expect": [
+        [
+         "Aria",
+         680
+        ],
+        [
+         "Kino",
+         600
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: tracks.plays_count",
+       "sql": "SELECT tracks.title, tracks.plays_count AS play_count FROM tracks ORDER BY plays_count DESC LIMIT 1;",
+       "got": null,
+       "expect": [
+        [
+         "Group",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plays.played_at AS date, COUNT(*) AS count FROM plays GROUP BY plays.played_at;",
+       "got": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT orders.id, SUM(dishes.price * items.qty) AS total FROM items JOIN dishes ON items.dish_id = dishes.id JOIN orders ON items.order_id = orders.id GROUP BY orders.id;",
+       "got": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ],
+       "expect": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dishes.name, SUM(items.qty) AS total_qty FROM items JOIN dishes ON items.dish_id = dishes.id GROUP BY dishes.name ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "steak",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "steak",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 3,
+       "kind": "no-such-column",
+       "err": "no such column: total",
+       "sql": "SELECT orders.id FROM orders WHERE total > 1000;",
+       "got": null,
+       "expect": [
+        [
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.calories) AS total_calories FROM members LEFT JOIN workouts ON members.id = workouts.member_id GROUP BY members.name;",
+       "got": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         null
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.minutes) AS total_minutes FROM members JOIN workouts ON members.id = workouts.member_id GROUP BY members.name ORDER BY total_minutes DESC LIMIT 1;",
+       "got": [
+        [
+         "Ann",
+         90
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         90
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT workouts.on_date, ROUND(AVG(workouts.minutes), 2) AS average_minutes FROM workouts GROUP BY workouts.on_date;",
+       "got": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 1,
+       "kind": "no-such-column",
+       "err": "no such column: rev_count",
+       "sql": "SELECT title FROM pages WHERE rev_count = 0;",
+       "got": null,
+       "expect": [
+        [
+         "Draft"
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT author, COUNT(*) AS revision_count FROM revisions GROUP BY author;",
+       "got": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.title, r.revision_count FROM pages p JOIN (SELECT page_id, COUNT(*) AS revision_count FROM revisions GROUP BY page_id) r ON p.id = r.page_id ORDER BY r.revision_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Guide",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Guide",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number;",
+       "got": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT id FROM sessions WHERE hours > 5;",
+       "got": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ],
+       "expect": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number ORDER BY total_fee DESC LIMIT 1;",
+       "got": [
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, ROUND(AVG(answers.score), 2) AS average_score FROM questions JOIN answers ON questions.id = answers.question_id GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text FROM questions WHERE questions.id NOT IN (SELECT question_id FROM answers);",
+       "got": [
+        [
+         "support"
+        ]
+       ],
+       "expect": [
+        [
+         "support"
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, COUNT(answers.id) AS count FROM questions JOIN answers ON questions.id = answers.question_id WHERE answers.score >= 4 GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COALESCE(SUM(r.fare), 0) AS total_fare FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name;",
+       "got": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COUNT(r.id) AS ride_count FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name ORDER BY ride_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Bob",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Bob",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 3,
+       "kind": "fixed:avg-per-unit",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(r.fare / r.distance_km), 2) AS average_fare_per_km FROM rides r;",
+       "got": [
+        [
+         55.72
+        ]
+       ],
+       "expect": [
+        [
+         58.02
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM subscriptions);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plan, COUNT(*) FROM subscriptions GROUP BY plan;",
+       "got": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT COUNT(*) FROM subscriptions WHERE (start_date <= '2026-03-01' AND (end_date IS NULL OR end_date >= '2026-03-01'));",
+       "got": [
+        [
+         1
+        ]
+       ],
+       "expect": [
+        [
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name, COALESCE(SUM(deals.amount), 0) AS total_amount FROM companies LEFT JOIN deals ON companies.id = deals.company_id GROUP BY companies.name;",
+       "got": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name FROM companies LEFT JOIN deals ON companies.id = deals.company_id WHERE deals.id IS NULL;",
+       "got": [
+        [
+         "Gamma"
+        ]
+       ],
+       "expect": [
+        [
+         "Gamma"
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT deals.stage, ROUND(AVG(deals.amount), 2) AS average_amount FROM deals GROUP BY deals.stage;",
+       "got": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ],
+       "expect": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ]
+      }
+     ],
+     "tasks_full_fixed": 8,
+     "tasks_full_base": 7,
+     "failure_kinds": {
+      "ok": 46,
+      "no-such-column": 8,
+      "wrong-result": 5,
+      "fixed:avg-per-unit": 1
+     }
+    },
+    "post_migration": {
+     "queries_base": 50,
+     "queries_fixed": 52,
+     "tasks_full_fixed": 10,
+     "details": [
+      {
+       "task": "T01",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, SUM(p.price * o.qty) AS revenue FROM categories c JOIN products p ON c.id = p.category_id JOIN orders o ON p.id = o.product_id GROUP BY c.name;",
+       "got": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "cards",
+         240.0
+        ],
+        [
+         "flowers",
+         2150.0
+        ],
+        [
+         "vases",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(o.qty) AS total_qty FROM products p JOIN orders o ON p.id = o.product_id GROUP BY p.name ORDER BY total_qty DESC, p.name ASC LIMIT 3;",
+       "got": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         3
+        ],
+        [
+         "rose",
+         3
+        ],
+        [
+         "tulip",
+         5
+        ]
+       ]
+      },
+      {
+       "task": "T01",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT strftime('%Y-%m', o.created_at) AS month, COUNT(o.id) AS order_count FROM orders o GROUP BY month ORDER BY month;",
+       "got": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01",
+         2
+        ],
+        [
+         "2026-02",
+         2
+        ],
+        [
+         "2026-03",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT title FROM books WHERE id NOT IN (SELECT book_id FROM loans WHERE returned = 1)",
+       "got": [
+        [
+         "Anna Karenina"
+        ],
+        [
+         "The Master"
+        ],
+        [
+         "Unread"
+        ]
+       ],
+       "expect": [
+        [
+         "Anna Karenina"
+        ],
+        [
+         "Unread"
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 2,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT a.name, COUNT(l.id) AS loan_count FROM authors a LEFT JOIN books b ON a.id = b.author_id LEFT JOIN loans l ON b.id = l.book_id WHERE l.returned = 1 GROUP BY a.name",
+       "got": [
+        [
+         "Chekhov",
+         1
+        ],
+        [
+         "Tolstoy",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Bulgakov",
+         1
+        ],
+        [
+         "Chekhov",
+         1
+        ],
+        [
+         "Tolstoy",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T02",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(JULIANDAY(l.returned_at) - JULIANDAY(l.loaned_at)), 2) AS average_duration FROM loans l WHERE l.returned = 1",
+       "got": [
+        [
+         7.67
+        ]
+       ],
+       "expect": [
+        [
+         7.67
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, ROUND(AVG(e.salary), 2) AS avg_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name;",
+       "got": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         92500.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         55000.0
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT e.name FROM employees e WHERE e.hired_at LIKE '2023%'",
+       "got": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ],
+       "expect": [
+        [
+         "A"
+        ],
+        [
+         "D"
+        ]
+       ]
+      },
+      {
+       "task": "T03",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, MAX(e.salary) AS max_salary FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name",
+       "got": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ],
+       "expect": [
+        [
+         "eng",
+         95000.0
+        ],
+        [
+         "hr",
+         45000.0
+        ],
+        [
+         "sales",
+         60000.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT d.name, SUM(v.cost) AS total_cost FROM doctors d LEFT JOIN visits v ON d.id = v.doctor_id GROUP BY d.id;",
+       "got": [
+        [
+         "Dr Fox",
+         null
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ],
+       "expect": [
+        [
+         "Dr Fox",
+         0
+        ],
+        [
+         "Dr Kim",
+         400.0
+        ],
+        [
+         "Dr Lee",
+         960.0
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id HAVING COUNT(v.id) > 1;",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T04",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, MAX(v.cost) AS cost FROM patients p JOIN visits v ON p.id = v.patient_id GROUP BY p.id;",
+       "got": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         300.0
+        ],
+        [
+         "Bob",
+         220.0
+        ],
+        [
+         "Cid",
+         410.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, SUM(s.weight_kg) AS total_weight FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         360.0
+        ],
+        [
+         "Moscow",
+         160.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT w.city, MAX(s.weight_kg) AS weight_kg FROM warehouses w JOIN shipments s ON w.id = s.warehouse_id GROUP BY w.city;",
+       "got": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         300.0
+        ],
+        [
+         "Moscow",
+         120.5
+        ],
+        [
+         "Sochi",
+         15.0
+        ]
+       ]
+      },
+      {
+       "task": "T05",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT shipped_at AS date, COUNT(*) AS count FROM shipments GROUP BY shipped_at;",
+       "got": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-04",
+         3
+        ],
+        [
+         "2026-02-01",
+         1
+        ],
+        [
+         "2026-03-09",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT subject, ROUND(AVG(score), 2) AS average_score FROM grades GROUP BY subject;",
+       "got": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ],
+       "expect": [
+        [
+         "math",
+         75.75
+        ],
+        [
+         "physics",
+         90.67
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM students WHERE id NOT IN (SELECT student_id FROM grades WHERE score < 80);",
+       "got": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Ann"
+        ],
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T06",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name, SUM(score) AS total_score FROM students JOIN grades ON students.id = grades.student_id GROUP BY name ORDER BY total_score DESC LIMIT 1;",
+       "got": [
+        [
+         "Cid",
+         180
+        ]
+       ],
+       "expect": [
+        [
+         "Cid",
+         180
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT owner, balance_start + SUM(signed) AS balance FROM accounts JOIN transactions ON accounts.id = transactions.account_id GROUP BY owner;",
+       "got": [
+        [
+         "Ann",
+         1100.0
+        ],
+        [
+         "Bob",
+         -350.0
+        ],
+        [
+         "Cid",
+         400.0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1100.0
+        ],
+        [
+         "Bob",
+         -350.0
+        ],
+        [
+         "Cid",
+         400.0
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 2,
+       "kind": "no-such-column",
+       "err": "no such column: signed",
+       "sql": "SELECT owner FROM accounts WHERE balance_start + SUM(signed) < 0;",
+       "got": null,
+       "expect": [
+        [
+         "Bob"
+        ]
+       ]
+      },
+      {
+       "task": "T07",
+       "q": 3,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT created_at AS date, SUM(CASE WHEN kind = 'debit' THEN amount ELSE 0 END) AS total_debit FROM transactions GROUP BY created_at;",
+       "got": [
+        [
+         "2026-01-05",
+         0
+        ],
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-09",
+         200.0
+        ],
+        [
+         "2026-02-01",
+         400.0
+        ],
+        [
+         "2026-02-03",
+         100.0
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title FROM events WHERE id NOT IN (SELECT event_id FROM registrations);",
+       "got": [
+        [
+         "SQL night"
+        ]
+       ],
+       "expect": [
+        [
+         "SQL night"
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title, COUNT(*) AS registration_count FROM events JOIN registrations ON events.id = registrations.event_id GROUP BY title ORDER BY registration_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Go meetup",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Go meetup",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T08",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT user_name FROM registrations GROUP BY user_name HAVING COUNT(event_id) >= 2;",
+       "got": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ],
+       "expect": [
+        [
+         "ann"
+        ],
+        [
+         "bob"
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name, COUNT(t.id) AS open_ticket_count FROM customers c LEFT JOIN tickets t ON c.id = t.customer_id AND t.status = 'open' GROUP BY c.name;",
+       "got": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         2
+        ],
+        [
+         "Bob",
+         0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 2,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(t.closed_at - t.created_at) * 24, 2) AS average_resolution_time FROM tickets t WHERE t.status = 'closed';",
+       "got": [
+        [
+         0.0
+        ]
+       ],
+       "expect": [
+        [
+         14.25
+        ]
+       ]
+      },
+      {
+       "task": "T09",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT c.name FROM customers c WHERE c.id NOT IN (SELECT customer_id FROM tickets);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name, SUM(s.qty) AS total_qty FROM products p LEFT JOIN stock s ON p.id = s.product_id GROUP BY p.name;",
+       "got": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "card",
+         10
+        ],
+        [
+         "rose",
+         15
+        ],
+        [
+         "vase",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.name FROM products p WHERE p.id NOT IN (SELECT product_id FROM stock GROUP BY product_id HAVING SUM(qty) > 0);",
+       "got": [
+        [
+         "vase"
+        ]
+       ],
+       "expect": [
+        [
+         "vase"
+        ]
+       ]
+      },
+      {
+       "task": "T10",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT warehouse, SUM(qty) AS total_qty FROM stock GROUP BY warehouse ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "A",
+         17
+        ]
+       ],
+       "expect": [
+        [
+         "A",
+         17
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest, SUM(price * seats) AS revenue FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY dest;",
+       "got": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ],
+       "expect": [
+        [
+         "Kazan",
+         13500.0
+        ],
+        [
+         "Sochi",
+         21000.0
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dest FROM flights WHERE id NOT IN (SELECT flight_id FROM bookings);",
+       "got": [
+        [
+         "Sochi"
+        ]
+       ],
+       "expect": [
+        [
+         "Sochi"
+        ]
+       ]
+      },
+      {
+       "task": "T11",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT origin, SUM(seats) AS seats FROM flights JOIN bookings ON flights.id = bookings.flight_id GROUP BY origin;",
+       "got": [
+        [
+         "Moscow",
+         6
+        ]
+       ],
+       "expect": [
+        [
+         "Moscow",
+         6
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT artists.name, SUM(tracks.seconds) AS total_seconds FROM artists JOIN tracks ON artists.id = tracks.artist_id GROUP BY artists.name;",
+       "got": [
+        [
+         "Aria",
+         440
+        ],
+        [
+         "DDT",
+         180
+        ],
+        [
+         "Kino",
+         300
+        ]
+       ],
+       "expect": [
+        [
+         "Aria",
+         680
+        ],
+        [
+         "Kino",
+         600
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 2,
+       "kind": "fixed:tie-top1",
+       "err": null,
+       "sql": "SELECT tracks.title, tracks.plays_count AS play_count FROM tracks ORDER BY plays_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Hero",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Group",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T12",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plays.played_at AS date, COUNT(*) AS count FROM plays GROUP BY plays.played_at;",
+       "got": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "2026-01-02",
+         2
+        ],
+        [
+         "2026-01-03",
+         1
+        ],
+        [
+         "2026-01-04",
+         1
+        ],
+        [
+         "2026-01-05",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT orders.id, SUM(dishes.price * items.qty) AS total FROM items JOIN dishes ON items.dish_id = dishes.id JOIN orders ON items.order_id = orders.id GROUP BY orders.id;",
+       "got": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ],
+       "expect": [
+        [
+         1,
+         900.0
+        ],
+        [
+         2,
+         900.0
+        ],
+        [
+         3,
+         2100.0
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT dishes.name, SUM(items.qty) AS total_qty FROM items JOIN dishes ON items.dish_id = dishes.id GROUP BY dishes.name ORDER BY total_qty DESC LIMIT 1;",
+       "got": [
+        [
+         "steak",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "steak",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T13",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT orders.id FROM orders WHERE total > 1000;",
+       "got": [
+        [
+         3
+        ]
+       ],
+       "expect": [
+        [
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 1,
+       "kind": "wrong-result",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.calories) AS total_calories FROM members LEFT JOIN workouts ON members.id = workouts.member_id GROUP BY members.name;",
+       "got": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         null
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000
+        ],
+        [
+         "Bob",
+         520
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT members.name, SUM(workouts.minutes) AS total_minutes FROM members JOIN workouts ON members.id = workouts.member_id GROUP BY members.name ORDER BY total_minutes DESC LIMIT 1;",
+       "got": [
+        [
+         "Ann",
+         90
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         90
+        ]
+       ]
+      },
+      {
+       "task": "T14",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT workouts.on_date, ROUND(AVG(workouts.minutes), 2) AS average_minutes FROM workouts GROUP BY workouts.on_date;",
+       "got": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ],
+       "expect": [
+        [
+         "2026-02-01",
+         37.5
+        ],
+        [
+         "2026-02-02",
+         60.0
+        ],
+        [
+         "2026-02-03",
+         20.0
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT title FROM pages WHERE rev_count = 0;",
+       "got": [
+        [
+         "Draft"
+        ]
+       ],
+       "expect": [
+        [
+         "Draft"
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT author, COUNT(*) AS revision_count FROM revisions GROUP BY author;",
+       "got": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "ann",
+         3
+        ],
+        [
+         "bob",
+         1
+        ],
+        [
+         "cid",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T15",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT p.title, r.revision_count FROM pages p JOIN (SELECT page_id, COUNT(*) AS revision_count FROM revisions GROUP BY page_id) r ON p.id = r.page_id ORDER BY r.revision_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Guide",
+         3
+        ]
+       ],
+       "expect": [
+        [
+         "Guide",
+         3
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number;",
+       "got": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "A1",
+         800.0
+        ],
+        [
+         "A2",
+         100.0
+        ],
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT id FROM sessions WHERE hours > 5;",
+       "got": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ],
+       "expect": [
+        [
+         2
+        ],
+        [
+         4
+        ]
+       ]
+      },
+      {
+       "task": "T16",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT s.number, SUM(se.fee) AS total_fee FROM spots s JOIN sessions se ON s.id = se.spot_id GROUP BY s.number ORDER BY total_fee DESC LIMIT 1;",
+       "got": [
+        [
+         "B1",
+         900.0
+        ]
+       ],
+       "expect": [
+        [
+         "B1",
+         900.0
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, ROUND(AVG(answers.score), 2) AS average_score FROM questions JOIN answers ON questions.id = answers.question_id GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         3.33
+        ],
+        [
+         "speed",
+         4.5
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text FROM questions WHERE questions.id NOT IN (SELECT question_id FROM answers);",
+       "got": [
+        [
+         "support"
+        ]
+       ],
+       "expect": [
+        [
+         "support"
+        ]
+       ]
+      },
+      {
+       "task": "T17",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT questions.text, COUNT(answers.id) AS count FROM questions JOIN answers ON questions.id = answers.question_id WHERE answers.score >= 4 GROUP BY questions.text;",
+       "got": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "price",
+         1
+        ],
+        [
+         "speed",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COALESCE(SUM(r.fare), 0) AS total_fare FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name;",
+       "got": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Ann",
+         1000.0
+        ],
+        [
+         "Bob",
+         1350.0
+        ],
+        [
+         "Cid",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT d.name, COUNT(r.id) AS ride_count FROM drivers d LEFT JOIN rides r ON d.id = r.driver_id GROUP BY d.name ORDER BY ride_count DESC LIMIT 1;",
+       "got": [
+        [
+         "Bob",
+         2
+        ]
+       ],
+       "expect": [
+        [
+         "Bob",
+         2
+        ]
+       ]
+      },
+      {
+       "task": "T18",
+       "q": 3,
+       "kind": "fixed:avg-per-unit",
+       "err": null,
+       "sql": "SELECT ROUND(AVG(r.fare / r.distance_km), 2) AS average_fare_per_km FROM rides r;",
+       "got": [
+        [
+         55.72
+        ]
+       ],
+       "expect": [
+        [
+         58.02
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT name FROM users WHERE id NOT IN (SELECT user_id FROM subscriptions);",
+       "got": [
+        [
+         "Cid"
+        ]
+       ],
+       "expect": [
+        [
+         "Cid"
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT plan, COUNT(*) FROM subscriptions GROUP BY plan;",
+       "got": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ],
+       "expect": [
+        [
+         "basic",
+         2
+        ],
+        [
+         "pro",
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T19",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT COUNT(*) FROM subscriptions WHERE (start_date <= '2026-03-01' AND (end_date IS NULL OR end_date >= '2026-03-01'));",
+       "got": [
+        [
+         1
+        ]
+       ],
+       "expect": [
+        [
+         1
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 1,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name, COALESCE(SUM(deals.amount), 0) AS total_amount FROM companies LEFT JOIN deals ON companies.id = deals.company_id GROUP BY companies.name;",
+       "got": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ],
+       "expect": [
+        [
+         "Alpha",
+         1500.0
+        ],
+        [
+         "Beta",
+         6000.0
+        ],
+        [
+         "Gamma",
+         0
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 2,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT companies.name FROM companies LEFT JOIN deals ON companies.id = deals.company_id WHERE deals.id IS NULL;",
+       "got": [
+        [
+         "Gamma"
+        ]
+       ],
+       "expect": [
+        [
+         "Gamma"
+        ]
+       ]
+      },
+      {
+       "task": "T20",
+       "q": 3,
+       "kind": "ok",
+       "err": null,
+       "sql": "SELECT deals.stage, ROUND(AVG(deals.amount), 2) AS average_amount FROM deals GROUP BY deals.stage;",
+       "got": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ],
+       "expect": [
+        [
+         "lost",
+         750.0
+        ],
+        [
+         "open",
+         2000.0
+        ],
+        [
+         "won",
+         2000.0
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}
