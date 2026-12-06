@@ -1,0 +1,691 @@
+{
+ "card": "V100-230",
+ "what": "multi-file fixes on real commits: diff format and changed-functions format",
+ "source": "stand /srv/media/night/v100_230.json, v100_230_functions.json",
+ "diff_series": {
+  "card": "V100-230",
+  "model": "qwen2.5-coder-7b-instruct-q8_0.gguf",
+  "llama": "/home/hermes/llama-new/build129/bin/llama-server",
+  "llama_flags": "-ngl 99 -c 32768 --jinja -t 8 --no-warmup",
+  "ctx": 32768,
+  "answer_format": "unified diff",
+  "tasks": 8,
+  "valid": 8,
+  "tests_green": 0,
+  "applied": 2,
+  "mean_reply_s": 15.0,
+  "mean_prompt_tokens": 10789,
+  "mean_src_lines": 1293,
+  "boot_s": 1.0,
+  "total_s": 146.1,
+  "details": [
+   {
+    "id": "we-ab16e62",
+    "repo": "werkzeug",
+    "sha": "ab16e62",
+    "tests": "patch did not apply: can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "int URL 404s when longer than max_int_str_digits",
+    "src_files": [
+     "src/werkzeug/routing/converters.py",
+     "src/werkzeug/routing/matcher.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "1 failed, 117 passed in 3.39s",
+    "baseline_s": 3.9,
+    "baseline_failed": 1,
+    "src_lines": 463,
+    "files": 2,
+    "prompt_chars": 16551,
+    "reply_s": 25.6,
+    "prompt_tokens": 3691,
+    "completion_tokens": 1934,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/routing/converters.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/routing/converters.py b/src/werkzeug/routing/converters.py\n|--- a/src/werkzeug/routing/converters.py\n|+++ b/src/werkzeug/ro",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "we-23142a3",
+    "repo": "werkzeug",
+    "sha": "23142a3",
+    "tests": "patch did not apply: can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "merge any number of slashes",
+    "src_files": [
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "1 failed, 116 passed in 3.52s",
+    "baseline_s": 4.1,
+    "baseline_failed": 1,
+    "src_lines": 1130,
+    "files": 2,
+    "prompt_chars": 42864,
+    "reply_s": 6.6,
+    "prompt_tokens": 9266,
+    "completion_tokens": 250,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/routing/matcher.py b/src/werkzeug/routing/matcher.py\n|--- a/src/werkzeug/routing/matcher.py\n|+++ b/src/werkzeug/routing/mat",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "we-b9761b5",
+    "repo": "werkzeug",
+    "sha": "b9761b5",
+    "tests": "2 failed, 12 passed in 0.26s",
+    "subject": "make plain int parsing even stricter",
+    "src_files": [
+     "src/werkzeug/_internal.py",
+     "src/werkzeug/serving.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 12 passed in 0.34s",
+    "baseline_s": 0.9,
+    "baseline_failed": 2,
+    "src_lines": 1335,
+    "files": 2,
+    "prompt_chars": 47753,
+    "reply_s": 7.4,
+    "prompt_tokens": 11245,
+    "completion_tokens": 238,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/_internal.py"
+    ],
+    "apply_ok": true,
+    "apply_method": "patch ok",
+    "apply_err": "error: corrupt patch at line 22",
+    "tests_rc": 1,
+    "tests_s": 0.8,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_internal.py::test_plain_int[0x7B-16-None]",
+     "tests/test_internal.py::test_plain_int[\\u2029123-10-None]"
+    ],
+    "tests_errs": [
+     "E           Failed: DID NOT RAISE ValueError",
+     "E           Failed: DID NOT RAISE ValueError"
+    ],
+    "valid": true
+   },
+   {
+    "id": "we-8e9105f",
+    "repo": "werkzeug",
+    "sha": "8e9105f",
+    "tests": "patch did not apply: can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "if-range discards weak etag",
+    "src_files": [
+     "src/werkzeug/datastructures/range.py",
+     "src/werkzeug/sansio/request.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "1 failed, 215 passed in 0.95s",
+    "baseline_s": 1.5,
+    "baseline_failed": 1,
+    "src_lines": 943,
+    "files": 2,
+    "prompt_chars": 33727,
+    "reply_s": 4.7,
+    "prompt_tokens": 7786,
+    "completion_tokens": 141,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/datastructures/range.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/datastructures/range.py b/src/werkzeug/datastructures/range.py\n|--- a/src/werkzeug/datastructures/range.py\n|+++ b/src/werkz",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "we-5b0dc6d",
+    "repo": "werkzeug",
+    "sha": "5b0dc6d",
+    "tests": "patch did not apply: can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "discard invalid etag values",
+    "src_files": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/http.py",
+     "src/werkzeug/sansio/http.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 213 passed in 0.93s",
+    "baseline_s": 1.5,
+    "baseline_failed": 2,
+    "src_lines": 1890,
+    "files": 3,
+    "prompt_chars": 62291,
+    "reply_s": 27.2,
+    "prompt_tokens": 15876,
+    "completion_tokens": 1421,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/http.py",
+     "src/werkzeug/sansio/http.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/datastructures/etag.py b/src/werkzeug/datastructures/etag.py\n|--- a/src/werkzeug/datastructures/etag.py\n|+++ b/src/werkzeug",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "we-0e17018",
+    "repo": "werkzeug",
+    "sha": "0e17018",
+    "tests": "patch did not apply: can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "update etag comparison functions",
+    "src_files": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/sansio/http.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "17 failed, 175 passed in 1.18s",
+    "baseline_s": 1.7,
+    "baseline_failed": 12,
+    "src_lines": 489,
+    "files": 2,
+    "prompt_chars": 19075,
+    "reply_s": 5.3,
+    "prompt_tokens": 4840,
+    "completion_tokens": 252,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/datastructures/etag.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 4\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/datastructures/etag.py b/src/werkzeug/datastructures/etag.py\n|--- a/src/werkzeug/datastructures/etag.py\n|+++ b/src/werkzeug",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "we-08cf07f",
+    "repo": "werkzeug",
+    "sha": "08cf07f",
+    "tests": "patch did not apply: can't find file to patch at input line 5\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this wa",
+    "subject": "consider methods for duplicate rule check",
+    "src_files": [
+     "src/werkzeug/routing/exceptions.py",
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 145 passed in 3.66s",
+    "baseline_s": 4.2,
+    "baseline_failed": 2,
+    "src_lines": 1324,
+    "files": 3,
+    "prompt_chars": 48263,
+    "reply_s": 26.4,
+    "prompt_tokens": 10352,
+    "completion_tokens": 1651,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/werkzeug/routing/exceptions.py",
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "apply_ok": false,
+    "apply_method": "all apply attempts failed",
+    "apply_err": "can't find file to patch at input line 5\nPerhaps you used the wrong -p or --strip option?\nThe text leading up to this was:\n--------------------------\n|diff --git a/src/werkzeug/routing/matcher.py b/src/werkzeug/routing/matcher.py\n|index 1234567..89abcde 100644\n|--- a/src/werkzeug/routing/matcher.py\n",
+    "valid": true,
+    "tests_green": false
+   },
+   {
+    "id": "fl-fbb6f0b",
+    "repo": "flask",
+    "sha": "fbb6f0b",
+    "tests": "4 warnings, 207 errors in 1.31s",
+    "subject": "all teardown callbacks are called despite errors",
+    "src_files": [
+     "src/flask/app.py",
+     "src/flask/ctx.py",
+     "src/flask/helpers.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "4 warnings, 207 errors in 1.64s",
+    "baseline_s": 2.5,
+    "baseline_failed": 0,
+    "src_lines": 2773,
+    "files": 3,
+    "prompt_chars": 106681,
+    "reply_s": 16.7,
+    "prompt_tokens": 23253,
+    "completion_tokens": 374,
+    "finish_reason": "stop",
+    "extract": "fence",
+    "patch_files": [
+     "src/flask/app.py",
+     "src/flask/ctx.py"
+    ],
+    "apply_ok": true,
+    "apply_method": "patch ok",
+    "apply_err": "error: corrupt patch at line 22",
+    "tests_rc": 1,
+    "tests_s": 2.0,
+    "tests_green": false,
+    "still_failing": [],
+    "tests_errs": [
+     "E       AttributeError: module '_pytest.monkeypatch' has no attribute 'notset'",
+     "E       AttributeError: module '_pytest.monkeypatch' has no attribute 'notset'"
+    ],
+    "valid": true
+   }
+  ]
+ },
+ "function_series": {
+  "card": "V100-230",
+  "phase": "functions",
+  "model": "qwen2.5-coder-7b-instruct-q8_0.gguf",
+  "llama": "/home/hermes/llama-new/build129/bin/llama-server",
+  "llama_flags": "-ngl 99 -c 32768 --jinja -t 8 --no-warmup",
+  "ctx": 32768,
+  "answer_format": "changed functions",
+  "tasks": 10,
+  "valid": 10,
+  "tests_green": 0,
+  "mean_reply_s": 13.0,
+  "mean_prompt_tokens": 9222,
+  "boot_s": 1.0,
+  "total_s": 542.3,
+  "details": [
+   {
+    "id": "we-ab16e62",
+    "repo": "werkzeug",
+    "sha": "ab16e62",
+    "tests": "2 failed, 116 passed in 3.30s",
+    "subject": "int URL 404s when longer than max_int_str_digits",
+    "src_files": [
+     "src/werkzeug/routing/converters.py",
+     "src/werkzeug/routing/matcher.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 116 passed in 3.71s",
+    "baseline_s": 4.6,
+    "baseline_failed": 2,
+    "src_lines": 463,
+    "files": 2,
+    "prompt_chars": 17253,
+    "reply_s": 13.2,
+    "prompt_tokens": 3872,
+    "completion_tokens": 955,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/werkzeug/routing/matcher.py::_match"
+    ],
+    "apply_attempts": 1,
+    "tests_rc": 1,
+    "tests_s": 4.0,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_routing.py::test_int_converter_404[int_max_str_digits]",
+     "tests/test_routing.py::test_no_memory_leak_from_Rule_builder"
+    ],
+    "tests_errs": [
+     "E       ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+     "E       assert 57 == 0"
+    ],
+    "valid": true
+   },
+   {
+    "id": "we-23142a3",
+    "repo": "werkzeug",
+    "sha": "23142a3",
+    "tests": "32 failed, 85 passed in 4.46s",
+    "subject": "merge any number of slashes",
+    "src_files": [
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 115 passed in 3.62s",
+    "baseline_s": 4.4,
+    "baseline_failed": 2,
+    "src_lines": 1130,
+    "files": 2,
+    "prompt_chars": 43566,
+    "reply_s": 21.3,
+    "prompt_tokens": 9447,
+    "completion_tokens": 1321,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/werkzeug/routing/matcher.py::match"
+    ],
+    "apply_attempts": 1,
+    "tests_rc": 1,
+    "tests_s": 5.2,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_routing.py::test_basic_routing",
+     "tests/test_routing.py::test_merge_slashes_match",
+     "tests/test_routing.py::test_merge_slash_encoding[/merge/%//path-/merge/%25/path]",
+     "tests/test_routing.py::test_merge_slash_encoding[/merge//st/path-/merge/st/path]",
+     "tests/test_routing.py::test_strict_slashes_redirect"
+    ],
+    "tests_errs": [
+     "E           werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+     "E           werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."
+    ],
+    "valid": true
+   },
+   {
+    "id": "we-b9761b5",
+    "repo": "werkzeug",
+    "sha": "b9761b5",
+    "tests": "5 failed, 9 passed in 0.23s",
+    "subject": "make plain int parsing even stricter",
+    "src_files": [
+     "src/werkzeug/_internal.py",
+     "src/werkzeug/serving.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 12 passed in 0.22s",
+    "baseline_s": 1.0,
+    "baseline_failed": 2,
+    "src_lines": 1335,
+    "files": 2,
+    "prompt_chars": 47870,
+    "reply_s": 6.4,
+    "prompt_tokens": 11273,
+    "completion_tokens": 162,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/werkzeug/_internal.py::_plain_int"
+    ],
+    "apply_attempts": 1,
+    "tests_rc": 1,
+    "tests_s": 0.9,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_internal.py::test_plain_int[-123-10--123]",
+     "tests/test_internal.py::test_plain_int[+123-10-None]",
+     "tests/test_internal.py::test_plain_int[-7B-16--123]",
+     "tests/test_internal.py::test_plain_int[0x7B-16-None]",
+     "tests/test_internal.py::test_plain_int[\\u2029123-10-None]"
+    ],
+    "tests_errs": [
+     "E           AssertionError: assert 123 == -123",
+     "E            +  where 123 = _plain_int('-123', 10)"
+    ],
+    "valid": true
+   },
+   {
+    "id": "we-8e9105f",
+    "repo": "werkzeug",
+    "sha": "8e9105f",
+    "tests": "no function blocks in reply",
+    "subject": "if-range discards weak etag",
+    "src_files": [
+     "src/werkzeug/datastructures/range.py",
+     "src/werkzeug/sansio/request.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "1 failed, 215 passed in 0.81s",
+    "baseline_s": 1.6,
+    "baseline_failed": 1,
+    "src_lines": 943,
+    "files": 2,
+    "prompt_chars": 33844,
+    "reply_s": 4.6,
+    "prompt_tokens": 7814,
+    "completion_tokens": 138,
+    "finish_reason": "stop",
+    "funcs_returned": [],
+    "valid": true,
+    "tests_green": false,
+    "note": "format"
+   },
+   {
+    "id": "we-5b0dc6d",
+    "repo": "werkzeug",
+    "sha": "5b0dc6d",
+    "tests": "2 failed, 213 passed in 0.51s",
+    "subject": "discard invalid etag values",
+    "src_files": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/http.py",
+     "src/werkzeug/sansio/http.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 213 passed in 0.81s",
+    "baseline_s": 1.6,
+    "baseline_failed": 2,
+    "src_lines": 1890,
+    "files": 3,
+    "prompt_chars": 62408,
+    "reply_s": 12.6,
+    "prompt_tokens": 15904,
+    "completion_tokens": 432,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/werkzeug/http.py::unquote_etag"
+    ],
+    "apply_attempts": 3,
+    "tests_rc": 1,
+    "tests_s": 1.2,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_http.py::TestHTTPUtility::test_etags",
+     "tests/test_http.py::TestRange::test_if_range_parsing"
+    ],
+    "tests_errs": [
+     "E       assert ['\"bar\"', '\"f...\"', 'W/\"baz\"'] == ['\"bar\"', '\"foo\"', 'W/\"baz\"']",
+     "E         At index 2 diff: '\"no_quotes\"' != 'W/\"baz\"'"
+    ],
+    "valid": true
+   },
+   {
+    "id": "we-0e17018",
+    "repo": "werkzeug",
+    "sha": "0e17018",
+    "tests": "no function blocks in reply",
+    "subject": "update etag comparison functions",
+    "src_files": [
+     "src/werkzeug/datastructures/etag.py",
+     "src/werkzeug/sansio/http.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "17 failed, 175 passed in 1.02s",
+    "baseline_s": 1.9,
+    "baseline_failed": 12,
+    "src_lines": 489,
+    "files": 2,
+    "prompt_chars": 19192,
+    "reply_s": 7.4,
+    "prompt_tokens": 4868,
+    "completion_tokens": 435,
+    "finish_reason": "stop",
+    "funcs_returned": [],
+    "valid": true,
+    "tests_green": false,
+    "note": "format"
+   },
+   {
+    "id": "we-08cf07f",
+    "repo": "werkzeug",
+    "sha": "08cf07f",
+    "tests": "1 failed, 146 passed in 3.37s",
+    "subject": "consider methods for duplicate rule check",
+    "src_files": [
+     "src/werkzeug/routing/exceptions.py",
+     "src/werkzeug/routing/matcher.py",
+     "src/werkzeug/routing/rules.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "2 failed, 145 passed in 3.65s",
+    "baseline_s": 4.5,
+    "baseline_failed": 2,
+    "src_lines": 1324,
+    "files": 3,
+    "prompt_chars": 48380,
+    "reply_s": 11.1,
+    "prompt_tokens": 10380,
+    "completion_tokens": 540,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/werkzeug/routing/matcher.py::add",
+     "src/werkzeug/routing/rules.py::__eq__",
+     "src/werkzeug/routing/rules.py::__str__",
+     "src/werkzeug/routing/rules.py::__repr__"
+    ],
+    "apply_attempts": 1,
+    "tests_rc": 1,
+    "tests_s": 4.1,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_routing.py::test_duplicate_method_overlap"
+    ],
+    "tests_errs": [
+     "E       Failed: DID NOT RAISE DuplicateRuleError"
+    ],
+    "valid": true
+   },
+   {
+    "id": "re-6f66281",
+    "repo": "requests",
+    "sha": "6f66281",
+    "tests": "150 failed, 189 passed, 1 skipped, 1 xfailed, 13 warnings in 64.86s (0:01:04)",
+    "subject": "Add hasattr checks for remaining protocol isinstance checks (#7505)",
+    "src_files": [
+     "src/requests/_types.py",
+     "src/requests/models.py"
+    ],
+    "baseline_rc": 1,
+    "baseline": "10 failed, 329 passed, 1 skipped, 1 xfailed, 493 warnings in 41.58s",
+    "baseline_s": 42.6,
+    "baseline_failed": 10,
+    "src_lines": 1370,
+    "files": 2,
+    "prompt_chars": 50273,
+    "reply_s": 36.8,
+    "prompt_tokens": 11392,
+    "completion_tokens": 2300,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/requests/models.py::is_prepared",
+     "src/requests/models.py::prepare_body",
+     "src/requests/models.py::prepare_content_length",
+     "src/requests/models.py::prepare_hooks",
+     "src/requests/models.py::prepare_url",
+     "src/requests/models.py::prepare",
+     "src/requests/models.py::__init__",
+     "src/requests/models.py::copy"
+    ],
+    "replace_notes": [
+     "no definition of is_prepared",
+     "no definition of is_prepared",
+     "no definition of is_prepared"
+    ],
+    "apply_attempts": 6,
+    "tests_rc": 1,
+    "tests_s": 65.7,
+    "tests_green": false,
+    "still_failing": [
+     "tests/test_requests.py::TestRequests::test_basic_building",
+     "tests/test_requests.py::TestRequests::test_no_body_content_length[POST]",
+     "tests/test_requests.py::TestRequests::test_no_body_content_length[PUT]",
+     "tests/test_requests.py::TestRequests::test_no_body_content_length[PATCH]",
+     "tests/test_requests.py::TestRequests::test_no_body_content_length[OPTIONS]"
+    ],
+    "tests_errs": [
+     "E       AssertionError: assert None == 'life=42'",
+     "E        +  where None = <PreparedRequest [None]>.body"
+    ],
+    "valid": true
+   },
+   {
+    "id": "re-4e38364",
+    "repo": "requests",
+    "sha": "4e38364",
+    "tests": "2 errors in 0.41s",
+    "subject": "Add conditional string encoding based on urllib3 major version",
+    "src_files": [
+     "src/requests/compat.py",
+     "src/requests/utils.py"
+    ],
+    "baseline_rc": 2,
+    "baseline": "2 errors in 0.71s",
+    "baseline_s": 1.6,
+    "baseline_failed": 0,
+    "src_lines": 1190,
+    "files": 2,
+    "prompt_chars": 36450,
+    "reply_s": 10.9,
+    "prompt_tokens": 8570,
+    "completion_tokens": 574,
+    "finish_reason": "stop",
+    "funcs_returned": [
+     "src/requests/compat.py::is_urllib3_2",
+     "src/requests/utils.py::getproxies_environment",
+     "src/requests/utils.py::proxy_bypass_environment",
+     "src/requests/utils.py::should_bypass_proxies",
+     "src/requests/utils.py::get_environ_proxies",
+     "src/requests/utils.py::resolve_proxies"
+    ],
+    "replace_notes": [
+     "no definition of is_urllib3_2",
+     "no definition of getproxies_environment",
+     "no definition of proxy_bypass_environment"
+    ],
+    "apply_attempts": 1,
+    "tests_rc": 2,
+    "tests_s": 1.2,
+    "tests_green": false,
+    "still_failing": [],
+    "tests_errs": [
+     "E   ImportError: cannot import name 'is_urllib3_2' from 'requests.compat' (/root/repos231/requests/src/requests/compat.py)",
+     "E   ImportError: cannot import name 'is_urllib3_2' from 'requests.compat' (/root/repos231/requests/src/requests/compat.py)"
+    ],
+    "valid": true
+   },
+   {
+    "id": "re-01353d3",
+    "repo": "requests",
+    "sha": "01353d3",
+    "tests": "no function blocks in reply",
+    "subject": "Invert major version check",
+    "src_files": [
+     "src/requests/compat.py",
+     "src/requests/utils.py"
+    ],
+    "baseline_rc": 2,
+    "baseline": "2 errors in 0.75s",
+    "baseline_s": 1.6,
+    "baseline_failed": 0,
+    "src_lines": 1205,
+    "files": 2,
+    "prompt_chars": 36885,
+    "reply_s": 5.4,
+    "prompt_tokens": 8702,
+    "completion_tokens": 177,
+    "finish_reason": "stop",
+    "funcs_returned": [],
+    "valid": true,
+    "tests_green": false,
+    "note": "format"
+   }
+  ]
+ }
+}

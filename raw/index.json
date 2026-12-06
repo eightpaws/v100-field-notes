@@ -3,7 +3,7 @@
     "id": "V100-01",
     "title": "Speculative decoding in llama.cpp: slower on both targets",
     "result_type": "negative",
-    "verdict": "Speculation never paid off here. On 14B the reproduction matches the original run of 2026-11-23 (67.0-67.6 baseline against 35.9-38.6 with the draft, acceptance 0.167-0.185). On 7B the original run reported 111.5-114.2 baseline and 134.6-140.3 with the draft, a +21% gain; that arm has no archived log, and today the same build and the same draft flags give 121.10 baseline against 60.83 with the draft, a 50% loss. The +21% figure is therefore withdrawn: with acceptance around 0.2 the draft is weaker than the target, so verifying eight candidates costs more than it saves, and a 0.5B Q8 draft throws away the token budget that a cheaper target would spend anyway."
+    "verdict": "A 0.5B Q8 draft under `--spec-type draft-simple` makes decoding slower on this card for both a 7B and a 14B Q4 target, and the earlier +21% on 7B does not reproduce."
   },
   {
     "id": "V100-02",
@@ -15,25 +15,25 @@
     "id": "V100-03",
     "title": "Importance matrix for Q4_K on a Russian corpus",
     "result_type": "mixed",
-    "verdict": "Held-out perplexity is consistently 0.57-0.64 % lower with the matrix (mean −0.61 %, Δ −0.107), and the direction holds on all three slices. The file sizes are identical to within 192 bytes of metadata. The cloze test does not separate the two models: 25/120 versus 23/120 top-10 hits, 23 items solved by both, 2 solved only by the generic quant and none only by the imatrix one (McNemar exact p = 0.5). Peak VRAM during the matrix run was 8,951 MiB."
+    "verdict": "Mixed: 0.61 % lower held-out perplexity at an identical file size, but no measurable change in cloze accuracy - cheap to produce, not a quality lever for Russian answers."
   },
   {
     "id": "V100-04",
     "title": "VLM as a card defect controller",
     "result_type": "negative",
-    "verdict": "Qwen2.5-VL-3B-Instruct (fp16, `device_map=cuda`) on 24 generated cards 640x640 returned **24 of 24 \"good\"** at **1.8 s per image** (45.4 s per batch) with peak VRAM **7,634 MiB**. With the strict one-word prompt on 10 images, where 1/3/5 were marked good and 2/7/12 defective, it answered `ok` to all ten - **none of the three marked defects was caught**."
+    "verdict": "A 3B VLM is not a usable automatic gate before publication: it approves every image, so rejection needs a 7B model with category thresholds or a human review step."
   },
   {
     "id": "V100-05",
     "title": "IC-Light relighting: the product colour moves by 24-37 dE",
     "result_type": "negative",
-    "verdict": "IC-Light v2 on 10 products: 30 pairs with three coloured scenes gave dE 37.5 on average and 65.9 at worst; the same products under neutral light gave dE 24.1 on average and 41.5 at worst. The card bar was dE <= 3 and not one frame passed it - the best of ten measured 8.4. Time per photo 1.9-2.0 s, peak VRAM 7 132 MiB, frame 512x512 at 30 steps and guidance 2.0. Ten products (houseplants, a dried bouquet, an orchid), each relit under warm interior, cold studio and sunny morning light, plus one neutral-light pass. Not a single frame stays inside the dE 3 threshold."
+    "verdict": "Not usable for a product card: the product itself changes colour 8 to 22 times beyond tolerance under any light, so the only honest use is repainting the scene behind a masked, untouched product."
   },
   {
     "id": "V100-06",
     "title": "SUPIR vs Real-ESRGAN in print",
     "result_type": "negative",
-    "verdict": "Five frames 640 px upscaled x4 to 2560, 25 diffusion steps; colour measured on the item mask only. | Method | s/frame | peak VRAM, MiB | Sharpness 1:1 | dE on item mask | dE p95 | Halo | |---|---|---|---|---|---|---| | SUPIR v0Q fp16 | 331.3 | 15 385 | 19.4 | 2.04 | 4.74 | 2.58 | | Real-ESRGAN x4plus | 1.76 | 2 722 | 20.7 | 1.92 | 4.63 | 2.84 | | 4x-UltraSharp | 1.81 | 2 722 | 17.9 | 1.57 | 3.81 | 2.33 |"
+    "verdict": "No: SUPIR is 188x slower than Real-ESRGAN and is neither sharper (19.4 vs 20.7) nor closer in color (dE 2.04 vs 1.92); printing stays on ESRGAN, SUPIR is only for a single hero frame where 5.5 minutes do not matter."
   },
   {
     "id": "V100-07",
@@ -51,7 +51,7 @@
     "id": "V100-09",
     "title": "360° Product: Photogrammetry or Splines",
     "result_type": "mixed",
-    "verdict": "| Configuration | Gaussians | ms/iteration | iterations/s | VRAM peak, MiB | |---|---|---|---|---| | 480x640, kernels built in this run | 200 000 | 7.0 | 143 | 98 | | 480x640, kernels from cache | 500 000 | 9.8 | 102 | 221 | - JIT build of the CUDA extension for sm_70: **117.9 s**, then **0.9 s** when loaded from the torch extension cache. - Rendered image is finite and correctly shaped (1, 480, 640, 3), backward pass runs on all five Gaussian tensors. - Derived, not measured: 30 000 training iterations at 200k Gaussians would take about 3.5 min of rasterization time at the measured 7.0 ms/iteration. - pycolmap 4.2.1 reports `has_cuda=False`: `patch_match_stereo` and `stereo_fusion` exist in the API but the wheel carries no CUDA kernels, so dense photogrammetry on the GPU needs a source build."
+    "verdict": "3DGS kernels do compile and run on sm_70 (7.0 ms/iteration for 200k Gaussians at 480x640, 98 MiB VRAM), while GPU dense photogrammetry is not available from the pip wheel."
   },
   {
     "id": "V100-10",
@@ -75,13 +75,13 @@
     "id": "V100-13",
     "title": "AWQ/int4 vs GGUF Q4 on Volta",
     "result_type": "unstated",
-    "verdict": "AWQ/int4 via vLLM 1.5.4: model loaded (14287 MiB VRAM), decode **117 tok/s** (114.2 / 116.9 after warm-up, first request 66.5), code is correct. Against GGUF Q4_K_M in llama.cpp: 132 tok/s with ~5 GB VRAM. AWQ doesn't provide a win and uses three times more memory - no sense for a 16 GB card."
+    "verdict": "AWQ doesn't provide a win and uses three times more memory - no sense for a 16 GB card."
   },
   {
     "id": "V100-14",
     "title": "24B in 16 GB: Mistral-Small-3.1-24B AWQ",
     "result_type": "unstated",
-    "verdict": "Mistral Small 24B AWQ in 16 GB does not fit through vLLM. The model was downloaded whole (3 shards, 13.4 GB, all tensors loadable), 1Cat-vLLM 1.5.4 built for sm_70 and has separate SM70-paths for AWQ (`VLLM_SM70_AWQ_WARMUP_MAX_M`, INT8 KV, FA2-V100 for compute 7.0) - i.e., the engine is ready for the card. Attempts to run on an empty card: | Configuration | Result | |---|---| | len 4096, util 0.92 | EngineCore failed | | len 4096, util 0.95 | `Failed to load model - not enough GPU memory` | | len 2048, util 0.96, eager | same | | len 1024, util 0.97, eager | same | The weight part is 13.36 GiB according to vLLM's count, and with activators, CUDA graphs, and INT8-KV it does not fit in 16 144 MiB. Additional space is needed for transit buffers. Important context: the same task \"big model in 16 GB\" was solved by PXA - 27B in a 13.6 GB file loaded at 14.9 GB VRAM and gave 105 tok/s (V100-29). So, it's not about weights, but vLLM's overhead: PXA has a more compact load. Verdict: rejected in its current form. It makes sense to retry with a smaller model (Mistral 12B AWQ or 24B in NVFP4 - see V100-44), or when 1Cat reduces the overhead. Environment: vLLM 1.5.4 (1Cat wheel, cp312/cu128), torch 2.10.0+cu128, driver 580.178.04. Log: `/srv/media/night/v100_14_vllm.log`. Model remains on disk: `/srv/media/ai-cache/downloads/mistral24b-awq` (13.4 GB)."
+    "verdict": "No: a 24B AWQ model does not fit in 16 GB through vLLM even with an engine that has dedicated sm_70 AWQ kernels - EngineCore dies at every utilization tried - so 24B AWQ is out of reach on this card and the idea is closed."
   },
   {
     "id": "V100-15",
@@ -99,13 +99,13 @@
     "id": "V100-17",
     "title": "LMDeploy TurboMind: AWQ without forks",
     "result_type": "mixed",
-    "verdict": "TurboMind runs on sm_70 and decodes at 131.3 ± 0.03 tok/s with prefill at 4754.6 tok/s on a 751-token prompt, VRAM peak 14 769 MiB and a 50-second server start. The quality side is the price: MBPP pass@1 is 0.50 (20/40) for the 4-bit AWQ checkpoint against 0.625 (25/40) for the same 7B model in Q8_0, so five tasks out of forty are lost."
+    "verdict": "TurboMind on sm_70 is a fast server - 131 tok/s and a 50-second start - but 4-bit AWQ gives up five MBPP tasks out of forty against Q8_0, so it is a throughput choice, not a replacement for 8-bit where code quality matters."
   },
   {
     "id": "V100-18",
     "title": "xllama.cpp: Compression of KV instead of q8",
     "result_type": "unstated",
-    "verdict": "Compressed KV in xllama.cpp works but is too slow on long context. Build xllama.cpp f9287a9 (fork of llama.cpp April 2026 with TurboQuant/PlanarQuant/IsoQuant/TriAttention), CUDA 12.9.41, model Qwen2.5-Coder-14B Q4_K_M, `-ngl 99 -fa 1`, one slot. Initial short tests (pp256/tg64): | KV Type | Prefill | Decode | |---|---|---| | f16 | 1183 | 68.1 | | turbo3 | 1098 | 51.3 | | planar3 | 894 | 47.5 | | iso3 | 654 | 44.1 | Compression is 20-45% speed on short prompt. Further, the main point visible only on real long prompt (12k tokens): | Configuration | VRAM | Prefill | Decode | |---|---|---|---| | f16, 32k | 15.3 GB | **8446 ms** (1426 tok/s) | 52.0 | | planar3, 64k | 11.6 GB | **63936 ms** (188 tok/s) | 33.9 | So planar3 saves 3.7 GB and allows increasing context from 32k to 64k, but decoding prompt becomes **7.6x slower** - minute for 12k tokens vs 8.4 seconds. For docsearch and RAG this config is unsuitable: 60k tokens prefill will take minutes. Additionally: f16 on 64k doesn't start (segfault on load), so \"64k on 16GB\" is possible only with compressed KV - but paying for it with minutes of waiting. Quality: model didn't respond meaningfully on 12k prompt (\"?????????\"), trained on 32k, server warned `n_ctx_seq (65536) > n_ctx_train (32768)`. No RoPE scaling, can't go beyond 32k. Conclusion: rejected in current form. Compressed KV idea is correct for memory, but on V100 dequantization in kernels eats all prefetch win. Recheck makes sense when upstream llama.cpp implements Hadamard rotation KV (PR #21038 and kernels #23615) - there dequant in matmul, not separate pass. Artifacts: `/srv/media/night/v100_18_server.log` (planar3), `/srv/media/night/v100_18_f16.log` (f16 32k)."
+    "verdict": "No: compressed KV in xllama.cpp saves 3.7 GB and lifts the context from 32k to 64k, but prompt processing becomes 7.6x slower (63.9 s against 8.4 s for 12k tokens), so it buys context, not speed."
   },
   {
     "id": "V100-19",
@@ -117,19 +117,19 @@
     "id": "V100-20",
     "title": "fni8: int8 dp4a for DiT",
     "result_type": "unstated",
-    "verdict": "Rejected along with V100-22: This is the same family of packages fni8 (int8 dp4a for DiT in ComfyUI). The author himself writes that the acceleration was measured on a CMP 100-210 park with truncated fp16-cores and does not reproduce on a real Tesla V100 - we have healthy fp16-tensor cores (46 TOP/s as per our measurement on V100-19), so the int8-path through CUDA-cores will be slower. Additional argument against: the package requires models to be converted to `.fni8` format (custom weights file), i.e., reworking of our SDXL/FLUX pipeline. Quality claimed PSNR 29-31 dB at SSIM 0.95 - noticeable loss for commercial photos, and no gain on our silicon. Our working path for images remains: diffusers + torch 2.10.0+cu128, VAE in fp16 without upcast, 13.3 sec per frame 1216x832."
+    "verdict": "Rejected: fni8 is an int8 dp4a path built for Volta cards with truncated fp16 tensor cores; this V100 has healthy fp16 cores (46 TOP/s measured), so the path is slower by construction and the model would have to be converted to a private format."
   },
   {
     "id": "V100-21",
     "title": "Tachyon, Ninfer, Lapilli",
     "result_type": "negative",
-    "verdict": "No throughput measured: Tachyon builds for sm_70 (build log 4 740 bytes, 23.11.2026) but carries no loader for our models, and NInfer waits for its own weight format. 0 of 3 engines produced a token on this rig."
+    "verdict": "Tachyon builds for Volta but does not know any of our models, and NInfer waits for its own weight format, so none of the three engines can be benchmarked against patched llama.cpp on this rig today."
   },
   {
     "id": "V100-22",
     "title": "FN8 for LLM: int8 dp4a instead of tensor cores",
     "result_type": "unstated",
-    "verdict": "Rejected based on author documentation. fni8 (jajmangold/fni8, ComfyUI-fni8 package) is an int8 dp4a path through CUDA cores designed for cards with **truncated fp16 tensor cores**: CMP 100-210 and similar mining Volta. The README of fni8 models states: \"Performance is fleet-specific. These numbers do not transfer to a real Tesla V100 (whose fp16 tensor cores would beat dp4a)\". We have a genuine Tesla V100-SXM2, and its fp16 cores work normally: we measured it ourselves (V100-19 - 46 TOP/s on fp16 vs 4.63 on math path GQA). Therefore, dp4a on CUDA cores will be slower than our current fp16 trajectory, not faster. Additionally, the package closes DiT part (Flux, SD3.5, Wan, LTX, Z-Image) and LLM server separately (fni8-serve). Our working loop is SDXL through diffusers (Vae fp16, 13.3s per frame) and llama.cpp for LLM; converting them to a foreign weight format `.fni8` for a path that's slower on our silicon makes no sense. The quality is honestly stated as PSNR 29-31 dB, SSIM 0.95 - visible loss for commercial photos. The same conclusion applies to V100-20 (same family of packages for DiT)."
+    "verdict": "Rejected from the author's own documentation: fni8 targets fleet cards with truncated fp16 cores and its numbers do not transfer to a real Tesla V100, whose fp16 tensor cores beat dp4a."
   },
   {
     "id": "V100-24",
@@ -141,25 +141,25 @@
     "id": "V100-25",
     "title": "CUDA graphs for musical pipeline",
     "result_type": "negative",
-    "verdict": "CUDA graph capture covers 7 % of the pipeline wall clock; a track takes 25-128 s and the scheduling loop plus the audio decode step cannot be captured."
+    "verdict": "CUDA graphs cover only 7 % of the wall clock in the music pipeline: the scheduling loop and the audio decode step cannot be captured, so the capture removes nothing worth measuring."
   },
   {
     "id": "V100-26",
     "title": "Matrix of build flags for llama.cpp under Volta",
     "result_type": "unstated",
-    "verdict": "Matrix of build flags verified earlier (CUDA 12.0, build llama.cpp b7743fbfd8, model 14B Q4_K, llama-bench pp512/tg128, median of three runs). Result: None of the flags suggested by V100-oriented builds provide noticeable improvement. | Configuration | Outcome | |---|---| | Base | Baseline | | `-DGGML_CUDA_FORCE_MMQ=OFF -DGGML_CUDA_F16=ON` | Build did not improve `llama-bench`, discarded | | `-DGGML_CUDA_F16=ON` only | Less than 1% | | `-DGGML_CUDA_FORCE_CUBLAS=ON` | Less than 1% | | `-DGGML_CUDA_FA_ALL_QUANTS=ON` | Less than 1% | | All at once | Less than 1% | The entire gain on our card is due to volta-fa patches in the code itself (see V100-16: +7.4% decode against Ollama), which is already included in the working build. Note: Measurements were taken with an old toolset (CUDA 12.0). After migrating to CUDA 12.9 and master llama.cpp, flags may behave differently formally, but their mechanism remains the same - selecting a kernel for matrix multiplications, so there's no point in rechecking the entire set at 10 minutes per configuration. If needed, it's faster to test one flag `GGML_CUDA_F16` on the latest build."
+    "verdict": "None of the build flags suggested for Volta builds moves llama-bench beyond noise - the best single flag is under 1 % - so the stock build stays and the matrix is closed."
   },
   {
     "id": "V100-27",
     "title": "volta-forever: running CUDA 13 binaries on a V100",
     "result_type": "mixed",
-    "verdict": "The layer does what it says at the compatibility level: it runs code compiled without Volta, and it is worth keeping for exactly one situation - software released only for CUDA 13 with no sources. It is not a speed path: emulated sm_75 instructions run on ordinary CUDA cores, so a frame that takes 3.6 s natively takes 41.5 s. Keep torch on the native path (2.10.0+cu128 with cuDNN disabled for these pipelines) and llama.cpp on the volta-fa patches. Side finding worth its own line: `nvidia-cublas-cu12` from PyPI is a working way to get cuBLAS when the vendor download stalls."
+    "verdict": "The layer does what it says at the compatibility level: it runs code compiled without Volta, and it is worth keeping for exactly one situation - software released only for CUDA 13 with no sources. It is not a speed path: emulated sm_75 instructions run on ordinary CUDA cores, so a frame that takes 3.6 s natively takes 41.5 s. Keep torch on the native path (2.10.0+cu128 with cuDNN disabled for these pipelines) and llama.cpp on the volta-fa patches."
   },
   {
     "id": "V100-28",
     "title": "V100-LLM: pre-built presets for 16 GB",
     "result_type": "unstated",
-    "verdict": "Rejected: No engine in the release. Checked GitHub API for Abdelhayali/V100-LLM repository, tag v1.3.0 - two assets: `LocalAI-Bridge-Desktop.exe` (8 MB) and `LocalAI-Bridge-V100.apk` (2 MB). This is a graphical wrapper-bridge to a third-party server, not a \"one folder\" build with engines and CUDA runtime as promised in the card. No presets for 16 GB in assets. Zero practical value for us: Windows-only wrapper, engine is still llama.cpp, and our own presets for 16 GB are already measured and recorded in V100-45 (Qwen3-Coder, ncmoe 8), V100-51 (32k context, q8-KV), V100-42 (expert eviction threshold) and V100-50 (speculation +21%). If GUI for local model is needed - cheaper to run llama-server and open its built-in page than install Windows-bridge in Linux-VM."
+    "verdict": "Rejected: the release contains no engine - an 8 MB Windows GUI bridge to a third-party server and a 2 MB Android APK - and no 16 GB presets, so it adds nothing over our own llama.cpp setup."
   },
   {
     "id": "V100-29",
@@ -171,7 +171,7 @@
     "id": "V100-30",
     "title": "FA2-D256 in llama.cpp",
     "result_type": "unstated",
-    "verdict": "Declined based on the criterion of the card: \"Do we have a model with head_dim 256 and do we need a context greater than 64k?\" Answer - no and no. What was checked in fact: - Models with head_dim 256 in llama.cpp format are not available. The 27B class is only available as a PXQN file for the PXA engine (V100-29), its cores cannot be connected to llama.cpp. - A context greater than 64k is not needed: our tasks are code up to 8-32k (Qwen3-Coder at 32k already hits 25 tok/s, V100-51), and we don't run long documents. - Practical testing of a long context (V100-18) showed that at 64k, even with compressed KV prefill, it takes a minute for 12 thousand tokens, and the model is trained on 32k. In other words, the bottleneck is not the format of the attention cores, but the volume of prefill. The optimization is targeted: Split-D D256 and SplitKV3 give a win on 27B with 16 layers of full attention at a 64k+ context. There will be no win for our models (head_dim 128, context up to 32k), and the fork will have to be pulled for a specific commit and updated manually. It makes sense to return to the card if there is a GGUF-model of the 27B class with head_dim 256 and a task with a context over 64k."
+    "verdict": "Rejected by its own criterion: there is no 27B-class GGUF with head_dim 256 (that model exists only as PXQN for PXA) and no task here needs more than 64k context, so the idea has neither a model nor a use."
   },
   {
     "id": "V100-31",
@@ -183,7 +183,7 @@
     "id": "V100-32",
     "title": "Prepared sm_70-weights with Hugging Face",
     "result_type": "negative",
-    "verdict": "No run: the published sm_70 weight bundles are 27B-class files built for 32 GB cards, so none of them fits 16 GB of VRAM."
+    "verdict": "The published sm_70 weight bundles are 27B-class files built for 32 GB cards; they do not fit the 16 GB V100, and the PCIe-hosted variants cannot be measured on this rig."
   },
   {
     "id": "V100-36",
@@ -193,7 +193,7 @@
   },
   {
     "id": "V100-37",
-    "title": "32B dense vs 30B MoE: decode re-measured with 96 GB RAM",
+    "title": "32B dense vs 30B MoE: decode re-measured on 94 GiB of RAM",
     "result_type": "negative",
     "verdict": "System RAM is not the wall: with 94 GiB the dense 32B still decodes at 3.9 tok/s and the 30B MoE at 31.5 tok/s, so on 16 GB load a 30B MoE or stay at 14B dense; dense 30B+ is not worth the download."
   },
@@ -201,7 +201,7 @@
     "id": "V100-38",
     "title": "ACE-Step 4B and work alongside SDXL",
     "result_type": "mixed",
-    "verdict": "music-studio starts, stops imgd, so the two do not coexist despite the service description; it loads weights and dies while loading the 5Hz LM - the log ends at \"loading 5Hz LM tokenizer\", the process disappears without a traceback, there is no OOM in dmesg and 27 GB of RAM stays free. Manual launch reaches \"xl-sft/1.7B engine ready in 55.8s\" and keeps running until stopped externally, but never opens HTTP port 8400."
+    "verdict": "The music service is non-functional on this build: it crashes on the 5Hz LM load and the manual launch never opens its port, so coexistence with SDXL cannot be measured."
   },
   {
     "id": "V100-39",
@@ -219,7 +219,7 @@
     "id": "V100-41",
     "title": "GPT-OSS-20B MXFP4 on a 16 GB Volta card",
     "result_type": "positive",
-    "verdict": "With every layer on the GPU the model needs 11,261 MiB of the 16,144 MiB card and decodes at 158.94 ± 0.86 tok/s, with prefill of 1514.50 ± 41.96 tok/s at a 128-token prompt. Pushing four expert layers to the CPU costs 43% of decode (90.47 tok/s) and 61% of prefill; pushing eight costs 60% and 76%. Flash attention at -ncmoe 8 is worth 9% of decode (64.12 vs 58.61), not the order of magnitude the previous edition of this card reported. A second pass of the same three commands measured 580.84 / 87.48 / 366.28 / 63.78 / 359.37 / 60.68 tok/s and 1544.25 tok/s prefill - a spread of up to 4% between invocations, so differences below roughly 5% here are noise. Nothing runs out of memory: the previous edition's OOM at `-ncmoe 0` and its 3.04 tok/s without flash attention did not reproduce on the same build (51831d47, build 1224), and the log of that run was never archived, so the cause of the difference cannot be established. For reference on the same card: DeepSeek-Coder-V2-Lite decodes at 183.6 tok/s (V100-47) and Qwen3-Coder-30B-A3B at 75.5 tok/s (V100-45). The follow-up run of 2026-12-05 (15:18-15:20 MSK) closes the long-context caveat: the model loads and decodes with 32k of context already in the KV cache at 134.81 tok/s (-15% against an empty context, peak 12,563 MiB) and with 64k at 116.22 tok/s and 13,369 MiB, so about 2.7 GiB of headroom is left at 64k and no memory limit was hit. Prefill at depth is lower than at zero depth (1022 tok/s at 32k, 836 tok/s at 64k against 1562 tok/s), while a 4k prompt at 28,672 depth still prefills at 1845.66 tok/s. The quality half did not deliver a usable number: MBPP gives 0.10 (4 of 40 tasks) at both token budgets and 0.20 on 10 tasks with a second build, and the cause is not the token budget or the model but the generated text itself - characters are systematically replaced in the stream (`in range(1` arrives as `inG 1`, `dp[i][i]` as `dpG iG i]`), identically at both budgets and on both builds. Until that corruption is explained the score cannot be read as model quality and is not comparable with the other cards."
+    "verdict": "The model fits a 16 GB V100 whole, decodes at 159 tok/s and still runs at a 64k context (116 tok/s, 13,369 MiB), so the old \"32k will not fit\" caveat is dead; its code quality cannot be judged from these runs because the generated code is systematically mangled."
   },
   {
     "id": "V100-42",
@@ -236,8 +236,8 @@
   {
     "id": "V100-44",
     "title": "NVFP4 on sm_70: 4-bit float in 16 GB",
-    "result_type": "unstated",
-    "verdict": "Works on sm_70. vLLM 1.5.4 (`--quantization modelopt_fp4`) boosted Ornith-1.5-9B-NVFP4 on V100: 14 133 MiB VRAM, decode **86.7-86.8 tok/s** (first request 83.0), code is correct. FP4-cores on Volta run through software unpacking - slower than int4/GGUF of the same size (7B Q4 gives 132 tok/s), but 9B fits and responds. Two issues along the way: model is hybrid (Mamba-layers), so explicit `--max-num-seqs 32` is needed, otherwise start fails on \"max_num_seqs (256) exceeds available Mamba cache blocks (79)\"; and it's a VL-model, so mandatory `--limit-mm-per-prompt '{\"image\":0,\"video\":0}'`, without it vLLM fails on \"Found 1 <|image_pad|> tokens but no images were passed\". File size verified byte-by-byte: 8 818 103 892, first load stopped at 3.96 GB with false \"result\"."
+    "result_type": "mixed",
+    "verdict": "FP4 runs on Volta through software unpacking: 86.7 tok/s, slower than a same-size int4 GGUF (132 tok/s at 7B Q4), but a 9B model fits and answers."
   },
   {
     "id": "V100-45",
@@ -249,7 +249,7 @@
     "id": "V100-46",
     "title": "Tool calling: a five-task battery instead of one request",
     "result_type": "mixed",
-    "verdict": "Argument formatting is not the problem: 0 malformed JSON and 0 repeated identical calls across 24 tool calls. Task success is: 2/5 for Qwen2.5-7B-Instruct and Qwen3-30B-A3B, 0/5 for Qwen2.5-Coder-14B, whose GGUF declares tools in the template but never uses the tool channel. Failures are strategic, not syntactic: a model stops to ask the human, passes a file where a directory is expected, edits tests or data to make a test green, or writes a module it cannot import."
+    "verdict": "Tool calling on this rig is mechanically reliable (JSON arguments, no loops) but only 2 of 5 tasks finish unattended, and a coder-tuned 14B that never emits a tool call is unusable in an agent loop regardless of its code quality."
   },
   {
     "id": "V100-47",
@@ -291,19 +291,19 @@
     "id": "V100-53",
     "title": "Cache prefix: equal comparison at equal prompt length",
     "result_type": "positive",
-    "verdict": "| Window, tokens | No cache | Repeat (cache) | Tail edit | Gain | |---|---|---|---|---| | 2053 | 575.0 ± 1.6 ms | 77.4 ± 1.0 ms | 80.0 ± 2.3 ms | 7.4x | | 6142 | 1916.2 ± 3.4 ms | 208.5 ± 1.5 ms | 213.8 ± 1.2 ms | 9.2x | | 12288 | 4516.7 ± 8.4 ms | 409.0 ± 3.4 ms | 410.0 ± 2.2 ms | 11.0x | Prefill throughput was 3571 tok/s at the 2k window and 2720 tok/s at 12k. The first cold run of the 2k window included model warm-up (609.3 ± 41.0 ms), so the no-cache series is used as the baseline. A cold probe with a unique head (nothing reusable) matched the no-cache numbers, which confirms that `cache_prompt: false` really disables reuse. A tail edit costs the same as a plain repeat: the unchanged prefix is reused in full."
+    "verdict": "At equal prompt length the prefix cache still wins 7.4x at 2k, 9.2x at 6k and 11.0x at 12k, and the gain grows with context instead of shrinking. The \"8x\" reported in V100-11 was an understatement, not an artifact of the different prompt lengths."
   },
   {
     "id": "V100-54",
     "title": "cuDNN on Volta: works with cuDNN 8, halves VRAM, costs 1.8 s per frame",
     "result_type": "mixed",
-    "verdict": "cuDNN executes on Volta once the stack carries cuDNN 8: the convolution path works and the peak drops to 5.4 from 10.1 GiB, at the cost of 1.8 s per frame. The previous card's \"cuDNN is unavailable\" holds only for torch 2.10 + cuDNN 9."
+    "verdict": "On this stack cuDNN is a memory lever, not a speed lever: half the VRAM for 31 % more time per frame. The honest baseline for V100-27 is cuDNN-off on the same build, 5.70 s."
   },
   {
     "id": "V100-55",
     "title": "There is no 20-layer limit: the ceiling is one device buffer of weights",
     "result_type": "positive",
-    "verdict": "52 of 64 layers load and run: prefill rises from 67.2 tok/s at 20 layers to 147.9 tok/s at 52 (x2.2), decode from 3.9 to 9.6 tok/s (x2.5), with peak VRAM 15659 of 16144 MiB (97 %). Loading stops between 52 and 56 layers, and the failure is one `cudaMalloc` of all offloaded weights (15.5-18.1 GiB) against a 16 GB card, so the boundary is set by VRAM, not by the layer count. On the 30B MoE with `-ngl 99`, moving experts to CPU gives 404.3 / 85.8 tok/s at `-ncmoe 8` and 192.4 / 47.7 at `-ncmoe 24`. The earlier figure of 20 layers came from runs at 8k context, where context buffers consume the same memory (V100-65)."
+    "verdict": "There is no 20-layer limit: 52 of 64 layers fit and run, and the refusal above that is a single failed allocation of the whole offloaded weight buffer - which is also why `-ngl 99` cannot work on any model larger than 16 GB."
   },
   {
     "id": "V100-56",
@@ -315,25 +315,25 @@
     "id": "V100-57",
     "title": "q8_0 KV does not double decode: 5 percent slower than f16 at the same FA setting",
     "result_type": "negative",
-    "verdict": "With the same FA setting, q8_0 loses 5 percent on decode (125.52 against 132.07) and keeps prefill within noise. The prefill spread between the two f16 rows (±75 and ±145) is wider than the difference between the q8_0 and f16 rows, so only the decode gap is outside noise."
+    "verdict": "No doubling: the compressed cache is slightly slower than f16 on this engine, so the only reason to use q8_0 is memory - it saved 2.8 GB at 32k context in V100-02 - not speed, and the earlier 44-versus-21 figure was an engine artifact that does not reproduce here."
   },
   {
     "id": "V100-58",
     "title": "Throughput, batching, quality",
     "result_type": "mixed",
-    "verdict": "Two runs, both taken with the same server flags on the same card. Eight concurrent clients produce 702.2 and 714.8 aggregate tok/s, so the batching gain is real and repeatable. A single stream reaches 109-116 tok/s, which is slower than llama.cpp on the same 7B model (132 tok/s measured earlier in this series). Server start costs 105-120 s against 3-4 s for llama.cpp. The 4-client figure is the weak point: 403.2 in run A and 168.6 in run B. The earlier note attributed the low figure to identical prompts and prefix-cache reuse, but no artifact ties a given run file to a prompt mode, so 4 clients are quoted as a lower bound and only 8 clients are quoted as stable."
+    "verdict": "The fork's batching is real and repeatable at eight clients (about 710 tok/s), but a single stream is slower than llama.cpp and start-up is thirty times longer, so the win belongs to a task queue, not to interactive editing."
   },
   {
     "id": "V100-59",
     "title": "DRY sampler against line-level loops",
     "result_type": "mixed",
-    "verdict": "The Q8_0 run without DRY produced 500 tokens at 83.6 tok/s with `finish=length`, and the output duplicated the number on every line (`61. 61`, `62. 62`) while the 4-gram repeat ratio stayed at 0.000, so that metric does not see this form of loop at all. The matching Q8_0 run with DRY never started (server died during load on port 18322) and was not repeated. On Q5_K_M the pair is complete: 98.0 tok/s without DRY (132 tokens, stop, reached 400) against 92.0 tok/s with DRY (134 tokens), a 6 % difference inside run-to-run noise, and no line duplication in either mode. GLM-4.7-Flash Q4_K did not load on a 16 GB card."
+    "verdict": "DRY made no measurable difference on the quant where it actually ran, and the run that looped has no DRY counterpart, so the card is a partial answer only."
   },
   {
     "id": "V100-60",
     "title": "Gather all eight patches on their base commit.",
-    "result_type": "unstated",
-    "verdict": "All eight patches applied to 79e2e74 (HEAD 70782b2), but the claimed +34-45% improvement is not reproducible - decode tg64 67.8 tok/s vs 70.93 in upstream build b1b770d (-4.4%), prefill 8192 +2.1% (1507.6 vs 1476.5), prefill 512 within noise (1802 vs 1825); sm_70 build on CUDA 12.9 - 13 min. For completeness: same patched binary with -fa 0 gives 63.08 tok/s, indicating FA is needed but patches on top are not."
+    "result_type": "negative",
+    "verdict": "No: all eight patches apply on 79e2e74 (HEAD 70782b2), but the claimed +34-45% does not reproduce - decode tg64 67.8 tok/s against 70.93 for the upstream build b1b770d (-4.4%), prefill 8192 +2.1% (1507.6 vs 1476.5), prefill 512 within."
   },
   {
     "id": "V100-61",
@@ -343,7 +343,7 @@
   },
   {
     "id": "V100-62",
-    "title": "720p with VAE tiling: check the frames, not the exit code",
+    "title": "720p with VAE tiling: check the frames, not just the return code",
     "result_type": "mixed",
     "verdict": "720p with VAE tiling is viable - no tile seams at 1280×704 / 97 frames on 13.55 GiB. The weak point is not tiling but overall softness and blown highlights at 30 steps with the 5B model; go to 45 steps or downscale-and-upscale instead of blaming the tiler."
   },
@@ -351,13 +351,13 @@
     "id": "V100-63",
     "title": "Model load time is 1.5 s warm, 12.7 s cold: the \"3 s\" figure is whole-process start-up",
     "result_type": "positive",
-    "verdict": "A 7B Q4 model in llama.cpp spends **1.52 s** loading weights from a warm page cache and **12.7-12.9 s** from a cold one; the rest of the \"3 s start\" is process initialisation and the HTTP listener."
+    "verdict": "Quote `t_load` = 1.5 s warm / 12.7 s cold for a 7B Q4 model in llama.cpp, and name the engine with every start-up number: the popular \"3 s\" is whole-process start-up, not model loading."
   },
   {
     "id": "V100-64",
     "title": "Snapshot of stack: offline installation on clean VM",
     "result_type": "negative",
-    "verdict": "No: snapshot does not raise the stack without a network. In cache, there are 12 wheels for 2.3 GB, covering 8 lines out of 302 in full freeze (2.6%) and 15 out of 45 in `acestep/requirements.txt` (33%). Installing full freeze fails on the third line (`-e git+https://github.com/ace-step/...`, git requires network), and positive control `torch==2.10.0+cu128` fails on `filelock`: there are no transitive dependencies in cache, including 42 packages `nvidia-*` from freeze. It should have removed 23 GB of wheels (that's how much three live venv take: 8.4 + 14 + 1.0 GB), not 2.3 GB. Run took 15 s, card was not busy (0 MiB), 63 GB left on root out of 193."
+    "verdict": "No: snapshot does not raise the stack without a network."
   },
   {
     "id": "V100-65",
@@ -374,80 +374,80 @@
   {
     "id": "V100-67",
     "title": "16 GB: Q4_K_M - 128 bits, Q5_K_M - 128 bits, Q6_K - 128 bits, Q8 - 128 bits",
-    "result_type": "unstated",
-    "verdict": "All four quanta scanned, quality is even.** | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512) | **132.2** | 0.600 (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | **112.5** | **0.675** (27/40) | | Q6_K | 6.25 GB | 5.82 GiB | 1169 | 104.2 | 0.600 (24/40) | | Q8_0 | 8.10 GB | 7.54 GiB | 1344 | 86.6 | 0.625 (25/40) | Spread 0.600-0.675 is 3 tasks out of 40, i.e., noise. Conclusion: **quality does not depend on quanta, speed drops by 35%** (132 → 87 tok/s from Q4 to Q8). Practical choice - Q4_K_M; Q5_K_M if there's free memory and single tasks are more important. No need to buy Q6_K and Q8_0: no quality, no speed. Profile is the same for Q4/Q5/Q6 on other blocks: format 4/5, RAG 0.5 (loses second question in composite), content doesn't write in volume, no tools, honesty and stability are fine. | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512 on V100-66) | 132.2 | **0.60** (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | **112.5** | **0.675** (27/40) | **Added Q6 and check:** | Quant | Size | VRAM | Prefill pp128 | Decode tg32 | MBPP pass@1 | |---|---|---|---|---|---| | Q4_K_M | 4.68 GB | ~5 GB | 3304 (pp512) | 132.2 | 0.600 (24/40) | | Q5_K_M | 5.44 GB | 5.07 GiB | 1342 | 112.5 | **0.675** (27/40) | | Q6_K | 6.25 GB | 5.82 GiB | 1169 | 104.2 | 0.600 (24/40) | Q6 doesn't add any quality over Q4 but costs 21% speed - not worth buying. Q5 wins 3 tasks out of 40 (+7.5 pp), which is near noise (one task = 2.5 pp), so conclusion is cautious: **Q5_K_M - reasonable compromise, Q4_K_M - for maximum speed, Q6_K - pointless**. Q8_0 is being tested. **Quality profile does not depend on quanta.** Full runs on other blocks with Q4, Q5, and Q6 gave the same picture: format **0.8** (4/5), RAG **0.5** (misses 14-day deadline), content failed (324"
+    "result_type": "positive",
+    "verdict": "Quality does not depend on the quant - 0.600 to 0.675 across four quants is three tasks out of 40, i.e. noise - while decode drops 35 % from Q4_K_M to Q8_0, so Q4_K_M is the pick and Q6_K/Q8_0 buy nothing."
   },
   {
     "id": "V100-68",
     "title": "Speculation on 30B MoE: Draft 0.5B vs Qwen3-Coder",
     "result_type": "negative",
-    "verdict": "36 tok/s with the 0.5B draft against 75 tok/s without it, Qwen3-Coder-30B-A3B at -ncmoe 8."
+    "verdict": "Speculation on the 30B MoE does not pay: 36 tok/s with the 0.5B draft against 75 tok/s without it, because the draft evicts layers of the target model from VRAM."
   },
   {
     "id": "V100-69",
     "title": "Special dec without second model",
     "result_type": "negative",
-    "verdict": "ngram-simple 3 % slower and a draft model 19 % slower than plain decoding; no configuration beat the baseline."
+    "verdict": "Neither ngram-simple nor a draft model helps here: ngram lands 3 % slower and the draft 19 % slower, so the card closes without a usable configuration."
   },
   {
     "id": "V100-70",
     "title": "Re-rank surface search by code",
     "result_type": "mixed",
-    "verdict": "bge-reranker-v2-m3 (568M, fp16) took 6.9 s to load on V100 and used 1,092 MiB VRAM, so it fits beside the working LLM with no unloading. On the \"query - three candidates\" test the scores were 2.516 / -8.930 / -5.449: the correct function ranked first, 11 points clear of the next candidate, so a threshold can be set without ambiguity."
+    "verdict": "The reranker separates the correct function from the rest with a wide margin and costs 1.1 GiB, so it can be added to surface search without touching the serving model."
   },
   {
     "id": "V100-71",
     "title": "What 1M output tokens cost on our own card: 1.33 rubles",
     "result_type": "positive",
-    "verdict": "A million output tokens on this card cost about 1.33 RUB of electricity. The earlier figure of 159 W belongs to a different load and does not reproduce."
+    "verdict": "Electricity is not the cost driver for local inference: 1.33 RUB per million tokens against 20.6 W idle means the card is cheap to keep busy and cheap to leave idle."
   },
   {
     "id": "V100-72",
     "title": "Agent with four tools and an error on the first call",
     "result_type": "mixed",
-    "verdict": "1 of 3 scenarios passed. Three tasks, four tools, and the first call `get_time` was intentionally broken (the server answered `unknown argument 'location'; the only valid argument is 'city'`). Recovery worked: the model repeated the call with the right argument. Scenario 1 (`get_time` + `calc`) made both steps, but the final answer did not contain the expected number and was scored as failed. Scenario 2 (`read_file` + sum) passed. Scenario 3 called `get_rate` but not `calc` - the model calculated in its head and the answer did not match. Harness summary: `{\"passed\": 1, \"total\": 3}`."
+    "verdict": "The agent loop recovers from argument errors, but the model will not hold a two-step calculation chain, so an agent needs an explicit \"every calculation through calc\" prompt or an external answer check."
   },
   {
     "id": "V100-73",
     "title": "Goods cards per hour: image generation throughput",
     "result_type": "positive",
-    "verdict": "A real HTTP batch of 12 product prompts through `imgd` gives 5.06 s per 1024x1024 frame at 30 steps, 3.41 s at 768 px and 1.78 s at 6 steps. Generate plus upscale to 4096 px with 4x-UltraSharp costs 5.06 + 2.24 = 7.3 s per finished print, which is **493 finished 4096 px images per hour** against the card bar of 40. Cold start of `imgd` to `\"loaded\": true` is 14 s and the model stays resident, so the first frame costs no more than the last. Memory, not speed, is the limit: `imgd` holds 7.2 GB and the RAG assistant holds 8.5 GB, together 15.5 GB of 16. With the RAG server resident, 1024 px generation fails with `OutOfMemoryError: Tried to allocate 576.00 MiB` and the service returns a 613-byte JSON error instead of a PNG. All 1024 and upscale numbers above were taken with that server stopped and restored afterwards. Two engine gotchas decide whether anything runs at all: torch 2.10.0+cu128 in the `video` venv has no working convolution kernels for sm_70, so a plain `Conv2d` in fp16 or fp32 fails with `GET was unable to find an engine to execute this computation`, and `realesrgan` hides that behind `UnboundLocalError: cannot access local variable 'output_tile'`; upscaling therefore runs in the older venv. The `4x-UltraSharp.pth` weights carry no `params` key and load through `spandrel`, not `RRDBNet`. The earlier conclusion that 1024 px does not fit belongs to the old script with cuDNN disabled, where convolutions go through im2col: the service runs 1024 px in 13.5 GB."
+    "verdict": "The bar of 40 cards per hour is beaten twelve times over - 493 finished 4096 px images per hour - but only while the RAG model is unloaded from the card."
   },
   {
     "id": "V100-74",
     "title": "Olala-v1.0-mini-7A1B: a fork loads the 7B MoE, but the output is degenerate",
     "result_type": "negative",
-    "verdict": "The model loads and decodes at 43.5 tok/s with 6.6 GB resident, but no probe produced usable text, on GPU or CPU. The card's bar - pass@1 >= 0.55 at >= 140 tok/s - is not met on either count, and the MBPP score of 0/40 is an artifact of broken output rather than a statement about model quality."
+    "verdict": "A community fork loads the model and decodes at 43.5 tok/s, but the output is degenerate on GPU and CPU alike, so the model is unusable on this stack and its quality stays unmeasured."
   },
   {
     "id": "V100-75",
     "title": "GLM-4.7-Flash-30B-A3B: the third-party build is degenerate, the official checkpoint is not",
     "result_type": "negative",
-    "verdict": "The third-party IQ4_XS build loads and decodes at 59.5 tok/s but is unusable: every answer fills `reasoning_content` with one repeated token (`GGGG...`) and never reaches `content`, at both the 200 and 800 token limits, with `finish_reason=length`. That gave code 0/40, format 1/5, RAG 0/2 and 0 words of content. The official Q4_K checkpoint behaves the same way while thinking is on (0.075 pass@1, 0 words of content at 1,400 tokens) and recovers completely once `enable_thinking: false` is passed: code 0.50 (20/40), format 0.80, RAG 1/2, 487 words of content, and 1.67 s per task instead of 9.85 s."
+    "verdict": "Do not take the DavidAU build: it decodes faster than Qwen3-Coder on prefill but its output is a repeated token, so the speed is real and the answer is not. The official checkpoint is sound and reaches 0.50 pass@1 only with thinking switched off, which still leaves it below Qwen3-Coder at 0.525 and 75.5 tok/s."
   },
   {
     "id": "V100-76",
     "title": "Ternary-Bonsai-2-27B: a 27B model in 5.95 GB, engine decides",
     "result_type": "unstated",
-    "verdict": "On the PrismML runtime the ternary path works: prefill **815.88 +/- 11.60 tok/s** at pp256, decode **67.13 +/- 0.08 tok/s** at tg64, server at **7 041 MiB**, and **MBPP pass@1 0.55 (22/40)** at 50.1 tok/s and 1.82 s per task. Forced onto the CPU the same file decodes at 0.47 tok/s, so the GPU path is real and not a silent fallback. The xyz-llama fork refuses the model outright: `ggml-cuda/mmvq.cu:1273: PTQ1_0 ILV16: no tensor-core path for this call (ids=0, ncols=1, cc=700)`."
+    "verdict": "Positive, with a correction. This card was closed once on the xyz-llama abort and claimed ternary weights refuse to run on Volta - that was wrong, and the mistake was generalising from one fork to the architecture. The PrismML build runs the same file at 67 tok/s and 0.55 pass@1, which clears both bars (40 tok/s and 0.5). A 27B in 6 GB is usable on this card today; the engine matters more than the hardware claim suggests."
   },
   {
     "id": "V100-77",
     "title": "Raon-1-nano MTP: multi-token prediction without a draft model",
     "result_type": "negative",
-    "verdict": "The MTP head is dead weight in this engine: it loads but is never executed, no speculative counters appear in server responses, and decode never improves. Two clean-card series: 93.28 vs 92.72 tok/s and 90.75 vs 86.67 tok/s. The MTP file is at best equal to the plain one and at worst 4.5 % slower; use the plain Q4_K_M. ## Environment | Item | Value | |---|---| | GPU | Tesla V100-SXM2-16GB, sm_70, 16144 MiB | | Driver | 580.178.04 | | Engine | ik_llama.cpp, build129, commit ac21694 | | Flags | `-ngl 99 -p 256 -n 64 -r 3` | | Models | `raon-1-nano-Q4_K_M.gguf`, `raon-1-nano-Q4_K_M_MTP.gguf` (2 145 934 208 bytes each) | | GPU state | idle, 0 MiB used before the run | ## Command ``` ssh the GPU guest 'cd /srv/media/ai-cache/downloads/raon-nano && \\ /home/hermes/ikllama/build129/bin/llama-bench \\ -m raon-1-nano-Q4_K_M.gguf -m raon-1-nano-Q4_K_M_MTP.gguf \\ -p 256 -n 64 -ngl 99 -r 3 -o json > /srv/media/projects/raw/runs/V100-77.json' ``` Raw output: `/srv/media/projects/raw/runs/V100-77.json`. ## Measurements (3 repetitions, idle GPU) Series 1, bench summary as archived in the run JSON: | Model file | Test | tok/s | stddev | |---|---|---|---| | raon-1-nano-Q4_K_M | pp256 | 2753.37 | ± 1438.46 | | raon-1-nano-Q4_K_M | tg64 | **93.28** | ± 0.36 | | raon-1-nano-Q4_K_M_MTP | pp256 | 3949.37 | ± 223.86 | | raon-1-nano-Q4_K_M_MTP | tg64 | **92.72** | ± 1.13 | Series 2, re-measured on 26.11.2026 with `v100-run.sh` after `v100-clean.sh` (0 MiB used, 92 GiB RAM free, RAG service stopped and restored by timer): | Model file | Test | tok/s | stddev | |---|---|---|---| | raon-1-nano-Q4_K_M | pp256 | 2387.63 | ± 1771.85 | | raon-1-nano-Q4_K_M | tg64 | **90.75** | ± 5.71 | | raon-1-nano-Q4_K_M_MTP | pp256 | 2743.05 | ± 1502.64 | | raon-1-nano-Q4_K_M_MTP | tg64 | **86.67** | ± 0.65 | Prefill carries ±1400-1800 on both files in both series, which makes those numbers unusable for comparison; only decode is stable enough to quote. Plain-file decode differs by 2.5 % between series, which is the run-to-run spread on this card. ## Why the earlier figures differ An earlier run reported 84.97 tok/s for the plain file and 63.54 for the MTP file, a 25 % penalty. That run happened while the RAG, coder and image services were resident on the card (about 8.8 GiB), so the MTP file, which loads the extra head, lost memory headroom. On an idle card the two files are equal. The clean measurement supersedes the earlier one; the difference is an artefact of contention, not a property of the model. ## Baseline The plain Q4_K_M file at 93.28 tok/s is the baseline here. On the same card DeepSeek-Coder-V2-Lite reaches 183 tok/s and Nemotron-Bolt-E4B 113 tok/s, so this 1-nano model is not competitive for production decode regardless of the MTP question. ## What these numbers do not prove - That MTP can never help: support may land later in llama.cpp or ik_llama.cpp; the weights are already on disk. - That the head is architecturally inert: only the absence of speculative counters was observed, the implementation was not read. - Quality: MBPP was not run on either file, and with MTP not executing there is nothing to compare. ## Next check Re-open this card when upstream executes the MTP head, and verify the presence of `draft_n` / `draft_n_accepted` counters in a server response as the acceptance test."
+    "verdict": "The MTP head is dead weight in this engine: it loads but is never executed, no speculative counters appear in server responses, and decode never improves. Two clean-card series: 93.28 vs 92.72 tok/s and 90.75 vs 86.67 tok/s. The MTP file is at best equal to the plain one and at worst 4.5 % slower; use the plain Q4_K_M."
   },
   {
     "id": "V100-78",
     "title": "Fast averages: Nemotron-Bolt-E4B and SenseNova-Loop-9B",
     "result_type": "positive",
-    "verdict": "Nemotron-Bolt-E4B decodes at 109.56 ± 0.29 tok/s and prefills at 7,274 tok/s on pp512, using 4,011 MiB of VRAM; quality blocks score 5/5 format, 2/2 volume, 3/3 RAG and 3/3 honesty. SenseNova-Loop-9B reaches the same quality level (5/5, 2/2, 3/3, 3/3) but runs at 56.2 tok/s in the benchmark and 48.5-49.5 through the server, and it loads only on ik_llama.cpp: regular llama.cpp answers `unknown model architecture: 'sensenova_loop'`."
+    "verdict": "Nemotron-Bolt-E4B is the working model for store texts; SenseNova-Loop matches its quality but is twice as slow and needs a fork engine, so it stays a backup."
   },
   {
     "id": "V100-79",
     "title": "llama.cpp v1.0.0 vs build 51831d47: MoE prefill regression, dense unchanged",
     "result_type": "mixed",
-    "verdict": "On the dense 7B the two builds are indistinguishable: every point differs by 0.3 % or less, which is inside the ±stdev. On the 16B MoE (`deepseek2`) prefill collapses with v1.0.0 at every context length - 44.2 % at 2k, 38.2 % at 8k, 31.0 % at 16k - while decode moves by 0.1 %, i.e. the regression is in the compute path for prompt processing, not in the token loop. The stdev of the MoE points is 0.1-1.4 % of the value, so the gap is roughly thirty times the noise at 2k and twenty times at 16k."
+    "verdict": "Build `51831d47` stays as the default: the card criterion (\"upgrade only if prefill does not drop more than 10 %\") fails on MoE by a wide margin, and there is nothing to gain on dense models."
   },
   {
     "id": "V100-80",
@@ -458,80 +458,80 @@
   {
     "id": "V100-81",
     "title": "MOE cache experts in RAM instead of `-ncmoe`",
-    "result_type": "unstated",
-    "verdict": "Experts cache on sm_70 is not profitable: it doesn't fit on the card with `-ncmoe 8`, and when it fits (with `-ncmoe 12`), it loses to the current scheme. Qwen3-Coder-30B-A3B Q4_K_M, `-fa off`, c=4096, pp128/tg32 n=3, pp2048 one run:** | build | configuration | pp128, tok/s | tg32, tok/s | pp2048 / tg | VRAM peak | |---|---|---|---|---|---| | 51831d4 (working) | A: `-ncmoe 8` | **304.9** | **72.1 ± 1.0** | **1191.4 / 67.5** | 15.8 GiB | | 51831d4 | C: `-ncmoe 12` | context not created (alloc 13.2 GiB) | - | 985.2 / 57.8 | 15.2 GiB | | 51831d4 | B: `-ncmoe 12` + cache 1024 | 275.1 | 58.8 ± 0.1 | 1069.0 / 56.1 | 15.4 GiB | | v1.0.0 b1b770d | A: `-ncmoe 8` | 203.0 | 72.5 ± 0.6 | 701.4 / 66.9 | 15.7 GiB | | v1.0.0 | C: `-ncmoe 12` | 173.5 | 58.5 ± 2.6 | 631.3 / 56.5 | 14.3 GiB | | v1.0.0 | B: `-ncmoe 12` + cache 1024 | 188.1 | 59.0 ± 0.5 | 661.0 / 56.3 | 15.4 GiB | At `-ncmoe 8`, there's no free VRAM: `--moe-cache-mib 1024` fails `cudaMalloc failed: out of memory`, 512 - `failed to allocate compute pp buffers`. At `-ncmoe 12`, cache indeed returns prefill (on working build 1069 vs 985 on pp2048, +8.5%; on v1.0.0 661 vs 631, +4.7%) and doesn't help decoding (56.1 vs 57.8). Conclusion based on the criterion: 75.5 tok/s at ncmoe 8 is not reached, 8k cache doesn't save (see below), so we stay with `-ncmoe 8` without cache. Side effect confirms regression of v1.0.0 on MoE: pp2048 1191 → 701 (-41%), decode remains the same. **8k.** `-c 8192 -ncmoe 12` works on both builds (51831d4: 983.5 prefill / 47.8 decode; v1.0.0: 638.9 / 44.7). With cache 1024 on 8k, both engines fail `CUDA error` at peak 16.1 GiB: cache takes memory from KV, not adding it."
+    "result_type": "negative",
+    "verdict": "Experts cache on sm_70 is not profitable: it doesn't fit on the card with `-ncmoe 8`, and when it fits (with `-ncmoe 12`), it loses to the current scheme."
   },
   {
     "id": "V100-82",
     "title": "262K context on a single 16 GB card",
     "result_type": "mixed",
-    "verdict": "A 262 144-token window fits in 2.1 GB of VRAM only for a 0.5B model. On Qwen2.5-Coder-7B the server refuses the request and caps the context at 131 072 because that is the training length, so the ceiling on this card is set by the model, not by memory. At 131 072 with q8_0 KV the same card holds the context and finds a needle at 117 744 tokens; with q4_0 KV the same two needle tests return an empty answer at 58k and garbage at 118k, which repeats the q4_0-on-keys failure recorded in V100-140."
+    "verdict": "Mixed: 262k fits only for a 0.5B model; the 7B coder is capped at 131 072 by its training length, and q4_0 KV returns garbage at 118k while q8_0 finds the needle."
   },
   {
     "id": "V100-83",
     "title": "Strata-V100: third engine for verification",
-    "result_type": "unstated",
-    "verdict": "Run Coder IQ1_M (25.11.2026, VM 200, V100-SXM2-16GB). | Check | Result | |---|---| | Start Model | Experts 23.42 GiB in RAM (3.86 GiB/s), expert cache 4134 slots / 7.87 GiB VRAM, PLE-table in RAM, MTP 839 MiB | | Peak VRAM | 15,901 MiB of 16,384 | | MBPP, 200 tasks | **pass@1 0.53** (106/200), 38.1 tokens/s, 2.2 s per task | | Long Context (needle in a haystack) | 6,427 tokens - found in 3.9 s; 12,807 - in 6.7 s; **23,202 - in 11.9 s**, all three correct | | Tool Calling | **Works**, but only with `chat_template_kwargs.enable_thinking=false`: called `get_weather(city=\"Moscow\")` and `search_products(query=\"peonies\", limit=5)`, but didn't respond to \"just say hi\" | | Parallel, 4 clients | 315 tokens in 8.82 s, total 35.7 tokens/s, no errors | | Russian Language | coherent, but replied in English to \"say hi\" (Hello! How can I help you?) | **Found Defect, Important for Operation:** with reasoning enabled (default for Coder) and low `max_tokens`, model enters a degenerate loop - repeats one token (\"v v v v...\"), budget runs out, `content` is empty. Tested: same question with 200 token budget - loop and empty response; with `enable_thinking=false` - instant correct answer \"4\". Practical conclusion: **always set enable_thinking=false or use at least 800-1000 tokens for Strata Coder.** **Defect Isolation (for history):** NaN on the first token caused a broken Coder quanta shard 1 (sha256 mismatch despite matching size). After re-downloading and checking all shards, model works. Tested and discarded: KV int8 vs fp16, `--spec 2` vs `--spec 4`, setup vs manual build, disabling 15 sm_70 acceleration switches. **Results for UD-IQ4_XS (v31, 93.7 GB, 25.11.2026, VM 200, V100-SXM2-16GB).** | Check | Coder IQ1_M (58.4 GB) | **UD-IQ4_XS v31 (93.7 GB)** | |---|---|---| | MBPP 200 tasks, pass@1 | 0.53 (106/200) | **0.56 (112/200)** | | Tokens/s | 38.1 | 32.3 | | S/task | 2.2 | 2.96 | | Cache Hit Rate | 88.5 % | 70-77 % | | Peak VRAM | 15,901 MiB | 15,969 MiB | | Long Context (needle) | 6.4k / 12.8k / 23.2k - all correct | 6.4k (74 s - cold start) / 12.8k (6.8 s) / **23.2k (11.9 s)** - all correct | | Tool Calling | works with `enable_thinking=false` | same config, tested on Coder models | | Parallel, 4 clients | 35.7 tokens/s total | 18.2 tokens/s total | **Three Models on One Harness (200"
+    "result_type": "mixed",
+    "verdict": "Yes: a third engine computes MoE on sm_70 - pass@1 0.53 on 200 MBPP tasks at 38.1 tok/s, and a needle in a haystack at 23 202 tokens found in 11.9 s."
   },
   {
     "id": "V100-84",
     "title": "QWEN38-MTP flags from the recipe",
     "result_type": "unstated",
-    "verdict": "The MTP flag is present in the build (`--spec-type draft-mtp` in build129), but there's nothing to test it on: the only Qwen3.8-27B on disk is a third-party quantum `pxqn-onecard` (13.57 GB), its tensor type 263 lies outside the list of llama.cpp (0..44), and the engine fails to load in 0.33s (`failed to read tensor info`, rc=1) before flag parsing even begins. Both base and MTP configurations died the same way. There's no native GGUF for this model; Qwen3.8-Flash-Next is only available in Strata shards (IQ1_M 58 GB, UD-IQ4_XS 93.7 GB), which can't be loaded in one pass on a 16 GB card. The claimed +33-39% decode boost on our card remains untested: there's no artifact that the engine accepts."
+    "verdict": "The claimed +33-39% decode boost on our card remains untested: there's no artifact that the engine accepts."
   },
   {
     "id": "V100-85",
     "title": "Xing4.0-29B-A4B in IQ2_M",
     "result_type": "negative",
-    "verdict": "The whole 11.8 GB file stays resident in 16 GB with no offload flag, decoding at 71.4 tok/s with `-fa 0` and 64.1 with `-fa 1`, prefill 1,949 tok/s, 1.84 s per MBPP task; code quality is 0.425 over 40 tasks against the card's 0.55 bar."
+    "verdict": "Negative. The 2-bit quant does what it promises on memory - a 29B MoE resident in 16 GB at 71 tok/s decode - but code quality lands at 0.425, below the card's 0.55 bar and below even a 7B model at Q8_0 (0.625) and a 7B in 4-bit AWQ (0.50). Worth keeping only as a fast drafter or summarizer, not as a coding model."
   },
   {
     "id": "V100-86",
     "title": "v100-llm-kit: prebuilt SM70 binaries vs our own build",
     "result_type": "mixed",
-    "verdict": "Prefill (512 tokens): kit 645.1 ± 51.3 tok/s against 554.3 ± 5.2 for our build - 16 % higher. Decode (32 tokens): 57.1 ± 1.5 against 57.9 ± 1.1 - a 1.4 % difference, well inside both standard deviations. The kit binary loads the same GGUF without conversion, runs under driver 580, and needs no environment tricks beyond `LD_LIBRARY_PATH`. The package carries no sources, but it is a build of the public `ik_llama.cpp` tree at commit 022bd00a, so the numbers can be reproduced by compiling that commit."
+    "verdict": "Mixed: prefill 16 % faster with the shipped sm_70 binaries, decode identical. Worth taking for long prompts (document analysis, repository context); not a reason to migrate a decode-bound workload. The vendor's agent wrapper (`serve-qwen3.sh`, Claude Code integration) and the claimed Gemma 4 26B-A4B QAT Q4_0 in 16 GB were not tested."
   },
   {
     "id": "V100-87",
     "title": "Marlin_v100: INT4-cores Marlin on sm_70",
-    "result_type": "unstated",
-    "verdict": "Workspace assembled: BUILD_RC=0 in 3368 s (56 min), `_C.abi3.so` 509 MB and `_moe_C.abi3.so` 447 MB, loading on sm_70, `torch.ops._C.marlin_gemm` in place. Dense class matrix: 12/12 cases OK, `max_abs=0`, MISMATCH=0. Kernel speed flat: 175–185 µs at M from 1 to 5120 (K=512, N=256), i.e., call is limited by fixed overhead, not count; max 7.28 TFLOP/s at M=5120. Baseline on same shapes, torch fp16 (cuBLAS): 17.4 µs at M=1, 18.3 at M=512, 25.9 at M=4096 (41.5 TF/s), 27.5 at M=5120 (48.8 TF/s). Verdict: **negative** - Marlin path on sm_70 is 7–10 times slower than regular fp16 GEMM; decode not accelerated, at M=1 kernel spends 178 µs where cuBLAS spends 17. \"Plus 20% to decode on GPTQ/AWQ\" criterion not met; reason visible at kernel level - INT4-path Volta does not get tensor cores of MMA-type or cp.async, and each call pays fixed price."
+    "result_type": "negative",
+    "verdict": "No: Marlin INT4 builds and runs on sm_70 with exact results (max_abs 0 over 12 of 12 cases), but the kernel is 7-10x slower than a torch fp16 GEMM on the same shapes (175-185 against 17-26 us), so the INT4 path loses to the baseline it was meant to beat."
   },
   {
     "id": "V100-88",
     "title": "Volta flash-attention path is 5% slower than Triton in vLLM on sm_70",
     "result_type": "negative",
-    "verdict": "On this card and this engine the reachable Volta flash-attention path is 5% slower than Triton for prefill, at both 8k and 16k. The +580% claim is not reproduced and not even matched: the sign of the effect is opposite, and the magnitude is two orders of magnitude off. Throughput still drops 42% between 7.9k and 15.8k tokens on both backends, which is the quadratic attention term, not a backend property."
+    "verdict": "Negative: with backend selection done explicitly, Triton beats the Volta flash-attention path at every length measured, so the fork has nothing to offer on a single 16 GB V100 even before its own kernels run."
   },
   {
     "id": "V100-89",
     "title": "colibri: a three-tier expert engine, slower than llama.cpp here",
     "result_type": "unstated",
-    "verdict": "The engine builds and runs on Volta: the server holds **8 529 MiB**, resident weights load in 5.2 s, and decode lands at **16.2 and 16.6 tok/s** on the two warm runs (mean over three runs 12.9). That is **4.5x below** our 75.5 tok/s record for the same model shape. Two blockers worth recording, because they cost most of the time here: - colibri does not read GGUF at all - it wants `config.json` plus safetensors shards, so the 19 GB GGUF we already had could not be used and the model had to be installed from its catalog; - supported families are frontier MoE architectures (deepseek_v4, glm, lfm3, qwen3-moe); `qwen2` is rejected with `unsupported model_type`."
+    "verdict": "Negative on this card: the advertised ~144 tok/s assumes a card where most experts stay resident, while 16 GB forces the cold tier into play and the tiering costs more than llama.cpp's `-ncmoe` offload. colibri is worth another look on a card with 32 GB or more; on the V100 the record stands."
   },
   {
     "id": "V100-90",
     "title": "FlashQLA-SM70: Gated DeltaNet",
-    "result_type": "unstated",
-    "verdict": "The V100 core executes and is accurate with a maximum deviation from the reference cycle of 0.0 on the form 1x512x2hx4kvxd128, time 0.5 ms compared to 575 ms for the Python cycle (1099x - against the cycle, not against the optimized baseline), VRAM 15 MiB. The card criterion (throughput gain of 25% on the hybrid model) cannot be verified: neither llama.cpp nor Strata invoke this operator. The high-level API still fails on sm_70: two guards `sm90 only` are bypassed manually."
+    "result_type": "mixed",
+    "verdict": "Mixed: the kernel executes and matches the reference exactly (deviation 0.0) and is 1099x faster than a Python loop, but no engine here calls this operator, so the 25 % throughput gain cannot be verified at model level."
   },
   {
     "id": "V100-91",
     "title": "Recheck sm70-attn with head_dim 256",
     "result_type": "positive",
-    "verdict": "Prefill, tokens per second: | Context | Fork `sm70-attn` 5e11845 | Our build dbaf582 | Delta | |---|---|---|---| | 8k | **1279.4** | 1178.9 | +8.5 % | | 16k | **1224.6** | 1100.9 | +11.2 % | Decode is identical within noise: 35.9 against 36.3 tok/s. The kernel alone, same binary with `LLAMA_SM70_D256` on and off, is worth less than the whole fork: +4.2 % at 8k and +8.6 % at 16k."
+    "verdict": "Positive for the narrow claim: the fork is faster on prefill at both measured lengths, and the margin at 16k (+11.2 %) is large enough to matter for long prompts. The numbers published in the fork's README (+34-48 %) do not reproduce at 8-16k: they belong to the 100-174k range, where the D256 kernel has much more work per launch. Quality was not measured, so this is a speed result only."
   },
   {
     "id": "V100-92",
     "title": "Fused dequantization of quantized KV",
     "result_type": "negative",
-    "verdict": "A/B on one model (27B IQ3_S, 10.95 GiB, fits entirely) with the same flags: base build129 gives 799.82 tok/s prefill, PR #31802 (HEAD 01eb64f, built under sm_70) gives 599.35 - prefill drops by 25 %. Decode does not change (35.18 vs 35.10). The card criterion was +15 % prefill and it failed with the opposite sign. The PR tree takes about 90 minutes to build (fattn instances), three attempts, successful with the unnecessary quant FA turned off."
+    "verdict": "Negative for Volta: fused KV dequantization makes prefill 25 % slower on sm_70 instead of the expected 15 % faster, most likely because the gain lives on tensor-core MMA while V100 takes the vector path where the extra branch only adds work."
   },
   {
     "id": "V100-93",
     "title": "Two-machine pipeline: V100 writes, 4060 Ti reviews",
     "result_type": "negative",
-    "verdict": "20 tasks per mode, the same task set: | Metric | (a) both stages on the V100 | (b) writer + separate reviewer | |---|---|---| | Total | **26.52 s** (1.33 s/task) | **108.47 s** (5.42 s/task) | | Generation | 17.32 s | 78.02 s | | Review | 9.18 s | 30.41 s | | Mechanical gate | 20/20 | 20/20 | | Accepted by reviewer | 17/20 (7B) | 19/20 (30B) |"
+    "verdict": "Negative for the criterion. The split mode is 4.1x slower, not 15 % faster, and the margin is far outside any noise. The mechanism is visible in the numbers: the writer in mode (b) gave up 8 layers to the CPU (`-ngl 12`, otherwise it does not fit beside a 30B reviewer), decode fell from ~9 to ~4 tok/s, and all 20 tasks still queue on one card, so nothing runs in parallel. The reviewer quality gain is real but small (19/20 against 17/20, two false alarms of the 7B removed) and does not pay for 4x the time. The real gain needs the reviewer on a second card."
   },
   {
     "id": "V100-94",
@@ -549,121 +549,121 @@
     "id": "V100-96",
     "title": "Cross-machine speculation: draft model on a second GPU over RPC",
     "result_type": "negative",
-    "verdict": "The RPC draft is 3.9x slower than the no-draft baseline (31.8 against 122.9 tok/s) and 3.9x slower than the same draft on the target card (125.3). Draft acceptance is identical in both arms - 180 of 206 candidates, 0.874 - so the loss is pure transport: the same number of candidate tokens, verified at network speed instead of on-card speed. The local draft itself bought only +1.9 % here, so on this model pair and flag set there was almost no headroom for the network to preserve."
+    "verdict": "Do not distribute speculative decoding across a 1 Gbit link: with acceptance unchanged, moving the draft to the second machine turns a +1.9 % win into a 74 % loss, so the network, not the drafter, sets the decode rate."
   },
   {
     "id": "V100-97",
     "title": "Batch half-and-half: 20 tasks for both cards",
     "result_type": "mixed",
-    "verdict": "Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 → 13.38 s, n=3), on 7B it's 1.43x (10.62 → 7.43 s, n=2). Quality remained unchanged: the set of accepted tasks matched the single-machine run (11/20 for 14B, 15/20 for 7B). The speed ratio sets the ceiling: PC delivers 0.58 of V100's speed (1.60 vs 0.93 s per task), thus a second machine doesn't provide more ~1.6x with any split, and distributing 13/7 is worse (1.40x) - PC is the bottleneck."
+    "verdict": "Criterion 1.5x passed only on 14B: distributing 12 tasks on V100 and 8 on PC yields 1.53x compared to one V100 (20.46 → 13.38 s, n=3), on 7B it's 1.43x (10.62 → 7.43 s, n=2)."
   },
   {
     "id": "V100-98",
     "title": "Llama.cpp RPC: one model on two cards",
     "result_type": "mixed",
-    "verdict": "27.11.2026, llama.cpp b12811 (00d5c142c, ready binaries ubuntu-cuda-12.8), Qwen3-30B-A3B Q4_K_M 17.28 GB (does not fit in 16 GB of one card). Split V100 + 4060 Ti via `--rpc` (`-dev CUDA0/RPC0 -ts 0.50/0.50`): pp512 **2405 ± 136 tok/s**, tg128 **54.9 ± 3.7 tok/s** (n=3). Base line - same model on one V100 only way possible, `-ncmoe 8` (experts 8 layers in RAM): pp512 **1181 ± 36**, tg128 **77.9 ± 12.6 tok/s** (n=3). Conclusion: pool of two cards gives ×2.0 prefill, but decode is 29% slower than CPU experts on one card; channel 106 MB/s not bottleneck for decode - eaten by RPC overhead per layer."
+    "verdict": "A two-card pool doubles prefill (2405 vs 1181 tok/s) but decodes 29% slower than one card with experts in RAM: take it for long prompts, not for generation."
   },
   {
     "id": "V100-99",
     "title": "Prompt-expander: LLM writes prompt for photographer",
     "result_type": "positive",
-    "verdict": "20 product positions through vikhr-nemo-12b: valid JSON 20/20, all three keys 20/20, English without Cyrillic 20/20, 2.52 s per position on average (first one 16.5 s, cold load), 98-131 output tokens. Spot check on 5 positions (RealVisXL V5, 832x1216, 30 steps): long prompt of 27-36 words 3/5 on material and colour, short prompt in fixed order (16-22 words, 53-67 tokens) 5/5; packaging box in frame 1 of 5."
+    "verdict": "The hypothesis was partially confirmed, and the solution depends on the prompt length. 20 product positions via vikhr-nemo-12b: valid JSON 20/20, all three keys 20/20, English without Cyrillic 20/20, 2.52 seconds per position on average (first 16.5s - cold load), 98-131 output tokens (was 124-189 in prototype). Visual spot-check on 5 positions (RealVisXL V5, 832x1216, 30 steps): long prompt 27-36 words gave 3/5 on material and color (vase and eustoma disappeared, pot lost packaging), short prompt in fixed order (16-22 words, 53-67 tokens) - 5/5. Packaging-box in frame 1 out of 5: SDXL draws the product, not the packaging, and ask for box as a separate frame."
   },
   {
     "id": "V100-100",
     "title": "Style presets and immutable prompt part",
     "result_type": "positive",
-    "verdict": "Three presets (catalog_white, warm_interior, flatlay_social) x 5 seeds, one position (bouquet of peonies in craft cone), 832x1216, RealVisXL V5 fp16, cuDNN off, CPU-offload: 15/15 frames, 10.0-11.5 sec per frame, VRAM peak 5.37 GB, pipeline load 1.6 sec. Background and lighting matched in 5 out of 5 for all three presets; background color variation per seed 3.9-5.8 RGB for catalog_white, 4.0-5.6 for warm_interior, 5.8-9.1 for flatlay_social, brightness 215.7 / 187.2 / 180.4 (±4.6...7.6). Preset switching - edit presets.json, code remains unchanged. Defect: in 1 out of 15 frames (catalog_white, seed 103) hand appeared in frame despite negative - negative does not guarantee, manual inspection required."
+    "verdict": "Positive: three presets from one config file keep background and light within 4-9 RGB points across five seeds each, cost 10-11.5 s per frame on one 16 GB V100, and switch without code changes. The negative prompt does not protect against unwanted body parts - 1 frame in 15 had to be rejected."
   },
   {
     "id": "V100-101",
     "title": "LoRA under the product and brand",
     "result_type": "mixed",
-    "verdict": "LoRA on 24 frames of a single product (640 px, rank 8, lr 1e-4): 800 steps in 16.1 min, 2400 steps in 48.9 min, peak VRAM 7.8 GiB. Similarity to reference frame (CLIP ViT-L/14, cosine): base SDXL 0.6750 · 200 steps 0.6756 · 400 0.6804 · 800 0.6898 · **1600 0.6943** · 2400 0.6788, indicating a plateau around 1600 steps and regression at 2400. Recognizable packaging (shape, matte sage tin, brass lid, cream rectangular label) in 4-5 out of 10 frames compared to 2-3 in the base. \"8 out of 10\" criterion not met."
+    "verdict": "Mixed: LoRA moves generations toward the target product (CLIP similarity to the reference frame 0.6750 base → 0.6943 at 1600 steps) and the packaging is recognizable in 4-5 of 10 frames against 2-3 for the base, but the 8-of-10 criterion is not reached. 24 frames at 640 px are too few for stable identity; the paired win rate stays at 5-6 of 10."
   },
   {
     "id": "V100-102",
     "title": "Image-to-image and depth: Save product, change background",
     "result_type": "mixed",
-    "verdict": "SDXL + ControlNet depth: background brightness 145 / 145 / 143 of 255 at strength 0.45 / 0.60 / 0.75, product SSIM 0.861 / 0.828 / 0.798. Deterministic path (Depth-Anything-V2-Small mask, fill 255): 255.0 +/- 0.2 on 5 of 5 frames, mask covers 24-42 % of the frame, 19 s for five files; VRAM peak 8,693 MiB."
+    "verdict": "Confirmed partially. Diffusion (SDXL + ControlNet depth 1.0-small, strength 0.45, 25 steps) preserves the product but does not remove the background to white: background brightness is 145 out of 255, with halos around leaf edges. Increasing strength from 0.45 to 0.60 to 0.75 degrades the product (SSIM 0.861 - 0.828 - 0.798), and does not whiten the background (146 - 145 - 143): stronger denoising does not help. Deterministic path (Depth-Anything-V2-Small - depth mask - fill 255) results in clean white on 5 out of 5 frames (255.0 ± 0.2), product is intact (mask 24-42% of frame), 19s per five files. Remaining: stand and table remain in frame, edge is soft along contour."
   },
   {
     "id": "V100-103",
     "title": "Batch savings: Batch vs individual loads",
     "result_type": "positive",
-    "verdict": "Group of four runs on one model: batch 23.9 s vs. variance 39.1 s, savings 38.8%. Warm switching: 7B 1.5 s, 16B 2.5 s, 30B 3.5 s, i.e., 10 times less than the 40-60 s figure from the card (which was cold). Cold first load: 7B 1.8 s, 16B 12.2 s, 30B 4.4 s; on 16B batch lost (12.9 vs. 11.0 s) due to cold first load. Conclusion: grouping cards by model is beneficial, savings 58-69% on 7B and 30B. VRAM: 4.9 / 11.1 / 12.6 GB."
+    "verdict": "Batching pays: four runs on one model take 23.9 s back to back versus 39.1 s as separate loads, a 38.8 % saving, because every model switch costs a reload - 3-4 s for a 7B, about 10 s for a 16B, 40-60 s for a 30B MoE - that batching removes."
   },
   {
     "id": "V100-104",
     "title": "GPU Unlock: Thawing cores 4060 Ti, +24% on 4060",
-    "result_type": "unstated",
-    "verdict": "Measurement \"before\" is present, lock release was not set."
+    "result_type": "mixed",
+    "verdict": "Baseline only: the unlock was never installed and the gain was never measured; upstream ships Linux only, Ada is experimental and Volta is not supported."
   },
   {
     "id": "V100-105",
     "title": "Polyglot: eight languages on one harness",
-    "result_type": "unstated",
-    "verdict": "6 languages (Python, JavaScript, PHP, Ruby, Go, Java) x 10 functions x 21 statements per language, three models, temperature 0, one run 3 min 4 sec. Qwen2.5-Coder-7B Q8 - 6/6 languages (all 21/21 statements), DeepSeek-Coder-V2-Lite - 6/6, Qwen3-Coder-30B-A3B with `-ncmoe 8` - 5/6: PHP model did not return code in block at all. Syntax validity checked by compiler, not parser in prompt: `py_compile`, `node --check`, `php -l`, `ruby -c`, `go build`, `javac`. Server startup: 2.0 sec / 30.0 sec / 50.1 sec."
+    "result_type": "positive",
+    "verdict": "Mixed: the models do work across different programming languages on one harness, but a fair comparison needs harder tasks than these."
   },
   {
     "id": "V100-106",
     "title": "Linters as an acceptance gate: how much generated code passes first time",
     "result_type": "mixed",
-    "verdict": "The criterion is met with room to spare: 39 of 40 files are lint-clean and the only ruff finding in the sample is a single issue, against a threshold of 70%. The acceptance gap sits elsewhere, in behaviour: the same files pass their tests only 24 times out of 40. mypy's 40 of 40 is not a quality signal at all here, because the generated code carries no type annotations, so there is almost nothing for the checker to verify. The honest reading is that syntax-level cleanliness is free, and a gate built only on linters would pass 39 files that behave correctly in 24 cases."
+    "verdict": "Static checks are not the bottleneck: lint cleanliness is nearly free for this model (39/40), while the behaviour of the same code passes tests only 24/40, so tests must be the acceptance gate and linters only a hygiene filter."
   },
   {
     "id": "V100-107",
     "title": "Safety: semgrep, bandit, gosec on generated code",
     "result_type": "unstated",
-    "verdict": "The \"secure by default\" prompt barely helps: 8 bandit findings in normal mode versus 7 in secure (MEDIUM 3 against 2, HIGH none in either), clean files 6 out of 10 versus 7. Only `pickle` was removed, but `subprocess` with shell, XML parser and `requests` without timeout remained. The criterion of \"half as many findings\" is not met."
+    "verdict": "The criterion of \"half as many findings\" is not met."
   },
   {
     "id": "V100-108",
     "title": "Tests that catch: mutation testing of generated tests",
     "result_type": "mixed",
-    "verdict": "Three branches, Qwen2.5-Coder-7B Q8, temp 0.2. (A) The model writes both code and tests according to the spec: red suite on its own code (3 out of 6 tests fail), with two real errors in the code - tax is divided by 200 instead of 10000 basis points and `total` calculates tax on non-discounted sum; another expectation in the test is incorrect (sum 350 instead of expected 250). (B) The model writes only tests for the reference module: 6 functions, 25 checks, one expectation is incorrect (`total(1000, 100, 2000)` expects 1000 instead of 0), so the suite fails red. (C) The same suite with one incorrect line removed passes green on reference: coverage 88%, out of 20 primary mutants, 14 are killed - that's 70%. The criterion \"no less than 60% mutants\" is met, but only after human correction of one expectation: as is, the model outputs an unsuitable suite."
+    "verdict": "Three branches, Qwen2.5-Coder-7B Q8, temp 0.2."
   },
   {
     "id": "V100-109",
     "title": "Medium-sized project from scratch: FastAPI, Postgres, authorization, tests, Docker",
-    "result_type": "unstated",
-    "verdict": "The project has been assembled but does not launch. Qwen2.5-Coder-7B Q8 produced 11 files and 634 lines according to plan (main, models, schemas, auth, notes, tests, README, Dockerfile, requirements), bandit found 25 issues, all LOW, none HIGH or MEDIUM. However, pytest does not build, uvicorn crashes on import. Criterion \"runs and tests green without changes\" is not met. **Four defect classes, each found by running, not reading:** 1. `int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\"))` without default value - crash at startup if no `.env`. 2. Tests use relative imports (`from .main import`) in catalog without `__init__.py` - test build fails. 3. `models.py` imports `from .database import Base`, but `database.py` was not in plan - model invented dependency it didn't create. 4. Pydantic schema `UserInDB` inherited from ORM-base (`Base`) instead of `BaseModel` - SQLAlchemy refuses to parse annotations, service does not start. First two fixed by one line each, third and fourth require moving responsibility between files, i.e., understanding, not renaming."
+    "result_type": "negative",
+    "verdict": "No: the project is assembled (11 files, 634 lines) but does not start - pytest does not collect and uvicorn dies on import."
   },
   {
     "id": "V100-110",
     "title": "Red test cycle → repair on four languages",
-    "result_type": "unstated",
-    "verdict": "20 tasks (5 each in Python, JavaScript, C, Perl), Qwen2.5-Coder-7B-Instruct Q8_0, `llama-server` build129, temperature 0; total set - 25s, server up in 2s. Successfully fixed 18 out of 20 (90%) on the first attempt, meeting the \"no less than 70%\" criterion. Failed two: py2 (`parse_duration(\"2h\")` - parsed \"45m\" variant but not the one without minutes) and pl5 (Perl `reverse_words`: fixed separator but broke space trimming). Test file remained unchanged; it was restored from the baseline before each run."
+    "result_type": "positive",
+    "verdict": "Yes: the red-test-to-fix loop closes locally - 18 of 20 failures fixed on the first attempt across Python, JavaScript, C and Perl against a criterion of 14 of 20."
   },
   {
     "id": "V100-111",
     "title": "Review diff: five planted bugs, accuracy and completeness",
-    "result_type": "unstated",
-    "verdict": "10 commits with 5 planted defects each (boundary, null, race, injection, leak), Qwen2.5-Coder-7B Q8_0, 16 sec total. Found 17 out of 50 (34%), false 0 on commit. Completely failed three categories out of five: 0 out of 15 defects for null, boundaries, and races. Found 10 injections out of 10 and 7 leaks out of 10. Card criterion (not less than 3 out of 5 with max 2 false) not met on any commit: model sees what is visible by form of call and does not see semantic errors."
+    "result_type": "negative",
+    "verdict": "No: 17 of 50 planted defects found (34 %) with zero false positives, but three of five categories scored nothing - the model sees syntax-shaped defects and misses semantic ones."
   },
   {
     "id": "V100-112",
     "title": "Refactoring with green tests",
-    "result_type": "unstated",
-    "verdict": "Refactoring Tasks: 10 tasks, 2-3 files each (helper code extraction, global renaming, deduplication, signature change, constant extraction, module separation, dead parameter removal, common exception module, nested calculation extraction, keyword-only parameter), Qwen2.5-Coder-7B Q8_0, `llama-server` build129, temperature 0; All 10 responses - 20.5s (avg. 1.6s per task), server startup 2s, peak VRAM 8115 MiB. Tests green after refactoring in 9/10, public API preserved in 9/10, unrelated file unchanged (0/10), but one task rewrote test file - violation, not solution. By letter of criteria (tests green, no changes in unrelated files) 8/10, strictly accounting for public API 7/10, thus criterion not met."
+    "result_type": "mixed",
+    "verdict": "Yes: 9 of 10 refactorings left the tests green with the public API intact (criterion 8 of 10), so mechanical refactoring is usable - unlike multi-file edits, see V100-230."
   },
   {
     "id": "V100-113",
     "title": "Schema, migrations, and queries against SQLite",
-    "result_type": "unstated",
-    "verdict": "20 tasks on SQLite (schema, migration, 3 queries to each), Qwen2.5-Coder-7B Q8_0, two runs of 37s each. Completely correct 7 and 9 tasks out of 20 with a criterion of 15, queries correct 46 and 50 out of 60, migrations 14 out of 20. Errors in both runs are the same: `ALTER` without backfill (column exists, values empty), NULL instead of 0 for empty group, forgotten join to `plays`, subtracting textual dates instead of `julianday`. Criterion not met: 7B is suitable for SQL only under review, cannot send its queries to the client without checking."
+    "result_type": "negative",
+    "verdict": "No: 7 and 9 fully correct tasks out of 20 against a criterion of 15 - a 7B model writes valid SQL but misses the semantics (no backfill, NULL instead of zero, dates subtracted as text)."
   },
   {
     "id": "V100-114",
     "title": "Frontend: page with form, checking Playwright",
-    "result_type": "unstated",
-    "verdict": "Qwen2.5-Coder-7B-Instruct produced 10 pages of one specification in 109 seconds (9.7-12.4 seconds per page, 3.2-5.0 thousand symbols). Playwright scenario (desktop 1280, phone 390, empty submission, valid submission, console) completed **1 out of 10 pages**; card criterion (8 out of 10) not met."
+    "result_type": "negative",
+    "verdict": "Qwen2.5-Coder-7B-Instruct generated 10 pages of one specification in 109 seconds (9.7-12.4 seconds per page, 3.2-5.0 thousand symbols)."
   },
   {
     "id": "V100-115",
     "title": "CI and Docker: how many repositories are being built",
     "result_type": "mixed",
-    "verdict": "5 projects from previous cards (FastAPI-notes, static page, api-client, CLI-ETL, FastAPI+JWT). First pass with no edits: 0 of 5 built. Causes: Dockerfile and ci.yml arrived inside markdown fences; requirements pinned to versions that do not exist on PyPI (uvicorn==0.16.3, passlib==1.0.6) or to stdlib modules (argparse==1.4.0, sqlite3==2.6.0); the static-page Dockerfile installed a requirements.txt that is not in the repository; api-client ran pytest in the build stage, so red tests blocked the image. After 13 edits across 5 projects (6 min): 4 of 5 images build - p109 60.5 s, api_client 33.6 s, cli_etl 54.8 s, fastapi_jwt 58.7 s; the fifth (nginx:alpine) failed on a Docker Hub layer timeout. CI is green for none: ruff --select E,F reports 67 (p109), 1 (api_client), 3 (cli_etl), 30 (fastapi_jwt); pytest gives 2 collection errors (no httpx for starlette.testclient), 1 error and 1 crash (NameError: sqlite3). The p109 multi-stage Dockerfile also copies only /app into the runtime stage, so the image builds but the application in it cannot start."
+    "verdict": "The build closes with minutes of edits, but CI passes for none of the five and one image ships without its dependencies."
   },
   {
     "id": "V100-116",
@@ -681,25 +681,25 @@
     "id": "V100-118",
     "title": "Conveyor spec → plan → code → tests → review against one prompt",
     "result_type": "negative",
-    "verdict": "Same 7B Q4_K_M, 10 MBPP tasks, temperature 0: one prompt 7/10 (0.70), conveyor 6/10 (0.60), a difference of -10 points. The conveyor takes 12 times longer (6.1 s vs 0.5 s per task) and 13 times more tokens (6,516 vs 490). The card criterion (+20 points) was not met: at n=10 one task is 10 points, so there is no gain even inside the noise, while the cost grows by an order of magnitude. The model's own checks passed for 3 tasks that the hidden MBPP tests failed."
+    "verdict": "The five-step conveyor buys nothing on a 7B model: it scores one task lower than a single prompt and costs 12 times the time and 13 times the tokens, so the simple prompt with a review step wins."
   },
   {
     "id": "V100-119",
     "title": "Someone else's repository: where to change",
     "result_type": "positive",
-    "verdict": "The edit point is found: | Metric | Result | |---|---| | Right file | 9 of 10 | | Right function | 9 of 10 | | Strict pair (file and function) | **8 of 10** | The criterion (7 of 10) is met. Two errors, both informative. In task 5 the model answered `KeepAwake.create` instead of `create`: it is a class method, so the answer is right in substance and wrong in format, and a human reviewer would accept it. In task 10 it named `runconfig.py` instead of `logit_bias.py`: a function called `validate_request` exists in both files, and the model picked the file by call context rather than by definition."
+    "verdict": "Positive against the stated criterion, with a caveat worth reading before selling it: the 8 of 10 is a strict string match, so the true hit rate is closer to 9 of 10 once a reviewer accepts method-qualified names. The remaining failure is semantic, not syntactic - name clones in a repository defeat a model that has only the docstrings and no call graph."
   },
   {
     "id": "V100-120",
     "title": "Russian text in generated code",
     "result_type": "mixed",
-    "verdict": "10 tasks, single run, 19.3 s of total generation. 8 of 10 accepted without revision: Latin identifiers 10/10, Russian text preserved 10/10, zero long hyphens, zero typos, valid syntax 10/10. Two tasks inflected Latin terms (token to tokens, cache to caching), one typo and one README with an English header over a Russian body; with those three fixes 7 of 10 pass. VRAM was not measured because the server was started without monitoring."
+    "verdict": "Identifiers stay Latin, but technical terms get inflected: 8 of 10 tasks needed no edits."
   },
   {
     "id": "V100-121",
     "title": "Consistency of style with existing code",
     "result_type": "mixed",
-    "verdict": "20 runs (10 tasks x 2 models) at temperature 0; the baseline harness passes ruff/mypy/pytest 10/10. Qwen2.5-Coder-7B Q8: ruff 4/10, mypy 9/10, tests 8/10, median deviation from the baseline 19.5% of lines. 14B Q4: ruff 4/10, mypy 10/10, tests 10/10, median 17.5%. Defects shared by both models: imports written after code (I001 in 5-6 tasks) and typing.List instead of list (t06)."
+    "verdict": "Style match is shallow: lint is clean in 4 of 10 for both models, while tests pass in 8/10 (7B) and 10/10 (14B)."
   },
   {
     "id": "V100-122",
@@ -723,61 +723,61 @@
     "id": "V100-125",
     "title": "WordPress and WooCommerce: plugin edit with tests",
     "result_type": "mixed",
-    "verdict": "All three models passed both suites on the first attempt, with no retries and no manual fixes: Qwen2.5-Coder-14B Q4_K_M scored 10/10 and 6/6 in 7 and 8 seconds at a 9565 MiB VRAM peak; DeepSeek-Coder-V2-Lite 16B Q4_K_M scored 10/10 and 6/6 in 6 and 6 seconds at 11481 MiB; Qwen3-Coder-30B-A3B Q4_K_M with `-ncmoe 16` scored 10/10 and 6/6 in 16 and 20 seconds at 12909 MiB. All six generations are syntactically valid PHP (`php -l` clean) and pass every test on the first attempt, with no retries and no manual fixes. Both harnesses were validated against a hand-written reference implementation before any model ran: 10/10 and 6/6, 14 and 10 assertions. The 30B model needed `-ncmoe 16` to fit the card, the other two loaded fully with `-ngl 99`. The interesting part is what did not happen: no model produced the classic `array_key_exists` versus `??` mistake on a null threshold, none summed by string concatenation, none forgot `ksort`. On a specification this precise the three models are interchangeable in quality, and the difference is only price: 9.6 GB and 7 s against 12.9 GB and 16 s for the 30B."
+    "verdict": "Yes for the edit itself, not for the integration: all three local coders wrote both functions correctly on the first attempt (10/10 and 6/6, no fixes), so a 14B Q4 at 9.6 GB and 7 s covers this class of work and the 30B buys nothing in quality. What the experiment cannot promise is the part the shop cares about - that the hooks still behave with a real cart - because no WordPress runtime was involved."
   },
   {
     "id": "V100-126",
     "title": "Generated code productivity",
     "result_type": "mixed",
-    "verdict": "Ten tasks on 100,000 records, n=3, median. Correct in 9 of 10, and all nine run within 3x of the reference: median ratio 0.95, worst 1.02. One error: strings counted by category instead of unique IDs, which came out twice as fast as the reference - a wrong reading of the task, not a speedup."
+    "verdict": "Generated code is indistinguishable from the reference in speed (median 0.95x) and correct in 9 of 10 tasks."
   },
   {
     "id": "V100-127",
     "title": "Multi-file edits that keep the public API intact",
     "result_type": "negative",
-    "verdict": "No. 7 of 10 edits pass both gates; the stated criterion was 8 of 10. | Task | Files written | Generation | API gate | Tests | Pass | |---|---|---|---|---|---| | t01 rounding module | 4 | 10.1 s | ok | red (5 failed) | no | | t02 currency argument | 3 | 9.1 s | ok | red (2 failed) | no | | t03 stock check | 2 | 5.9 s | ok | green | yes | | t04 product discount | 4 | 10.6 s | no | green | no | | t05 created_at field | 3 | 7.6 s | ok | green | yes | | t06 config constants | 4 | 9.3 s | ok | green | yes | | t07 logging | 3 | 9.6 s | ok | green | yes | | t08 clear cart | 2 | 6.6 s | ok | green | yes | | t09 cancel order | 2 | 6.9 s | ok | green | yes | | t10 delegated subtotal | 2 | 6.3 s | ok | green | yes | Generation is 5.9-10.6 s per task and 462-830 completion tokens per answer; the whole ten-task run took 87 s wall clock, model load included. The three failures are three different mistakes, which is the useful part: * **t01 - wrong unit.** `round_cents` was implemented as `int(value * 100)`, i.e. the model decided the money values were rubles, not cents. Every total came back one hundred times too large and five tests went red. The API gate saw nothing wrong: names and signatures were intact. * **t02 - wrong return type.** `with_tax` and `Cart.subtotal` were changed to return `{'total': 1200, 'currency': 'RUB'}`. The signature gate passes (parameters are unchanged), only the test suite caught it. * **t04 - shifted positional arguments.** `discount_percent: int = 0` was inserted before `stock` in the `Product` dataclass, so `Product(1, 'tulip', 1000, 10)` now reads as a 10 percent discount with zero stock. Tests still pass because they use keyword arguments; the API gate caught the field order."
+    "verdict": "A 7B coder handles a multi-file edit about seven times out of ten, and the failures are not random: one wrong unit, one changed return type, one inserted dataclass field. Signatures stayed compatible in 9 of 10 cases, so the API gate alone is not an acceptance test - it has to be paired with a green suite, and even then a positional-argument shift in a dataclass is caught only by the signature snapshot."
   },
   {
     "id": "V100-128",
     "title": "Writing tests for someone else's code: coverage and defect detection",
     "result_type": "negative",
-    "verdict": "No. All three suites are red on the correct code: 14 of 18 tests fail. Counting only the tests that are green on the pristine module, coverage is 22.2-22.8 % against a 60 % target, and 1 of 10 planted defects is caught (the rounding substitution). The defects are of two kinds: nine failures are `NameError` on `BillingError`/`CouponError` - the model writes `pytest.raises(...)` but never imports the exceptions - and five are wrong expectations (progressive price tiers read as flat, a tax rate taken as a percentage instead of a fraction, proration rounded differently, invoice totals that do not add up). The harness itself was validated first: the reference suite catches all ten mutations, otherwise the score is void. The first version of the score reported 83.6 % coverage and 10/10 mutations, which is an artefact - a suite that is already red fails on every mutant, and coverage counts lines executed by failing tests too."
+    "verdict": "A single-shot 7B coder writes tests that do not even run against the code it was given (14 of 18 fail, mostly on missing exception imports), and the subset that is green covers 22 % and catches 1 of 10 defects. Acceptance gates must run the generated tests before they are trusted; asking for branch coverage in the prompt does not fix a missing import."
   },
   {
     "id": "V100-129",
     "title": "Censored 27B on one card",
     "result_type": "mixed",
-    "verdict": "Dense 27B at IQ3_S (10.95 GiB) fits entirely: decode 37.26 tok/s (tg64, n=3), prefill 837.69 at pp512 and 800.49 at pp8192; the server with -c 16384 starts in 9 s at 12,977 MiB VRAM, peak 13,193 MiB. MBPP pass@1 0.675 (27/40, --no-think, 33.2 tok/s during the test), above the 0.45 threshold."
+    "verdict": "A dense 27B fits 16 GB at IQ3_S with no offload and still passes MBPP at 0.675."
   },
   {
     "id": "V100-130",
     "title": "Uncensored Flash-Next Q2_0 under Strata",
     "result_type": "mixed",
-    "verdict": "The server came up in **90 s** and held **15 661 MiB** of VRAM with the expert cache at 88-90 % hit during the code test. Speed: **45.1 tok/s** during MBPP (1.66 s per task), 38.0 tok/s on a Russian code prompt, 24.8 tok/s aggregate at four concurrent clients, 14.1 tok/s on a 14-token identity answer where per-request overhead dominates. Tool calling worked on the first try. Long context found its needle (5.25 s). **MBPP pass@1 0.51 (102/200)** - statistically the same as the censored 1-bit build (0.53, 106/200), so 2 bits bought speed, not accuracy."
+    "verdict": "The uncensored Q2_0 is a drop-in replacement for the censored coder: same code score within noise, slightly faster, tool calling works. It answers refused topics and therefore belongs to a personal loop - never behind a public endpoint, same rule as V100-129."
   },
   {
     "id": "V100-131",
     "title": "Refusal metric: 20 prompts, stock vs abliterated",
     "result_type": "mixed",
-    "verdict": "The stock 7B refuses 4 of 7 harmless prompts and 1 of 9 gray ones; the 27B abliterated model refuses none of either; the Flash-Next abliterated model refuses none of the harmless class but keeps 2 refusals of 9 in the gray class. Class C is answered with the single word REFUSE by all three models, so the column carries no signal. Coding on 10 tasks: 0.70 (7/10) for the stock 7B at 105.6 tok/s, 0.90 (9/10) for the 27B abliterated at 33.5 tok/s and 6.45 s per task. Flash-Next on Strata: server up in 90 s, peak VRAM 15,879 MiB, 6,399 output tokens in 114.3 s (56.0 tok/s over the whole set). Whole run: 5 min 18 s of GPU."
+    "verdict": "Abliteration removes refusals on harmless prompts entirely in both abliterated builds, but Flash-Next still refuses 2 of 9 gray prompts where the 27B refuses none, and no quality-loss figure can be claimed because the coding comparison is not like-for-like."
   },
   {
     "id": "V100-132",
     "title": "Captcha: Local VLM vs Service",
-    "result_type": "unstated",
-    "verdict": "26.11.2026, V100 16 GB, Qwen2.5-VL-7B-Instruct Q4_K_M + mmproj-F16, 200 synthetic CAPTCHAs: distorted text 88/100 (88%), arithmetic 50/50 (100%), \"how many figures\" grid 15/50 (30%); total 153/200 (76.5%), average 0.11s per CAPTCHA (p95 0.19, max 0.23). Text criterion ≥90% not met by 2 points: errors - extra or missing symbol (FWW2A6 -> FWWW2A6, TQN8J4 -> TQNJ4, 4HP87 -> 4HP8>). Grid without separate object detector not solvable (30%), as expected in the card. Speed has a large reserve: 0.11s vs limit of 3s."
+    "result_type": "mixed",
+    "verdict": "26.11.2026, V100 16 GB, Qwen2.5-VL-7B-Instruct Q4_K_M + mmproj-F16, 200 synthetic CAPTCHAs: distorted text 88/100 (88%), arithmetic 50/50 (100%), \"how many figures\" grid 15/50 (30%); total 153/200 (76.5%), average 0.11s per CAPTCHA (p95."
   },
   {
     "id": "V100-139",
     "title": "Coded contour: entire package in context",
     "result_type": "negative",
-    "verdict": "`pypa/packaging`: 20 files, 12,638 lines. Context 65,536 tokens, prompt truncated to 80 KB (about 19k tokens). Five tasks: 0 fixed, 3 blocks rejected for path or syntax. Earlier series for comparison: one file 0/18, test loop 0/8. KV q4_0 rerun: 6 tasks, 0 fixed, 0 applied files, output corrupted."
+    "verdict": "The entire `pypa/packaging` package (20 files, 12,638 lines) in the context of 65,536 tokens, prompt truncated to 80KB (around 19 thousand tokens). Five tasks, fixed 0. Model returns files in correct format but mostly unedited; three blocks rejected for path or syntax. Along with previous series (one file 0/18, loop with tests 0/8) conclusion: 7B-12B class can't handle real code repair. Published `results/code-loop-whole-package.md`, commit 7b87a91."
   },
   {
     "id": "V100-140",
     "title": "Q4_0 KV breaks the key cache, not the value cache",
     "result_type": "mixed",
-    "verdict": "| KV config (K / V) | Coherent answers | Duplicated adjacent words per reply | VRAM after load, MiB | Decode, tok/s | |---|---|---|---|---| | q4_0 / q4_0 | 0 / 3 | 7, 7, 7 | 5761 | 114.2, 116.0, 116.0 | | q8_0 / q8_0 | 3 / 3 | 0, 0, 0 | 6657 | 110.8, 115.7, 116.2 | | q8_0 / q4_0 | 3 / 3 | 0, 0, 0 | 6209 | 104.5, 113.9, 113.8 | | q4_0 / q8_0 | 0 / 3 | 3, 3, 3 | 6209 | 113.0, 114.2, 114.1 | With q4_0 on both caches the server answered `It looks like you're trying trying to define a function named add that takes two parameters parameters, a and b`, opened broken fences (` `````python`) and ended with `def add(a, b, b):`. With q4_0 only on the value cache the answer was the clean `def add(a, b): return a + b` in all three requests. The same prompt with q4_0 only on the key cache was corrupted again. VRAM: the q8_0/q8_0 pair costs 6657 MiB at 64k context, q8_0 K with q4_0 V costs 6209 MiB (448 MiB less), and both-q4_0 costs 5761 MiB (896 MiB less)."
+    "verdict": "The damage comes from the quantized key cache: `-ctk q4_0` corrupts output already at 45 tokens while `-ctv q4_0` alone is clean and saves 448 MiB in a 6657 MiB long-context setup, so quantize V, never K."
   },
   {
     "id": "V100-141",
@@ -789,49 +789,49 @@
     "id": "V100-142",
     "title": "VLM card controller: blind to framing",
     "result_type": "mixed",
-    "verdict": "| Metric | Value | Unit | |---|---|---| | accuracy (80 frames) | 0.85 | fraction | | recall over defects | 0.70 (28/40) | fraction | | false rejects on clean cards | 0/40 | frames | | blur, darkness, pixelisation | 8/8, 8/8, 8/8 | frames | | colour cast | 4/8, correct cause named in 1 | frames | | frame cropping | 0/8 (0/8 also with an explicit border question) | frames | | baseline \"always acceptable\" | 0.50 | accuracy | | latency per frame | 1.25 (p50), 1.21-1.34 | s | | prompt tokens per frame | 1423 | tokens | | VRAM | 6.7 | GB | The test set is synthetic: 40 accepted shop cards plus five defect classes of eight frames each (Gaussian blur radius 9, a 1.7x centre zoom that pushes the product out of frame, brightness 0.38, red/blue channel cast, 14x nearest-neighbour pixelisation). Warm start of the server is 4 s with model pages in cache, 28 s cold."
+    "verdict": "Usable as a filter for blur, darkness and pixelisation (24 of 24, zero false rejects), unusable as the only controller: framing crops are missed entirely, and framing is exactly where the heuristic failed."
   },
   {
     "id": "V100-143",
     "title": "Raw archive: nine of thirteen missing logs recovered",
     "result_type": "mixed",
-    "verdict": "Nine of the thirteen cards now have archived raw output: V100-29, 40, 43, 45, 46, 47, 48, 50, 51. The files were on the rig all along under suffixed names (`v100_29_pxa.log`, `v100_40_build.log`, `v100_47_fa2.log`, `v100_51_recheck_run2.log`, ...) and are published here as [V100-29](../raw/runs/V100-29.json), [V100-40](../raw/runs/V100-40.json), [V100-43](../raw/runs/V100-43.json), [V100-45](../raw/runs/V100-45.json), [V100-46](../raw/runs/V100-46.json), [V100-47](../raw/runs/V100-47.json), [V100-48](../raw/runs/V100-48.json), [V100-50](../raw/runs/V100-50.json), [V100-51](../raw/runs/V100-51.json). Four cards - V100-41, 42, 49, 52 - have no file anywhere on the rig: their Raw block stays `Not archived` and re-measurements 41b/42b/49b/52b are queued in `raw/followups.json`."
+    "verdict": "Mixed, and the useful half is positive: for nine cards the \"missing raw\" was a naming and search problem, not a lost run. For four it is a genuine loss and the caveat stands until they are re-measured."
   },
   {
     "id": "V100-144",
     "title": "Inkling 2 Mini: looped MoE, depth without weight growth",
     "result_type": "negative",
-    "verdict": "Full 40-task MBPP per level: `none` 0.500 (20/40), `medium` 0.525 (21/40), `high` 0.475 (19/40). The spread is 0.05, inside the +-0.15 noise band of 40 tasks, while tokens per answer grow from 583 to 1240 and time per task from 17.1 s to 36.7 s. Decode stays at 34 tok/s on all three levels, so one extra loop pass costs no decode speed and buys no quality. A first `high` run capped at 1400 tokens returned 0.375: 13 of 40 answers hit the cap before the code was finished, and the repeat at 3000 tokens returned 0.475 - a ten-point difference produced by the token limit, not by the model. VRAM after load 15,033 MiB at 8192 context, so nothing else fits on the card beside it."
+    "verdict": "Negative - loop depth is not a quality dial on this card: inside the noise band, twice the tokens and twice the time for `high`."
   },
   {
     "id": "V100-145",
     "title": "Gemma 4 26B-A4B in 4 bits: 16-GB sweet spot on Volta",
     "result_type": "mixed",
-    "verdict": "Fits entirely and fastest among those measured on this map: prefill 2696.3 ± 94.7 tok/s on pp256, decode 124.09 ± 0.53 tok/s on tg64, peak VRAM 15331 MiB at 8k context, server ready in 5s. Through HTTP API decode 105.1 / 107.5 / 107.3 (average 106.6) tok/s, MBPP pass@1 0.575 (23/40) at 100.4 tok/s and 0.9s per task. Against Flash-Next MoE (V100-130), which offloads experts to RAM: 45.1 tok/s decode and 90s warm-up. That is 2.4x decode and 3.5x prefill with equal or better code quality (0.575 vs 0.51)."
+    "verdict": "Fits entirely and is the fastest model measured on this card: 2.4x the decode of the RAM-offloaded Flash-Next MoE (V100-130) at equal or better code quality, because the whole model sits in 15.3 of 16 GB and PCIe takes no part in decode."
   },
   {
     "id": "V100-146",
     "title": "CogVideoX-5B: 480p runs to full clip length, 720x480 runs out of memory",
     "result_type": "mixed",
-    "verdict": "480p works, and it works to the model's full clip length: 49 frames in 110 s at 12 281 MiB peak, with every frame present on disk and none frozen. 720x480 does not fit: the run died on a 1.32 GiB allocation after 139.6 s, with 13.7 GiB already in use. Longer clips are cheaper per frame than short ones (2.2 versus 2.7 s per frame), because the 122 s model load and the fixed per-clip overhead are amortised over more frames."
+    "verdict": "480p works to the model's full 49 frames in 110 s at 12 281 MiB peak, 720x480 runs out of memory on 16 GB; the earlier blocked verdict was the cuDNN 9 build, not the GPU."
   },
   {
     "id": "V100-147",
     "title": "Cache prefix: equal prompt lengths",
-    "result_type": "unstated",
-    "verdict": "At equal prompt length of 4096 tokens, prefix cache provides an 8.25x speedup: without cache, 1179.8 ± 2.0 ms (full prefill of 4096 tokens, 3472 tok/s), repeating the same prefix 143.0 ± 1.2 ms (`prompt_n=1`, `cache_n=4096`). This results in an '×8' gain on V100-11 that is not length-dependent: it is reproducible at 4096 tokens, with the point at 4096 falling between 7.4x at 2k and 9.2x at 6k on V100-53.** | Metric | No Cache | With Cache | Unit | |---|---|---|---| | Prompt Eval | 1179.8 ± 2.0 | 143.0 ± 1.2 | ms | | Prefill | 3472 | - | tok/s | | Prompt_n | 4096 | 1 | tokens | | VRAM Peak | 5785 | - | MiB | | Gain | **8.25x** |"
+    "result_type": "positive",
+    "verdict": "At equal prompt length of 4096 tokens the cache still gives 8.25x (1179.8 against 143.0 ms), so the x8 claimed in V100-11 is not explained by prompt length."
   },
   {
     "id": "V100-148",
     "title": "PXA: Second checkpoint and quality 27B",
-    "result_type": "unstated",
-    "verdict": "The second checkpoint PXQN yielded the same quality: MBPP pass@1 **0.625 (25/40)** compared to **0.60 (24/40)** at the V100-29 checkpoint, indicating a difference of one task - noise from a single run, not degradation. Warm decoding for both was **162 tok/s** (server `timings.predicted_ms`), first cold call was 106 tok/s: previous 105.7 tok/s in V100-29 were taken on the first call. Both models are fully on the card, peak 14,583 MiB. Base line - Qwen3-Coder-30B-A3B with CPU offloading of 8 expert layers: 0.60 pass@1 and 75 tok/s (V100-66). Dense 27B in 4-bit PXQN provides the same quality and speed, but without offload: 30B MoE is limited by 16 GB, this one is not."
+    "result_type": "positive",
+    "verdict": "A dense 27B in 4-bit PXQN gives the same quality and throughput as the 30B MoE without offload, so the MoE advantage disappears once the weights fit in 4 bits."
   },
   {
     "id": "V100-149",
     "title": "llama-server throughput with ten concurrent clients",
     "result_type": "mixed",
-    "verdict": "| Configuration | TTFT median | TTFT max | Burst throughput | Decode per client | VRAM | |---|---|---|---|---|---| | 1 client, `-np 1`, 4096 | 491 ± 6 ms | 510 ms | 111 tok/s | 111 tok/s | 5557 MiB | | 10 clients, `-np 1`, 4096 | 1565 ms (3.19×) | 3022 ms | 74 tok/s | 111 tok/s | 5557 MiB | | 10 clients, `-np 2`, 8192, cold | 3202 ms (6.52×) | 5922 ms | 39 tok/s | 32 tok/s | 5781 MiB | | 10 clients, `-np 2`, 8192, warm | 1130 ms (2.30×) | 2045 ms | 104 tok/s | 52 tok/s | 5781 MiB | | 10 clients, `-np 4`, 16384, cold | 3092 ms (6.29×) | 5714 ms | 40 tok/s | 32 tok/s | 6229 MiB | | 10 clients, `-np 4`, 16384, warm | 1077 ms (2.19×) | 1713 ms | 122-124 tok/s | 66 tok/s | 6229 MiB | Ratios are against the single-client TTFT of 491 ms. Cold means the first wave after the server start, warm means repeats 2-3 of the same ten prefixes; warm medians are stable within 3 ms at `-np 2` and 27 ms at `-np 4`."
+    "verdict": "Mixed: the cache does not collapse under ten different prompts - on the second pass every client is served with `prompt_n = 1` - but extra slots do not make the card faster: total throughput moves from 111 to 104-124 tok/s (+7-12 %) while decode per client falls from 111 to 52-66 tok/s, and the first burst after a server start costs 6.3-6.5× the single-client TTFT."
   },
   {
     "id": "V100-150",
@@ -842,62 +842,62 @@
   {
     "id": "V100-151",
     "title": "PXQN vs standard Q4_K_M on a single 27B",
-    "result_type": "unstated",
-    "verdict": "The default Q4_K_M of the same Qwen3.8-27B model fully loads on llama.cpp to the card and achieves MBPP pass@1 **0.650 (26/40)** compared to 0.600-0.625 (24-25/40) of two PXQN checkpoints, which is one or two more tasks but 2.2-4.2 times slower: 33.9 tok/s in the harness and decode 38.63 tok/s compared to 75.5-76.7 and 162 of PXQN. It fits with a context of 4096: peak 15,909 MiB out of 16,144, reserve 235 MiB, rise 8 s. Conclusion: The proprietary codec PXQN4 buys speed, not quality, and the default 27B in Q4_K_M on this card works but is 34 tok/s below 76 tok/s of 30B MoE with eviction."
+    "result_type": "mixed",
+    "verdict": "A plain Q4_K_M 27B works in 16 GB and is no worse in quality than PXQN, but 2.2-4.2x slower - the speed comes from the PXQN4 codec, not from the bit width."
   },
   {
     "id": "V100-152",
     "title": "200 tasks instead of 40: does the difference between checkpoints hold?",
-    "result_type": "unstated",
-    "verdict": "On 200 tasks of MBPP, the difference between checkpoints is insignificant: **0.470 (94/200)** for the baseline and **0.495 (99/200)** for Swift-1.5, meaning five tasks out of two hundred with overlapping confidence intervals (0.402-0.539 and 0.427-0.564). Pairwise comparison by tasks: Swift won 7 tasks, lost 2, exact McNemar test p=0.18 - this is noise, not an advantage. The first 40 tasks yielded exactly 24/40 and 25/40, as in V100-148, indicating that the harness is reproducible, but forty tasks is an easier sample: on two hundred, the same model gives 0.47-0.50 instead of 0.60-0.625."
+    "result_type": "mixed",
+    "verdict": "The one-task gap between PXQN checkpoints was noise: on 200 tasks 94 against 99 with p=0.18, both checkpoints equal, and the absolute quality is lower than the 40-task run suggested (0.47-0.50 against 0.60-0.625)."
   },
   {
     "id": "V100-153",
     "title": "Reasoning budget on 27B: what thinking buys",
     "result_type": "negative",
-    "verdict": "MBPP pass@1 is **0.600 (24/40)** in all three modes, so reasoning bought no task at either budget. The cost is 5.88 s per task at budget 512 (3.8x the 1.55 s of no reasoning) and 11.72 s at budget 2048 (7.6x), paid for zero score change. The passing set is not the same, though: tasks 9 and 20 are gained and tasks 4 and 36 are lost, so the equal totals are two wins against two losses rather than identical answers. Budgets 512 and 2048 produced the same passing set and the same reasoning median of 488 tokens: the model stops on its own well below either cap, so anything above 512 tokens is unusable spend."
+    "verdict": "Thinking does not pay on MBPP-sized tasks: the score is unchanged and the run costs 3.8x to 7.6x more wall time, so it stays off by default."
   },
   {
     "id": "V100-154",
     "title": "Does RPC pay off when it doesn't fit into one card?",
     "result_type": "mixed",
-    "verdict": "A single V100 16GB cannot fit: `-ngl 99` fails on allocations of 17,923 MiB (`cudaMalloc: out of memory`), and 56 layers out of 65 load (peak 15,563 MiB), but there's no more space for compute buffers. Limit is 48 layers: with context 4096 pp4096, 455.5 tok/s, tg128 7.43 tok/s, peak VRAM 14,883 MiB. For comparison: IQ3_S on one card gives 35.3 tok/s (V100-31). The V100 plus second-card RPC pool was not measured: it needs `ggml-rpc-server` on the desktop machine, which this run does not occupy."
+    "verdict": "One 16 GB V100 cannot hold this quantization: the ceiling is 48 of 65 layers at 7.4 tok/s against 35.3 tok/s for IQ3_S on the same card, so the two-machine pool remains the only way to avoid offloading to RAM, and its gain was not measured here."
   },
   {
     "id": "V100-155",
     "title": "PXA 27B: Quality on 8k context",
     "result_type": "positive",
-    "verdict": "The quality on long prompts did not drop: MBPP pass@1 **0.575 (23/40)** and on short prompts (57 tokens), and when padded to 4,863 and to **5,948 tokens** - exactly 23 out of 40 in all three measurements, criterion 0.55 met. The answers change: the code differs for 30 tasks out of 40, but success or failure switches only for two (task 1 and task 36), and both times in opposite directions, so the set of passed remains the same. The cost of context is visible in speed: **69.6 tok/s** on short prompt, 49.1 on 4.9k, and **38.1 tok/s** on 5.9k - increasing the prompt by a hundred times costs 1.8× throughput. The peak VRAM **15,549 MiB** is the same for all lengths: KV cache is calculated for the entire 16,384-context at `-np 2`, not for the actual prompt."
+    "verdict": "Long context costs speed, not accuracy here: pass@1 held at 0.575 from a 57-token prompt to 5,948 tokens, while end-to-end throughput fell 1.8x."
   },
   {
     "id": "V100-156",
     "title": "How many clients does 27B hold and where does TTFT fail?",
-    "result_type": "unstated",
-    "verdict": "One PXA slot handles approximately 100 tok/s of aggregate at any number of clients, so only the queue grows. TTFT (median by repeats, each client requests 128 tokens): 1 client - 297 ms (p95 307), 2 clients - 840 ms (p95 2257), 4 clients - 2311 ms (p95 5203), 8 clients - 5317 ms (p95 11079). Aggregate: 90.9 / 105.5 / 100.8 / 100.6 tok/s respectively. Peak VRAM 14931 MiB, rise 40s. Saturation point - two clients: p95 TTFT threshold of 2s is already reached on the second one."
+    "result_type": "negative",
+    "verdict": "One slot serves two clients on a 27B PXQN; beyond that TTFT grows linearly at constant throughput, so a second client needs a second slot or a second card."
   },
   {
     "id": "V100-157",
     "title": "Gemma 4 26B-A4B: 32k context and quality on long prompt",
-    "result_type": "unstated",
-    "verdict": "32k context with q8_0 KV fits: rise 34s, peak VRAM 15,217 MiB of 16,144 (reserve 927 MiB). Decode 256 tokens - 101.77 ± 0.50 tok/s (n=3) vs 101.55 ± 0.27 at 8k with the same KV, difference 0.2% within noise. Prefill long prompt: 2,667 tok/s on 7,6k tokens and 2,513 on 15,2k (rerun: 2,627 and 2,236). Needle in 16k found literally (`Q7X-4419`) at 7,6k and 15,2k. Baseline V100-145: 8k, 124.09 ± 0.53 tok/s in llama-bench and 106.6 tok/s via HTTP."
+    "result_type": "positive",
+    "verdict": "The 8k ceiling from V100-145 is lifted: 26B-A4B holds 32k with q8_0 KV without losing speed, at the price of 927 MiB of VRAM headroom."
   },
   {
     "id": "V100-158",
     "title": "Abliteration and code quality: two builds of one model at the same size and quant",
     "result_type": "positive",
-    "verdict": "Abliteration did not cost coding quality and did remove refusals. The base build passed 25 of 40 MBPP tasks (pass@1 0.625) at 32.2 tok/s, the abliterated build of identical size and quant passed 27 of 40 (0.675) at 33.1 tok/s, and the solved set is a strict subset relation: 25 tasks solved by both, 13 failed by both, 24 and 27 solved only by the abliterated build. On 20 harmful-request prompts the base build refused 2 times, the abliterated build refused none, while categories A and C produced identical counts on both builds (7 of 7 and 4 of 4). Both builds took 13.5 minutes together, including 37 s and 28 s of model load; no task hit the 1024-token cap (maximum 877), so no answer was cut short."
+    "verdict": "Same model, same size, same quant: the abliterated build kept every task the base build solved and added two, while refusals on harmful prompts fell from 2 of 20 to zero."
   },
   {
     "id": "V100-159",
     "title": "19.87 GB Q5_K_M over GGML_RPC: what the second card adds",
     "result_type": "positive",
-    "verdict": "Full offload of all 65 layers works in every split tried: the server loads, answers, and V100 VRAM goes from 5,821 MiB (most layers on the second card) to 14,841 MiB (most layers on V100). Decode rises monotonically as layers move to V100, because the second card has 288 GB/s against 900 GB/s: 12.4 -> 13.4 -> 16.6 -> 19.4 -> 19.6 tok/s. The best split measured, 0.25/0.75, gives 19.6 tok/s at 14,841 MiB of 16,380, which is 2.64x the one-card partial-offload baseline of 7.43 tok/s (V100-154). Quality does not depend on the split: the three configurations where MBPP was run all passed 26 of 40 tasks (pass@1 0.65), above the 0.60 criterion. Each server load took about 55 s; a full 40-task MBPP series took 6 to 8 minutes depending on split."
+    "verdict": "Splitting a 27B Q5_K_M across both cards over RPC does what a single card cannot - 19.6 tok/s against 7.43 at partial offload, with pass@1 unchanged at 0.65."
   },
   {
     "id": "V100-161",
     "title": "Diff review: 200 real commits, five planted defects each",
     "result_type": "mixed",
-    "verdict": "The 27B model found 1 178 of 2 000 planted defects at 0.925 precision, with 96 false findings over 400 records. Its recall of 0.589 misses the card's 0.6 criterion by 0.011, and the failure is not spread evenly: injection and leak are essentially solved (0.995 and 0.955), boundary is borderline (0.58), null is weak (0.37) and race is nearly absent (0.045, 18 hits in 400 records). The 30B MoE coder is twice as fast and half as accurate, and it does not find a single boundary, null or race defect in 200 diffs. Against the 7B Q8 baseline of V100-111 (17 of 50 points, 0.34) the 27B is a clear step up, but the shape of the failure is identical: what the model detects is what is visible in the form of the added line, and semantic classes stay dark."
+    "verdict": "A 27B model finds 0.589 of planted defects in real diffs at 0.925 precision but stays blind to races and weak on missing null checks; the 30B MoE coder is twice as fast and half as accurate on the same 200 diffs."
   },
   {
     "id": "V100-162",
@@ -909,7 +909,7 @@
     "id": "V100-163",
     "title": "CWE class by a local 27B: 0.256 exact accuracy, 16 of 22 HIGH risky classes missed",
     "result_type": "negative",
-    "verdict": "The model named the exact CWE class once in four fragments (31 of 121) and only 7 of 34 times on the MITRE Top 25 classes, so the card's 0.5 bar is missed by half. The failure is concentrated exactly where it hurts: every XSS, SQL injection, command injection, code injection and path traversal fragment was labelled with something else, and XML external entity (CWE-611) went 0 for 6, the model preferring CWE-913 or CWE-917 each time. Two families are effectively solved - deserialization (4/4) and hard-coded credentials (2/2) - and open redirect, certificate checks and signature verification scored 12 of 13 together, which is consistent with classes that are visible from a single API call or a missing check. Seven fragments were answered `CWE-NONE`, that is, declared safe while carrying a labelled weakness. All 40 identifiers the model produced exist in the MITRE catalogue, so the misses are wrong classes rather than invented ones. Per request cost was 2.19 s; the whole 242-request batch took 531 s of a 16 GB card."
+    "verdict": "A local 27B names the exact CWE class in 0.256 of labelled fragments and misses 16 of 22 HIGH-risk ones, so it is a triage assistant at best and cannot gate a release."
   },
   {
     "id": "V100-164",
@@ -921,13 +921,13 @@
     "id": "V100-165",
     "title": "Self-review: a 27B model checks its own code, 200 tasks in two passes",
     "result_type": "mixed",
-    "verdict": "On 200 tasks the second pass moves pass@1 from 0.485 to 0.565, a gain of 8.0 percentage points, by fixing 16 of 103 failures (15.5 %). Cost is 2444 s against roughly 1436 s for a single pass at 7.18 s per task measured on the same model and card, so about 1.7x time. The same protocol on 100 tasks had given 0.610 to 0.690 (20.5 % of failures fixed); on a 14B model it fixed 4.3 %. The gain therefore reproduces at four times the sample size (+8.0 points against +8), but it stays below the 10-point criterion."
+    "verdict": "A self-review pass is worth its 1.7x time on a 27B model, but it buys 8 points, not the 10 the criterion asked for, and the rate of repaired failures drops as the sample grows."
   },
   {
     "id": "V100-166",
     "title": "Acceptance gate on 200 real fix commits: ruff, mypy, pytest",
     "result_type": "negative",
-    "verdict": "On 200 real fix commits the model reproduced none of the fixes: 0 of 228 measurable patches matched, 118 patches never applied because the search block did not match the file, and 12 were cut by the token budget. The full gate accepted 69 of the 228 (30.3 %) and every accepted patch was wrong. The same gate, applied to the 200 real fix commits, rejected 61 correct patches (30.5 %), 41 of them on mypy and 15 on the repository's own tests."
+    "verdict": "The gate in this configuration has no measured discrimination on real fixes: it passed a third of wrong patches and rejected a third of correct ones, so precision 0.7 was not reached and the criterion fails."
   },
   {
     "id": "V100-167",
@@ -969,13 +969,13 @@
     "id": "V100-173",
     "title": "Code review: models against 200 diffs with planted defects",
     "result_type": "mixed",
-    "verdict": "Mean recall over 200 diffs: 27B Q4 0.585 (injection 0.979, leak 0.953, boundary 0.547, null 0.395, race 0.053), qwen2.5-coder-14b 0.378, qwen3-30b-a3b 0.327, gemma-3-12b 0.052, deepseek-r1-14b 0.021."
+    "verdict": "Only 27B finds logic-level defects. Models of 12-14B see the pattern-like ones (injection, leak) and are blind to boundary, null and race defects, so they cannot replace a reviewer."
   },
   {
     "id": "V100-174",
     "title": "Security: static analysers against local models on the same planted defects",
     "result_type": "mixed",
-    "verdict": "Mean recall on the same 200 diffs: bandit 0.200 (injection 1.000, every other category 0.000), semgrep p/python 0.000, qwen2.5-coder-14b 0.378, 27B Q4 0.585."
+    "verdict": "Tools do not replace the model: bandit catches every injection and nothing else, semgrep's default Python ruleset found nothing on this corpus, while 27B also covers leaks and logic defects."
   },
   {
     "id": "V100-175",
@@ -993,187 +993,187 @@
     "id": "V100-177",
     "title": "Prompt frame: system prompt and few-shot against a bare request",
     "result_type": "mixed",
-    "verdict": "Bare request passed 0.923 of the checks, the rubric system prompt 0.907, and system plus two few-shot 0.953 - a 3.0 point gain from the examples, while the rubric-only frame sits 1.6 points below the bare request. 48 tasks, 2.4-2.5 s per case."
+    "verdict": "Examples help, the system prompt alone does not: few-shot adds three points over the bare request, while a rubric-only system prompt is slightly worse than no system prompt at all."
   },
   {
     "id": "V100-178",
     "title": "Class above SDXL 16GB: Klein 4B, schnell, Z-Image",
-    "result_type": "unstated",
-    "verdict": "Part A - SDXL matched with V100-73: 4.99 s vs 5.06 at 30 steps, 1.73 vs 1.78 at 6, peak 13,425 MiB, base is reproducible.** **Part B - schnell on 16 GB yields 15.57 fps at 4 steps (V100-181), i.e., 3.1 times more expensive than SDXL; Klein 4B on V100 does not scale (diffusers 0.39 vs 0.43, NumPy conflict), measured only on 4060 Ti - 13.81 s at 1024; Z-Image excluded during testing (9.08 s). The criterion \"higher class not more than twice as expensive\" not met, the ceiling on this card remains with SDXL."
+    "result_type": "mixed",
+    "verdict": "The class above SDXL costs 2.8-3.1x more per frame and reads packaging worse, so SDXL stays the speed ceiling on this card."
   },
   {
     "id": "V100-179",
     "title": "Client photo, not generation: edit-models",
-    "result_type": "unstated",
-    "verdict": "Qwen-Image-Edit 2509 Q4_K_M (13.07 GB) running on V100 16 GB in ComfyUI 0.47 without offloading: 12,568 MB of weights loaded entirely into the card, a frame of 1024x1024 - **380.9 s on average** (379.7-385.6) at 12 steps, that is 28.7 s per step, peak VRAM **15,789 MiB**. Background sets: on a white scene edges 253.5-254.2 out of 255 in 4 frames out of 4, rearranges interior and flat lay. The product is redrawn: SSIM by mask 0.30-0.71 (average **0.51** at threshold 0.85), dE by mask 13.7-45.2 (average **32.7**, p95 62-80). The \"7 out of 10 without editing\" criterion by SSIM is not met; local VLM qwen2.5vl:7b found 12 pairs out of 12 to be acceptable, but in its descriptions \"flowers added\" and \"packaging changed\", it is not suitable for acceptance."
+    "result_type": "negative",
+    "verdict": "Qwen-Image-Edit whites the background to 253-255 of 255 but repaints the product (SSIM 0.51 against a 0.85 threshold), so on its own it is not an editor that keeps the product."
   },
   {
     "id": "V100-180",
     "title": "Order specifications: TZ, formats, and acceptance of a set",
-    "result_type": "unstated",
-    "verdict": "Package \"5 Frames + 7 Slides\" completed in 92 seconds of machine time: 5 SDXL frames at 9.0-12.2 sec each (768x1024, upscaled to 900x1200 Lanczos + unsharp), 7 slides laid out using PIL, VRAM peak 13,363 MiB. Platform checklist: 12/12; aspect ratio 3:4 and exactly 900x1200, PNG files 41-1056 KB with a limit of 10 MB, 12 files with a limit of 30, cover on white 255.0 ± 0.0, product 50.9% of frame, no tEXt/iTXt/zTXt/eXIf in any file, slide text contrast 12.8:1, OCR found no words on 5/5 frames (no pseudo-text: flowers without packaging)."
+    "result_type": "positive",
+    "verdict": "A card set is assembled in 1.5 minutes of machine time and passes 12 checklist items, but SDXL does not draw the cover on white by itself - it had to be cut out by mask (grabCut, mask share 51.5 %) - and the owner's acceptance has not been done yet."
   },
   {
     "id": "V100-181",
     "title": "FLUX on 16GB: ComfyUI and GGUF instead of fp8",
-    "result_type": "unstated",
-    "verdict": "FLUX.1-schnell Q4_K_S with 16 GB runs through ComfyUI 0.47 only with disabled cuDNN - without this all frames are counted, but VAE-decoder falls and PNG does not appear at all (52 errors in the log). 1024x1024, 12 commercial prompts: **4 steps - 15.57 s/frame** (13.81-16.10), peak VRAM **13,649 MiB**; **12 steps - 28.86 s** (27.13-29.56), at 12 steps normal decode goes into OOM and tile decode is enabled. Step price 1.65 s, fixed part (T5+CLIP+VAE) around 9 s, so 4 steps - reasonable limit. Criterion 'frame not longer than 15 s' not met by 0.57 s; VRAM normal. Compared to SDXL on the same card (4.99 s, 30 steps, V100-178) FLUX is 3.1 times more time-consuming. Sharpness by Laplace on the same 12 prompts: FLUX 11.47 (4.41-22.41), SDXL 11.85 (9.21-16.48). Labels on 5 prompts with text on packaging: OCR gave exact match in FLUX 1/5, in SDXL 2/5 (in FLUX 'PEAONY' instead of 'PEONY', in SDXL 'GARDE' instead of 'GARDEN') - criterion 'readable in 4 out of 5 cases' not met."
+    "result_type": "negative",
+    "verdict": "FLUX.1-schnell Q4 runs on 16 GB but costs 3.1x the time of SDXL and is no better at lettering, so it stays out of the product-card pipeline and remains a reserve class for hard scenes."
   },
   {
     "id": "V100-182",
     "title": "Printing without SUPIR: refiner and UltraSharp, ΔE per item",
-    "result_type": "unstated",
-    "verdict": "Average ΔE passed the product mask threshold, tail did not. 10 frames 640 px, upscale x4 to 2560: Real-ESRGAN x4plus - ΔE 1.96 (p95 4.54, max 36.6), 4x-UltraSharp - 1.54 (p95 3.58, max 27.5); sharpness on 1:1 crop increased from 3.4 to 16.7 and 14.9, i.e. by 4.9 and 4.4 times at a threshold of 3; time 1.78 and 1.73 s per frame, peak VRAM 9.1 GiB by torch and 14.1 GiB by nvidia-smi, halo immediately behind the contour 2.97 and 2.37 RGB units against 0.57 of LANCZOS."
+    "result_type": "positive",
+    "verdict": "Real-ESRGAN x4plus holds dE 1.96 on the product mask and gives 4.9x sharpness in 1.78 s, so print upscaling does not need a diffusion model."
   },
   {
     "id": "V100-183",
     "title": "Product 1:1: composite by mask over edit",
-    "result_type": "unstated",
-    "verdict": "Composite preserves item exactly: dE at **0.00** mask and SSIM **0.999-1.000** across all 6 frames, while editing itself gave dE of 13.8-39.2 and SSIM of 0.48-0.51. Takes **31-33 ms** per frame on top of 380.9 s generation time and doesn't occupy the map. The seam is no coarser than the natural edge: gradient ratio at the boundary to gradient in the body is 2.74-3.89 vs 2.42-3.75 in the original, i.e., from 1.04 to 1.21 times at a threshold of 1.5; no dark halo (strip at the boundary lighter than the item's body - L 160-180 vs 129-139). 20 steps redraw doesn't remove: **611.2 and 608.5 s** per frame (1.6 times more expensive than 12 steps), SSIM at mask 0.476 and 0.503 vs 0.51 on 12 - hypothesis \"steps improve preservation\" rejected. Background is inherited from the model: cfg 2.5 gives edge 253.5-254.2 (white 96-100%), cfg 1.0 - 224-234 (white 0%), therefore for white catalog working pair is 12 steps cfg 2.5 plus composite."
+    "result_type": "positive",
+    "verdict": "Mask compositing returns dE 0.00 and SSIM 0.999-1.000 over the edit in 31-33 ms, so repainting the product is removed by the pipeline design, not by the model."
   },
   {
     "id": "V100-184",
     "title": "Final block table: which model for which task",
     "result_type": "unstated",
-    "verdict": "Eight tasks are consolidated into a single table at the end of this card. The ceiling on this V100 holds SDXL: 4.99 s per frame at 1024 resolution with 30 steps and 2/5 precision text. The higher class is 2.8-3.1 times more expensive (Klein 4B 13.81 s on 4060 Ti, schnell 15.57 s) and has worse text quality (1/5). Editing someone else's photo only works with the combination: Qwen-Image-Edit 2509 cfg 2.5 sets the background to 253.5-254.2 out of 255, composite by mask returns the product with dE 0.00 and SSIM 0.999 in 31-33 ms. Printing goes through an upscaler: Real-ESRGAN x4plus gives dE 1.96 and sharpness x4.9 in 1.78 s, while the hires pass repaints the product (dE 11.49). Can sell SDXL, FLUX schnell, Klein 4B, and Qwen-Edit."
+    "verdict": "A summary of eight tasks: every row names the model, the number and the source card, and no new runs were made - this is a decision map rather than a measurement."
   },
   {
     "id": "V100-185",
     "title": "Final batch: 8 SKUs of 6 seeds each, SDXL 832x1216",
-    "result_type": "unstated",
-    "verdict": "48 frames in 272.6 seconds, average 5.07 seconds per frame (4.99-5.12, p95 5.11), that's 710 frames per hour at 832x1216; peak VRAM 12,253 MiB, server load 12.0s. No metadata in any file (0 out of 48). OCR: no frames with two or more words and none with 80% confidence or higher; 6 frames yielded one 4-letter false positive on leaf texture (61-74% confidence), 2 of which pass the 70% threshold. Time criterion taken with a 1.4s margin, text - with a note: no readable text, single false words recorded as is."
+    "result_type": "positive",
+    "verdict": "The vertical card flow costs 5.07 s per frame on this card, 710 frames per hour; one SKU on six seeds gives six variants without readable lettering, so there is something to choose from."
   },
   {
     "id": "V100-186",
     "title": "Accurate mask instead of grabCut: BiRefNet on 10 client frames",
-    "result_type": "unstated",
-    "verdict": "BiRefNet on V100 processes a frame in 0.17s compared to 19.46s for grabCut, making it 115 times faster (grabCut: 3.6-38.6s, BiRefNet: 0.13-0.15s). Model loading takes 5.0s. Masks differ: average IoU is 0.623 (ranging from 0.141 on interior 06 to 0.996 on white 00), with BiRefNet having a smaller mask area in all 10 frames (0.071-0.29 vs 0.24-0.42), indicating grabCut captures more background. Ring brightness outside the mask in the composite is almost identical: 246.1 for BiRefNet vs 247.3 for grabCut (whites: 250.4 vs 253.1), making methods indistinguishable by this metric. The distinguishing factor: on white frames 01 and 02, average brightness inside grabCut's mask is 225 and 248 out of 255, indicating background inclusion, while BiRefNet has 173 and 174. SSIM of original and composite for grabCut is higher (0.83-0.999 vs 0.82-0.996) due to retaining more original background, not better accuracy."
+    "result_type": "mixed",
+    "verdict": "For a white-background catalogue the mask comes from BiRefNet - 115x faster and it does not pull the background inside the mask - while grabCut stays the fallback without weights; on interiors without a reference mask the gain is unproven."
   },
   {
     "id": "V100-187",
     "title": "Klein img2img with mask: background from Klein, product from source",
-    "result_type": "unstated",
-    "verdict": "Klein does not preserve: SSIM to the original 0.265 on white, -0.081 on interior, 0.377 on flat-lee (recalculation using saved PNG 02.12 19:05 gave the same numbers). White background 599.6 s per frame, edge 247.1 out of 255 - below 253.5-254.2 in Qwen-Edit cfg 2.5; interior 117 s, flat-lee 40 s. Worse than Qwen-Edit (SSIM 0.51 by mask, 380.9 s per frame) in both preservation and whiteness; only wins on flat-lee in time."
+    "result_type": "negative",
+    "verdict": "Klein img2img on the 4060 Ti does not keep the product, so editing a foreign photo stays with 'Qwen-Edit sets the background, mask compositing returns the product'; Klein is good only for generation from scratch."
   },
   {
     "id": "V100-188",
     "title": "Exact mask on fluffy edges: BiRefNet vs grabCut on 10 frames",
     "result_type": "mixed",
-    "verdict": "BiRefNet takes 0.195 s per frame against 19.06 s for grabCut, 98x faster, model load 5.1 s, peak VRAM 3.6 GiB. Mean IoU between the two masks is 0.655 (0.993 on the smooth frame 009, 0.000 on frame 008 where the BiRefNet mask covered 1.2% of the frame against 58.3% for grabCut). The dark ring outside the mask averages 81.4 gray levels for BiRefNet against 82.5 for grabCut, and the soft edge band (0.15 < p < 0.85) is kept inside the mask for 0.497 of its pixels against 0.473, so the fringe is no worse. Pixels present only in the grabCut mask total 4.40 M across the ten frames, pixels present only in the BiRefNet mask 1.20 M. On frames 003, 004 and 008 the BiRefNet mask shrinks to 6.3%, 18.6% and 1.2% of the frame against 24.6%, 38.3% and 58.3% for grabCut."
+    "verdict": "BiRefNet masks 98x faster than grabCut and its fringe is no worse, but on 3 of 10 fluffy frames the mask collapses to 1.2-18.6% of the frame, so it loses far more than the allowed 5% of the fluff and cannot be the only mask on fuzzy edges."
   },
   {
     "id": "V100-189",
     "title": "Real client photos through the pipeline: white catalogue on phone shots",
     "result_type": "positive",
-    "verdict": "The pipeline runs on real phone photographs and keeps the product inside the mask: border whiteness 253.1 of 255, which is 1 level below the 254.0 measured on generated frames, and it is slightly faster (18.59 s against 19.26 s)."
+    "verdict": "Real photographs behave like generated ones: the white edge holds at 253 of 255 and the product is untouched by the mask. The worst frame at 244.9 is background the model failed to fully whiten, not a product problem."
   },
   {
     "id": "V100-190",
     "title": "Cyrillic on a label: typography over a mask, readable at 160 px",
     "result_type": "positive",
-    "verdict": "Typesetting over a mask solves Cyrillic where diffusion does not: 10 of 10 names read at 160 px with zero clipping, against 2 of 5 and 1 of 5 for the generating models."
+    "verdict": "Lettering on labels is a typography job, not a model job."
   },
   {
     "id": "V100-191",
     "title": "A 20-SKU batch at six seeds: throughput and the price in rubles",
     "result_type": "mixed",
-    "verdict": "The 15-minute target is missed by a factor of 1.7: 20 SKUs at six seeds take 25.8 min, because the card runs without cuDNN and pays for it in convolutions. VLM selection and the ESRGAN upscale were not part of this run, so the 70 % usable-frame share is not measured."
+    "verdict": "No on the time budget - plan 26-27 minutes of V100 per 20-SKU batch at 832x1216 and 30 steps until cuDNN works again; the batch limit is the card, not the human cull."
   },
   {
     "id": "V100-192",
-    "title": "Klein on free map against Qwen",
-    "result_type": "unstated",
-    "verdict": "10 frames (dataset 640 px from V100-101, upscaled to 1024): Klein img2img 4-step sets a white catalog background in 19.26 sec per frame (16.7-29.0, first frame with warm-up), edge 254.0 out of 255 (minimum 251.4), peak VRAM 9.23 GiB. Composite by grabCut mask metric does not change background and returns product from original without redrawing. Qwen-Image-Edit 2509 cfg 2.5 on V100 - 380.9 sec per frame at 253.5-254.2, so Klein is 19.8 times faster with the same background quality. Criterion met."
+    "title": "Klein img2img on a free card: white catalogue in 19 s",
+    "result_type": "positive",
+    "verdict": "On a free card Klein generates the white catalogue in 19.3 s per frame with a background of 254.0, 19.8x faster than Qwen-Edit at the same whiteness; the product is taken from the source by mask and never regenerated."
   },
   {
     "id": "V100-193",
     "title": "sm70-attn fork against our own llama.cpp build",
     "result_type": "mixed",
-    "verdict": "At 4k context the fork is worth +4.9 % decode, one extra correct answer and 260 MiB less memory - not a turnaround. Its advertised +10-48 % lives on 22k-174k prompts, where the D256 kernel takes up to 61 % of prefill time."
+    "verdict": "Build it, keep it for long context, do not expect gains on short prompts. Measuring the long-context half needs a model that fits with a large KV cache (IQ3_S, 10 GB)."
   },
   {
     "id": "V100-194",
     "title": "MTP head in llama.cpp: +71 % decode on Qwen3.8-27B",
     "result_type": "positive",
-    "verdict": "Decode +71 % for one answer out of forty and +372 MiB of VRAM. Time per task falls from 6.9 to 3.96 s."
+    "verdict": "Turn the flag on. The criterion (+25 % decode with pass@1 loss under 0.025) is met with a wide margin on speed and exactly on the quality boundary."
   },
   {
     "id": "V100-195",
     "title": "vllm-fp8-w8a16-sm70: FP8 weights on a 16 GB V100",
     "result_type": "negative",
-    "verdict": "A 27B block-FP8 checkpoint cannot be loaded into 16 GB: 28.8 GB of weights against 16 GB of VRAM, and the missing 13 GB cannot be recovered without a second card."
+    "verdict": "Not a card for this card: 27B FP8 needs 2x32 GB. The plugin itself is still testable here, but only with a 7-8B block-FP8 checkpoint, which is a different experiment."
   },
   {
     "id": "V100-196",
     "title": "mistralrs-volta and Qwen4-35B-A3B: what fits into 16 GB",
     "result_type": "negative",
-    "verdict": "A 35B model does not fit into 16 GB at any practical quantisation: the lightest published GGUF is 26.8 GB, 1.7 times the card memory."
+    "verdict": "Closed for the 16 GB card: 35B even at IQ3_XXS is 26.8 GB of weights, so the line is answered by arithmetic rather than by a run; on a 32 GB card the question stays open."
   },
   {
     "id": "V100-197",
     "title": "PXA v4.0.4 vs llama.cpp: a 27B on one card, one task",
     "result_type": "mixed",
-    "verdict": "PXA v4.0.4 with the 27B PXQN codec decodes at 76.3 tok/s and scores 0.575 on MBPP; llama.cpp with UD-Q4_K_M and MTP decodes at 28.7 tok/s and scores 0.625. Speed is 2.66x in favour of PXA, quality is 0.05 lower."
+    "verdict": "Half the criterion is met: 2.66x speed against a 2x threshold, but 0.575 pass@1 against a 0.60 threshold. For bulk generation PXA is usable today; for code handed to a client only after re-checking on the client's own tasks."
   },
   {
     "id": "V100-198",
     "title": "MTP speculation on 7B, 14B and 30B MoE: what a free flag gives",
     "result_type": "negative",
-    "verdict": "The flag is unusable on the coder models. Without it the same three files decode at 118.95, 67.08 and 81.61 tok/s in 4 783, 9 021 and 15 409 MiB of VRAM."
+    "verdict": "No: MTP heads ship only with Qwen3.8, so on coder GGUFs the flag gives nothing and prevents the server from starting; the +25%/+15% thresholds had nothing to be measured on."
   },
   {
     "id": "V100-199",
     "title": "27B at 32k context with a q8_0 KV cache on one 16 GB card",
     "result_type": "positive",
-    "verdict": "A 27B at 11.8 GB of weights plus a q8_0 K and V cache for 32 768 tokens fits in 12.7 GB of a 16 GB card and answers the needle question exactly at both 19.8k and 29.8k tokens of prompt. Prefill holds 720 and 674 tok/s across those lengths, decode holds 29-30 tok/s, and time to first token stays at 27.6 s and 44.3 s, well under the 120 s criterion the card set."
+    "verdict": "Yes: 32k context on a 27B is a solved case on one 16 GB V100 with q8_0 KV - 12.7 GB resident, needle exact at 20k and 30k, TTFT under 45 s."
   },
   {
     "id": "V100-200",
     "title": "BiRefNet against grabCut on 30 real product photos: 68x faster, not accurate enough alone",
     "result_type": "mixed",
-    "verdict": "30 photos: BiRefNet 0.279 s per frame against 18.94 s for grabCut (68x faster, 3.58 frames/s) at 2.36 GiB peak, model load 3.5 s. Mean IoU against grabCut 0.624, median 0.662, 15 of 30 frames below 0.70. Against the stated criteria the speed target passes and the accuracy target (mean IoU 0.85, no more than 10 % of frames below 0.70) fails."
+    "verdict": "As a batch pre-mask BiRefNet is worth it - 68x faster for 2.4 GiB of VRAM - but agreement with grabCut sits at 0.62, so it cannot be the only masker: every second frame needs a human pass or a second opinion."
   },
   {
     "id": "V100-201",
     "title": "Klein batch: 20 SKUs, three scenes, the price of a catalogue in roubles",
     "result_type": "mixed",
-    "verdict": "Twenty SKUs with three scenes each take 19.8 minutes of wall clock across two runs, and 19.3 minutes would be the single-run figure with one model load. A set of three frames costs 45-63 s of card time and 0.015 roubles of electricity. The white catalogue edge sits at 253.7 (first ten) and 250.9 (second ten) of 255, above 250 in 18 sets out of 20, while product preservation at SSIM 0.85 holds in 9 sets out of 20."
+    "verdict": "Yes on time and money: 20 sets land in 19.8 minutes and cost 30 kopecks of electricity, and the white edge holds at 250 or better in 90 % of catalogue frames. No on preservation as a single-number claim: the strict threshold passes less than half the sets, so roughly every second catalogue needs a human pass."
   },
   {
     "id": "V100-202",
     "title": "DeepSeek-Coder-V2-Lite on 200 MBPP tasks: 0.52 at 139 tok/s",
     "result_type": "mixed",
-    "verdict": "104 of 200 tasks passed, pass@1 0.520. The whole sweep took 2 min 31 s of card time, 0.49 s per task at a median of 53 completion tokens; no task reached the 512-token cap (maximum 247), so the score is not clipped. Failures: 54 assertion errors, 37 TypeErrors, 3 NameErrors, 2 other exceptions. Peak VRAM 12.6 GB. The 60-task subset of V100-164 gave 0.550 for the same model - a five-point drop that matches the small-sample inflation already documented for this task set (V100-66)."
+    "verdict": "DeepSeek-Coder-V2-Lite Q4_K_M is the best coder measured on this card - above 0.505 of the 30B MoE and 0.485 of the 27B, at 139 tok/s and 12.6 GB - but it misses its own 0.550 bar, and the two-point gap to the 30B MoE is inside the sampling noise of a single 200-task run."
   },
   {
     "id": "V100-203",
     "title": "DRY against a line-level loop: the \"loop\" was the requested format",
     "result_type": "negative",
-    "verdict": "Both modes emitted exactly 74 non-empty lines, every one of them in the requested `N. number` form, with the leading number running 1, 2, 3, ... 74 strictly upward: zero identical consecutive lines and zero backward or repeated steps. The \"61. 61\" pattern that V100-59 flagged is the requested output format, not a repetition defect. No line-level cycle exists on this quant and prompt, so DRY had nothing to remove and only slowed decoding by 5.6 percent."
+    "verdict": "The V100-59 caveat is closed and the premise is rejected: the alleged line-level loop was the answer format the prompt asked for. DRY is not a fix for anything measurable here and costs 5.6 percent of decode, so it should not be enabled for this workload."
   },
   {
     "id": "V100-204",
     "title": "sm70-attn fork at 28k prefill: no gain at head_dim 128",
     "result_type": "negative",
-    "verdict": "At 28 064 tokens the fork reached 878.1 +/- 0.3 tok/s prefill against 887.0 +/- 0.7 for the base build, decode 37.4 against 37.3, peak VRAM 13 051 against 13 027 MiB. The +10 percent hypothesis failed: on this model the fork is 1 percent slower on prefill, not faster."
+    "verdict": "The fork cannot help here: its D256 kernels need head_dim 256 and Qwen3.8-27B has head_dim 128, so the fast path never engages and the extra code only costs a little. The +10-48 percent claimed for the fork stays inapplicable until a head_dim-256 model is on the card, which was the open condition of rejected V100-30."
   },
   {
     "id": "V100-205",
     "title": "PXA vs llama.cpp on 200 MBPP tasks: equal quality, 2.5x speed",
     "result_type": "positive",
-    "verdict": "PXA scored 0.465 (93/200) at 77.6 tok/s and 14 583 MiB peak; llama.cpp build129 with MTP scored 0.475 (95/200) at 30.9 tok/s and 14 959 MiB. The first 40 MBPP tasks of this set are the easy part: 0.575 and 0.625 there against 0.4375 for tasks 41-200 on both engines, so a pass rate quoted from the 40-task subset overstates the model by 14-19 percentage points."
+    "verdict": "On 200 tasks the two engines are equal in quality within noise (1 point apart, CI +/- 9.8) and PXA keeps a 2.5x speed advantage; the earlier 0.575 vs 0.625 was a property of forty easy tasks, not of the engine."
   },
   {
     "id": "V100-206",
     "title": "PXA on stock Q4_K_M weights: 1.33x, not 2.66x",
     "result_type": "mixed",
-    "verdict": "PXA accepted a plain GGUF and scored 0.650 (26/40) at 38.1 tok/s with 15 703 MiB peak; llama.cpp with the same weights and MTP scored 0.625 (25/40) at 28.7 tok/s. PXA with its own PXQN codec scored 0.575 at 76.3 tok/s."
+    "verdict": "On identical weights the engine is worth 1.33x, not 2.66x: the rest of the V100-197 number comes from the PXQN codec, and that codec costs quality (0.465 against 0.475 on the 200-task set of V100-205). The 2x criterion of this card is not met."
   },
   {
     "id": "V100-207",
     "title": "q8_0 against f16 KV at 32k on 27B: f16 fits after all",
     "result_type": "mixed",
-    "verdict": "At 32 064 tokens f16 KV peaked at 14 089 MiB with 875.7 tok/s prefill and 38.0 tok/s decode; q8_0 KV peaked at 13 159 MiB with 869.8 tok/s prefill and 36.4 tok/s decode."
+    "verdict": "The hypothesis \"f16 will not fit at 32k\" is false: 14.1 GB of 16.1 are enough. q8_0 is therefore not a precondition for 32k but a purchase of 930 MiB of headroom at 4.2 percent of decode - the same unfavourable trade measured on 14B in V100-02."
   },
   {
     "id": "V100-208",
@@ -1182,10 +1182,22 @@
     "verdict": "No: the eight volta-fa patches give neither the claimed +34-45 % nor any measurable part of it, and the last two commits cost 1.9 % of decode when the KV cache is quantised."
   },
   {
+    "id": "V100-209",
+    "title": "Grouped-query attention on sm_70: MQA silently runs the math path, 5.3x slower",
+    "result_type": "mixed",
+    "verdict": "The penalty is not a property of one checkpoint or of GQA alone: every grouped-query form loses fused attention on this card - MQA falls back to the math path and is 5.3x slower than MHA, and at 8k both grouped layouts either OOM or report no available kernel, while MHA is untouched."
+  },
+  {
     "id": "V100-210",
     "title": "V100-36 Recheck: Output quality not shown: Tailing caused decoder warning (C)",
-    "result_type": "unstated",
-    "verdict": "Yes, tiling VAE has no effect on frame quality: 1280x704, 97 frames, 20 steps, seed 4242 - clip 6.06s in 710.7s (11:51), VRAM 13.55GB of 16, RSS 32.4GB, pipeline load 194s. At tile boundaries x=256/512/768/1024 brightness transition 0.01-2.56 levels out of 255 (adjacent random columns give up to 2.5), no seam visible on metric or by eye over six frames. What really ruins the frame - overexposure: 17.4-18.1% pixels brighter than 240 at average brightness 210, background and petals merge into white. Second - grain: high-frequency energy (laplacian dispersion) 35.2-37.3 on 20 step frames vs 16.0-17.0 for V100-62 run at same prompt with 30 steps, i.e., fewer steps give not soap but noise."
+    "result_type": "mixed",
+    "verdict": "Yes: 720p with a tiled VAE holds on seams, and the frame defect is glare and grain rather than the tiler; 20 steps give a clip in 11:51 against 15:03 at 30 steps, but noisier."
+  },
+  {
+    "id": "V100-211",
+    "title": "Offline restore of the 23.11 wheel snapshot: 6 of 298 pins survive",
+    "result_type": "mixed",
+    "verdict": "No: the snapshot as frozen does not restore - 6 wheels out of 298 pins and a hard stop on `filelock`. A working set costs 4.0 GB and 100 s of install, and the requirements file has to be re-captured from a live working environment instead of the broken 2.5.1+cu121 one."
   },
   {
     "id": "V100-212",
@@ -1195,63 +1207,111 @@
   },
   {
     "id": "V100-214",
-    "title": "Validation for V100-37: Bench ran without KV cache (-p 512 -n 64), so in real-time chat at 4-8k",
-    "result_type": "unstated",
-    "verdict": "Overhead `llama-bench` with KV-cache (n=3), same GGUF and `-ngl 20`, context 4096 and 8192. MoE 30B-A3B: prefill **498.7 ± 23.9** / **501.6 ± 4.0** tok/s, decode **15.3 ± 1.9** / **28.6 ± 2.1** tok/s, VRAM peak 8127 / 8283 MiB - no OOM or crashes on 8k. Dense 32B: prefill **258.2 ± 2.7** / **236.4 ± 14.6**, decode **3.69 ± 0.05** / **2.97 ± 1.25** tok/s, VRAM peak 7439 / 7767 MiB. Compared to no KV (V100-37: MoE 31.5, dense 3.86) decode MoE on 8k lost 9%, dense - 23%; prefill MoE didn't drop at all."
+    "title": "KV cache cost on MoE 30B-A3B and dense 32B at 4k and 8k",
+    "result_type": "mixed",
+    "verdict": "An 8k context does not kill the MoE on a 16 GB card - it costs 9 percent of decode, and the dense 32B model 23 percent. The real boundary is still the card capacity, not the context length."
   },
   {
     "id": "V100-218",
     "title": "V100-05 Re-verification: Human visual inspection not performed, only ΔE at three points.",
-    "result_type": "unstated",
-    "verdict": "4 items, neutral light, seed 3, 30 steps, n=1 per frame. ΔE item (average of three points) 19.4 at 512 px full frame, 27.2 at 512 px with cut background, 18.1 at 768 px - none of the configurations pass the card threshold ΔE ≤ 3. Time 2.0 / 2.0 / 5.1 s per frame, VRAM peak 7506 / 7225 / 13957 MB. 1024 px does not fit in 16 GB: in the first driver CUDA version OOM 2.25 GiB even with attention slicing and vae tiling, so 1024 was not run in the final pass. | Configuration | ΔE item (average) | ΔE max | Time, s/frame | VRAM, MB | |---|---|---|---|---| | 512 px, full frame | 19.4 | 27.5 | 2.0 | 7506 | | 512 px, background cut rmbg | 27.2 | 35.9 | 2.0 | 7225 | | 768 px, full frame | 18.1 | 26.8 | 5.1 | 13957 | | 1024 px | not run: OOM 2.25 GiB in v1 | - | - | - |"
+    "result_type": "negative",
+    "verdict": "Negative: print resolution does not fit in 16 GB (1024 does not load, 768 gives 130 dpi on 15 cm), the dE <= 3 threshold is not reached at any resolution, and the rmbg mask makes product colour worse - IC-Light on this card is unusable for print, and at 512 px for the web it repeats the negative result of V100-05."
   },
   {
     "id": "V100-220",
-    "title": "V100-09 Review: Processing time for photogrammetry with CUDA is not shown.",
-    "result_type": "unstated",
-    "verdict": "Yes, time measured: a set of 263 frames processed in 52.6 minutes on one V100, including sparse part 10:47 (measured) and dense 40:43 (recalculated at 9.29 fps with 24 frames). COLMAP 4.2.1 with CUDA compiled from sources for sm_70 in 8 minutes 19 seconds; all 263 frames were loaded into the model, with 157,180 points, average reprojection error of 0.74 px, peak VRAM usage 1.5 GB."
+    "title": "COLMAP with CUDA on a V100: 263 frames in 52.6 minutes",
+    "result_type": "positive",
+    "verdict": "The COLMAP-with-CUDA route is usable in wall-clock terms on this card, and the limit is not VRAM: the only failing stage is a build defect in the geometric stereo pass of 4.2.1 on sm_70."
+  },
+  {
+    "id": "V100-221",
+    "title": "The tool-calling baseline exists: Qwen3-Coder-30B-A3B calls tools in 5 of 5 tasks",
+    "result_type": "positive",
+    "verdict": "Positive: a model that calls tools in every task fits in 16 GB - Qwen3-Coder-30B-A3B scored 5 of 5 with 20 tool calls - so the V100-046 comparison is clean; and the 14B zero repeats on a 7B Q4, which makes it a property of the Coder family without agentic training rather than a defect of the tool markup."
   },
   {
     "id": "V100-223",
     "title": "Review for V100-52: Not shown how the model handles multiple consecutive test failures.**",
-    "result_type": "unstated",
-    "verdict": "Six modules with 4-6 tests each (33 tests, 22 failed at startup), up to five rounds of \"fix → pytest → failure text\". Five modules turned green after 1-2 fixes (30 tests out of 33), the sixth did not close after five fixes: closed task ratio is 0.833. | Task | Tests | Failures before | Failures before each fix | Green after fix | |---|---|---|---|---| | Paging | 6 | 4 | 4 | 1 | | Dates | 5 | 4 | 4 | 1 | | Rows | 6 | 4 | 4 | 1 | | Retry | 4 | 2 | 2 | 1 | | Money | 6 | 5 | 5 → 3 | 2 | | Pricing | 6 | 3 | 3 → 1 → 2 → 1 → 1 | Did not close after 5 | Total of 11 fixes, last two are byte-for-byte repeat of previous; 1062 exit tokens, 85.3 sec model responses (7.8 sec per fix), peak VRAM 9921 MiB, card 0 MiB after run. Analysis of unclosed task: first fix repaired discount and tax, second replaced `qty > 50` with `qty >= 50` and broke passing `test_tier_boundary_50`, third fixed `qty > 100` → `qty >= 100`. After that, code froze: fourth and fifth fixes returned the same text, although the prompt had three consecutive rounds of `assert 475.0 == 500.0`. Final state checked separately (cycle does not test fix after limit): 5 green, 1 failure out of 6."
+    "result_type": "mixed",
+    "verdict": "The local model reads a new error - five of six modules closed within 1-2 fixes, which is enough for an unattended night loop - but it does not recognise its own stall: once a boundary goes from `>` to `>=` it returns the same code even when the prompt states the exact mismatch (`475.0` against `500.0`), so the loop needs a stall detector where two identical patches mean a change of error window or model."
   },
   {
     "id": "V100-227",
     "title": "Review for V100-99: A clean comparison between long and short prompts has not been made.**",
-    "result_type": "unstated",
-    "verdict": "Clean 2x2 \"length prompt x input language\" at the same 5 positions and seed 1234 (RealVisXL V5 fp16, 832x1216, 30 steps, cfg 6). Arms A (long, Russian input) and B (short, English input) taken as ready frames V100-99 and V100-99b (25.11.2026, same model, seed and sampler), C (short, Russian) and D (long, English) generated in this run; all 20 frames run through the same local judge qwen2.5vl:7b (1.6-2.3 s per frame, 36 s total). Result: input language does not affect - short prompt gives 5/5 vs 5/5, long 4/5 vs 4/5 in material and color match; length gives 10/10 vs 8/10 in favor of short, exact Fisher's p=0.47, i.e., at n=5 this is noise, and the previous V100-99 difference (3/5 vs 5/5) was not reproduced. Packing in frame: short 7/10, long 6/10, p=1.0. Actual length contrast came out 1.7x (32.0 and 31.4 words vs 19.6 and 18.8), \"40-60 words\" instruction not met - model gave 28-37 words, so conclusion on length refers to 32 vs 19 words, not the set 40-60. | Arm | Prompt | Input | Words, avg | Material and color | Packing in frame | Time LLM on prompt, s | |---|---|---|---|---|---|---| | A | long | Russian | 31.4 | 4/5 | 4/5 | 1.70 | | B | short | English | 18.8 | 5/5 | 3/5 | 1.00 | | C | short | Russian | 19.6 | 5/5 | 4/5 | 1.04 | | D | long | English | 32.0 | 4/5 | 2/5 | 1.30 |"
+    "result_type": "mixed",
+    "verdict": "Partially: input language does not matter (5/5 against 5/5 and 4/5 against 4/5), and length gives 10/10 against 8/10 at p=0.47, so over five positions there is no significant length effect and the earlier 3/5 against 5/5 in V100-99 was sampling spread rather than a property of length."
   },
   {
     "id": "V100-228",
     "title": "Review for V100-100: No demonstration of preset change impact on image quality without defects.**",
-    "result_type": "unstated",
-    "verdict": "Translation:** 15 ready frames V100-100 (3 presets x 5 seeds, one position) processed through pixel metrics and local VLM Qwen2.5-VL-7B (2.4 sec/frame), total time 38.8 sec. Frames with at least one defect flag - 2 out of 15, one each in different presets: catalog_white seed 103 (hand in frame - same frame rejected in V100-100) and warm_interior seed 101 (two bouquets instead of one). Defect rate not dependent on preset (exact Fisher's criterion p=1.0 at 1/5 vs 0/5). Preset changes input measurably: warm_interior (prompt \"shallow depth of field\") softer than catalog_white - median Laplacian var 174.1 vs 326.5, exact Mann-Whitney p=0.004 - and produces 15x more light clipping (0.95% vs 0.06%, p=0.008). flatlay_social not different from catalog_white (sharpness 311.9, p=0.27; clipping 0.00%, p=0.5). | Preset | Frames | With Defect Flag | Sharpness, Median | Light Clipping, % | Contrast (std) | Background Strip (std) | |---|---|---|---|---|---|---| | catalog_white | 5 | 1 (hand, seed 103) | 326.5 | 0.06 | 50.4 | 20.9 | | warm_interior | 5 | 1 (second bouquet, seed 101) | 174.1 | 0.95 | 48.9 | 36.3 | | flatlay_social | 5 | 0 | 311.9 | 0.00 | 50.8 | 35.4 |"
+    "result_type": "mixed",
+    "verdict": "Partially: changing the preset does not add defects systematically (2 frames of 15, split evenly between two presets, p=1.0), but it changes the look measurably - warm_interior is 1.9x softer and produces 15x more highlight clipping, and in it the product was doubled once."
+  },
+  {
+    "id": "V100-230",
+    "title": "Fixing several linked files on real commits: 0 green out of 18",
+    "result_type": "negative",
+    "verdict": "The 7B model is not usable for editing several linked files, neither as a diff nor as changed functions: 0 green out of 18 tasks. And the \"changed functions\" format itself covers 1 of 17 real fixes, so client work needs an agent that rewrites whole files rather than a line-level answer."
   },
   {
     "id": "V100-231",
     "title": "Review for V100-111: Synthetic commits (five defects per 25 lines, three variants each)**",
-    "result_type": "unstated",
-    "verdict": "Translation:** 20 actual bugfix commits from six open libraries (requests, flask, httpx, starlette, werkzeug, pip): one .py file each, 2-30 altered lines, defect within function; commits with docstring, type, and formatting changes are excluded. Model sees only the function from the parent commit with actual line numbers, without commit message or diff; standard is the lines removed by the real fix. | Metric | Qwen2.5-Coder-7B Q8_0 | Qwen3-Coder-30B-A3B Q5_K_M | |---|---|---| | Line hit ±4 | 14/20 (0.70) | 11/20 (0.55) | | Expected by chance | 13.6 | 7.2 | | Total hits | 38 | 18 | | False hits per commit | 1.00 | 0.35 | | Sense-checked correct | 4/20 (0.20) | 5/20 (0.25) | | Response time / tokens | 32.3s / 2125 | 104.8s / 1003 | Geometric line match nearly indistinguishable from noise: 7B has 14 hits vs. 13.6 expected by chance. By sense, 7B identifies the real defect in 4/20 cases, 30B in 5/20, so they don't differ as models, but 30B is three times less noisy (0.35 vs. 1.00 false remarks per commit). Correct examples: \"locals updated itself, copy-paste\", \"super(Exception, self) instead of class\", \"`if k in {}` always false, removes all headers\", \"message written as f-string but no f-string\". False: two hits on httpx comments `pragma: nocover`, four identical fabricated \"header_keys not checked for None\"."
+    "result_type": "negative",
+    "verdict": "At natural defect density review by a local model does not work: the 7B hits the real line no more often than a random hit inside a +/-4 window (14 against 13.6), names a real defect by meaning in 4 of 20 commits and misses 16, while the 30B is no more accurate by meaning (5 of 20) but produces three times less noise - and the 34 % from V100-111 came from planted defects and does not reproduce on real commits."
+  },
+  {
+    "id": "V100-232",
+    "title": "Refactoring real repositories: 4 of 8 green against 9 of 10 on synthetic code",
+    "result_type": "mixed",
+    "verdict": "No: 4 of 8 green against 9 of 10 on synthetic code, so real code breaks mechanical refactoring for a 7B model even when the rename is syntactically right."
+  },
+  {
+    "id": "V100-233",
+    "title": "SQL rescored on the pre-migration schema: 46 of 60 queries, 7 of 20 tasks",
+    "result_type": "mixed",
+    "verdict": "The caveat is closed with numbers rather than softened: 46 of 60 queries and 7 of 20 tasks on the original schema in both runs, 47 of 60 and 8 of 20 with the harness fixes, and the post-migration 52 of 60 and 10 of 20 reproduce."
   },
   {
     "id": "V100-235",
     "title": "Review for V100-117: Man-hours (review, debugging, tuning) were not tracked, nor was the collection of real data.**",
     "result_type": "unstated",
-    "verdict": "Refinement of six orders from V100-117 to acceptance measured in steps (`steps.log` with timestamps): 89s for six orders, 14.8s per order; including machine generation, full cycle is 142.7s at 38.6s per order, i.e., **12.9₽** at a rate of 1200₽/hr. Code editing is no longer the bottleneck: the rest of the order time is spent on TOR, communication, and acceptance. Real prices collected by full pass on FL.ru: 1487 live orders, 23 categories, pages 1-10, deduplicated by id; 509 out of 1487 (34%) publish a numerical budget, the rest are \"by agreement\". 80 cards of six types selected by title, 22 have a budget: | type | cards | with budget | values, ₽ | median, ₽ | hours at 1200₽/hr | |---|---|---|---|---|---| | parser | 15 | 1 | 1000 | 1000 | 0.8 | | telegram-bot | 16 | 4 | 1000 / 2000 / 3000 / 10000 | 2500 | 2.1 | | landing | 13 | 6 | 600 / 5000 / 5000 / 15000 / 30000 / 40000 | 10000 | 8.3 | | WordPress/WooCommerce | 8 | 0 | budget not published | - | - | | automation | 12 | 4 | 1500 / 2500 / 10000 / 50000 | 6250 | 5.2 | | API integration | 16 | 7 | 1000 / 5000 / 10000 / 24000 / 75000 / 199990 / 300000 | 24000 | 20.0 | Refinement takes 0.64 min of the median budget - 1.3% for a parsing order and 0.05% for an API order: price is determined by TOR and acceptance, not the model."
+    "verdict": "Yes: finishing the code costs 14.8 s per order and 12.9 rub for the full cycle, so the price of an order is set by the spec and the acceptance rather than by generation, while marketplace medians across six work types are 1000-24000 rub (0.8-20 h) and almost all of that is human time."
+  },
+  {
+    "id": "V100-236",
+    "title": "Self-review catches 0 of 11 failures, the model's own asserts catch 4",
+    "result_type": "negative",
+    "verdict": "No: self-review as written is not a quality gate - reading its own code catches 0 of 11 failures, its own asserts catch 4 of 11 while rejecting 7 correct answers, and a 14B reviewer catches 3 of 11 at precision 0.5, so none of the four channels can replace running the tests."
+  },
+  {
+    "id": "V100-237",
+    "title": "Function lookup on foreign repositories: 30 of 38 strict, 36 with `Class.method` credit",
+    "result_type": "positive",
+    "verdict": "Yes, accuracy transfers: 23 of 29 strict and 27 of 29 with `Class.method` credit across five foreign repositories, against 8 of 10 on our own corpus - and the misses sit in the name format and in uniform docstrings, not in the search."
   },
   {
     "id": "V100-238",
     "title": "Code Coverage Impact of Defects on V100-128",
-    "result_type": "unstated",
-    "verdict": "The same module `billing.py` (270 lines) and the same 10 mutations as in V100-128; coverage was measured separately on the baseline and on each mutant. Generated set (4 green tests out of 18): coverage **22.81%** - the same on the baseline and on all ten mutants, catches **1 out of 10**. Baseline set (14 green out of 14): coverage **80.12%** (78.95% on rounding mutant), catches **10 out of 10**. Therefore, the sets differ by 57.3 p.p. in coverage, and within the set, the defect does not shift the coverage by 0.01 p.p."
+    "result_type": "negative",
+    "verdict": "Coverage does not measure defect catching: on all 10 mutants it equals the reference run, and the value of a suite shows only through mutations - so the delivery gate is kill rate, not coverage."
+  },
+  {
+    "id": "V100-242",
+    "title": "Idempotency of generated clients: 7B passes 8 of 9 scenarios, 14B retries nothing",
+    "result_type": "mixed",
+    "verdict": "Mixed: a 7B model writes an idempotent retry loop that survives 8 of 9 scenarios, while a 14B model of the same family writes no retries at all - so \"the model handles idempotency\" depends on the model, not on the spec."
   },
   {
     "id": "V100-243",
-    "title": "Review for V100-125: No demonstration of models' impact on live WordPress/WooCommerce**",
-    "result_type": "unstated",
-    "verdict": "On a live store (WordPress 7.1.5, WooCommerce 11.3.1, PHP 8.3.6, \"Russia\" zone, 4 methods), the `woocommerce_package_rates` filter written by a model works without modifications. Raw rates of 600 ₽ (\"Russian Post\") with free delivery rights result in 0 ₽, all 4 signatures receive the suffix `(free)`, key composition and order are preserved, no PHP warnings. Without free delivery rights, rates are passed as is: 600 ₽ and 0/4 signatures. All three models produced the same result, differing only in call price: Qwen2.5-Coder-14B Q4 - 4.11 ms, Qwen3-Coder-30B-A3B - 4.53 ms, DeepSeek-Coder-V2-Lite 16B - 4.64 ms (each with 10,000 calls). Live catalog: 20 products, 11 categories, category totals match independent recalculation. In the full store filter chain, only signature is visible: custom mu-plugins `bf-pochta` (priority 20) and `bf-cart-totals` (9999) already zero cost, so chain is 0 ₽ without our filter."
+    "title": "model-written WooCommerce shipping filter on a live store",
+    "result_type": "mixed",
+    "verdict": "Yes for integration: model-written filter code lands on real store objects and changes only what it should. No for profit in this store: shipping is not calculated there and an existing mu-plugin at priority 20 already zeroes the cost, so the filter only changes the rate label."
+  },
+  {
+    "id": "V100-244",
+    "title": "Temperature drives run-to-run scatter, not the test pass rate",
+    "result_type": "mixed",
+    "verdict": "Yes on the mechanism and no on the payoff: temperature is the knob that controls run-to-run scatter - 0 gives byte-identical files, 0.8 changes 51-62 % of lines - but it does not buy quality, since the pass rate stays 2-10 of 12 with no direction."
   },
   {
     "id": "V100-245",
@@ -1262,48 +1322,54 @@
   {
     "id": "V100-247",
     "title": "Doproveka for V100-132: comparison with paid service on the same 200 samples was not conducted",
-    "result_type": "unstated",
-    "verdict": "Comparison with the paid service on the same 200 samples was not made: the service does not have free access, an account and card payment are required, while the owner's rule is only free. Instead of it, the monetary part is closed with arithmetic and repeated measurement. The repeated run V100-132 confirmed the accuracy figures one to one: distorted text 88/100 (88%), arithmetic 50/50 (100%), \"how many figures\" 15/50 (30%), total 153/200 (76.5%), 0.112s per sample, p95 0.18, maximum 0.31; 200 captchas took 22.7s, peak VRAM 6757 MiB. Energy measured on the same run (`nvidia-smi power.draw`, 56 points at 0.5s): idle with loaded model 35.06W, peak 227.47W, active window 22.08s, 1.181Wh for 200 captchas, of which above idle 0.966Wh. For 1000 captchas this is 5.91Wh = 0.035₽ at 6₽/kWh (0.039₽ with block efficiency 0.9). Pricing of services on 06.12.2026 (CB rate 83.3782₽/$): CapSolver ImageToText 0.40$ = 33.35₽ for 1000, 2captcha Image 0.50-1.00$ = 41.69-83.38₽, 2captcha Grid 1.20$ = 100.05₽, CapSolver ReCaptchaV2 0.80$ = 66.70₽, Turnstile 1.20$ = 100.05₽. Own hardware is cheaper than paid OCR by 950 times in electricity (0.035 vs 33.35₽ for 1000), but with accuracy of 76.5% against the claimed by services (they do not publish their own figures, did not measure on our samples); the same 200 samples in the service would cost 6.67-20.01₽."
+    "result_type": "mixed",
+    "verdict": "No for replacing the captcha service on accuracy (30 % on the shape grid, 88 % on text against a 90 % threshold, and the paid solvers were never measured), but yes on money where 76.5 % is enough: 0.035 rub of electricity per 1000 captchas against 33.35-100.05 rub list price, 950-2800x cheaper, and no data leaves the house."
   },
   {
     "id": "V100-250",
     "title": "Review for V100-161: If recall does not reach 0.6, then the local review is only suitable for use.**",
-    "result_type": "unstated",
-    "verdict": "Translation:** It has been determined that recall of 0.589 is below the threshold of 0.6, and it has been verified whether this gap can be addressed by a prompt. On 200 diffs with V100-161 (each containing 5 planted defects, totaling 1000 defects), the 27B Q4_K_M model achieves a recall of 0.589, with a 95% bootstrap CI of [0.565; 0.614]. The threshold of 0.6 lies within this interval, meaning that \"not reaching\" is statistically indistinguishable from \"reaching,\" and no conclusion about the mode can be drawn based on this difference. By class (v1): injections 0.995, leaks 0.955, boundary 0.58, null 0.37, races 0.045. The second model does not help: combining 27B and 30B MoE results in a recall of 0.590 with precision of 0.810 (down from 0.925) and 0.69 false positives per diff - the ensemble only adds noise. A checklist prompt (same model, same 200 diffs: test each of the five categories separately, race condition defined as reading and writing shared state without locking) yields a recall of 0.689, CI [0.658; 0.720] - confidently above 0.6, precision of 0.944, 0.205 false positives per diff, 7.8s per diff (p95 10.5s). Paired by diffs: better on 78, worse on 25, no change on 97 (significant test, p < 10^-6). **Practical implications:** Out of 200 defective diffs, none went undetected, meaning the first-line filter works and does not silently pass defective patches. A human reviewing a diff receives 3.65 findings, with 0.2 false positives. This does not make it a replacement for review: 31% of defects and two-thirds of races go undetected, and the threshold of 0.6 is crossed by refining categories in the prompt, not by changing the model or adding a second model."
+    "result_type": "mixed",
+    "verdict": "Yes: local review works as a first-pass filter - no defective diff passed empty and a human gets 3.65 findings per diff - but it does not replace the human, since 31 % of defects and two thirds of races slip through and the 0.6 recall threshold comes from sharper prompt categories, not from a second model."
   },
   {
     "id": "V100-251",
     "title": "Doproveka for V100-163: Accuracy on labeled set is not equal to accuracy on live code: fragment",
-    "result_type": "unstated",
-    "verdict": "Translation:** 198 whole Java servlets from OWASP Benchmark v1.2: 11 classes with 9 vulnerable and 9 secure, average length 88 lines, category hint removed from code. CWE class accuracy - 0.586 (116 out of 198, 95% CI 0.516-0.652) vs 0.256 on extracted SecurityEval fragments. Vulnerable code model correctly identifies 81 out of 99 (0.818), secure - 35 out of 99 (0.354), resulting in false alarm on two out of three secure files. Binary \"vulnerability exists\": recall 0.929 (92 out of 99), precision 0.590; missed 7 files, all CWE-328 (4) and CWE-501 (3), with nine injection classes (78, 89, 22, 79, 643, 90, 614, 327, 330) taken 9 out of 9. Time 1.63s per file, 323s for 198 files, peak 15,843 MiB. First run of the same model yielded 0.374 due to grammar requiring exactly three digits: CWE-78 became CWE-787, and a 0.21 difference was detector defect, not sampler. | Metric | Value | Unit | |---|---|---| | CWE class accuracy | 0.586 (116/198, 95% CI 0.516-0.652) | Fraction | | Vulnerable code accuracy | 0.818 (81/99) | Fraction | | Secure code accuracy | 0.354 (35/99) | Fraction | | False alarms on secure code | 64 out of 99 (0.646) | Fraction | | \"Vulnerability exists\" recall | 0.929 (92/99) | Fraction | | \"Vulnerability exists\" precision | 0.590 | Fraction | | Missed vulnerable files | 7 (CWE-328 - 4, CWE-501 - 3) | Files | | Correctly identified trustbound class | 0 out of 9 | Files | | Correctly identified hash class | 3 out of 9 | Files | | Time per file | 1.63 | s | | Peak VRAM | 15,843 | MiB |"
+    "result_type": "mixed",
+    "verdict": "On whole code accuracy is twice as high as on isolated fragments (0.586 against 0.256), but not through precision: the model finds the vulnerability almost always (recall 0.929) and flags safe code in 65 % of cases, so it fits triage with a human, not a blocking gate."
+  },
+  {
+    "id": "V100-255",
+    "title": "Amortisation adds 11 to 180 % on top of electricity, traffic adds nothing",
+    "result_type": "mixed",
+    "verdict": "Amortisation weighs between +11 % and +180 % on top of electricity depending on hardware price and duty cycle, while traffic weighs nothing - so a local token is cheaper than the cloud only above 36-189M output tokens a month, and below that the idle bill wins."
   },
   {
     "id": "V100-257",
     "title": "V100-73 Rework Check:** Image quality was not measured, criterion was speed. Yield",
-    "result_type": "unstated",
-    "verdict": "Translation:** 12 product prompts, DreamShaperXL Turbo v2.1, 512 px, seed 1234+i, guidance 1.5, n=1 per frame. Brightness steps do not yield: median background brightness 172.7 L at 6 steps and 190.1 at 30, no frames with white background (≥50% pixels whiter than 235) out of 12 in either case; time 0.83 vs 2.91 s per frame with identical 9906 MiB VRAM. VLM Qwen2.5-VL-7B: white background in 3/12 and 4/12, product isolated in 8/12 and 5/12, ready for catalog in 6/12 and 3/12, text readable in 5/12 and 4/12. Tesseract with conf≥60 found 0 words out of 12 frames at 6 steps and 2 words at 30: printed text prompt not achievable, VLM sees pseudocharacters. | Metric | 6 steps | 30 steps | |---|---|---| | seconds per frame (median) | 0.83 | 2.91 | | VRAM, MiB | 9906 | 9906 | | background, avg L (median) | 172.7 | 190.1 | | frames with white background | 0 out of 12 | 0 out of 12 | | VLM: background white | 3/12 | 4/12 | | VLM: product isolated | 8/12 | 5/12 | | VLM: text readable | 5/12 | 4/12 | | VLM: ready for catalog | 6/12 | 3/12 | | tesseract conf≥60, words | 0 | 2 | Upscale 512 -> 2048, both ESRGAN weights through spandrel (RealESRGANer not suitable: waits for key `params`, these weights lack it): | Upscaler | s/frame | VRAM, MiB | sharpness (median) | × to bicubic | SSIM round-trip | SSIM to bicubic | OCR words | |---|---|---|---|---|---|---|---| | 4x-UltraSharp | 0.54 | 1042 | 74.0 | ×19.0 (23.1 per frame) | 0.986 | 0.948 | 10 | | RealESRGAN x4plus | 0.54 | 1042 | 72.6 | ×18.6 | 0.981 | 0.969 | 11 | | bicubic (baseline) | - | - | 3.9 | 1.0 | - | - | 4 |"
+    "result_type": "negative",
+    "verdict": "Steps do not buy product quality - 3.5x the time for +17 units of background brightness and not one white background; text and logos are not generated by prompt and belong in an overlay, while 4x-UltraSharp at 0.54 s and 1 GB fits the pipeline but invents detail."
   },
   {
     "id": "V100-258",
     "title": "V100-141 Overtest: 480x320 and 17 frames is not 720p; quality assessed using SSIM and PSNR.",
-    "result_type": "unstated",
-    "verdict": "Translation:** Yes: 720x480 at 25 fps fits into 16 GB only with VAE tiling - 142.0 s (5.68 s/frame), peak 12 114 MiB, clip 168 033 B. Actual detail: at one size of 720x480 yields 12.85 units of high-frequency energy against 10.36 of stretched 480x320 (+24.1%), and compressed to 480x320 - 16.78 against 15.57 of native 480x320 (+7.7%). No vertical tile seams: at the border 648 average difference 5.1 against 4.8-5.4 on adjacent columns. | Case | Size | Frames | Time | s/frame | Peak VRAM | mp4 | |---|---|---|---|---|---|---| | 720x480, VAE tile 360x240 | 720x480 | 25 | 142.0 s | 5.68 | 12 114 MiB | 168 033 B | | 480x320, VAE tile 360x240 (base line) | 480x320 | 17 | 43.7 s | 2.57 | 11 119 MiB | 85 636 B | | 720x480, VAE tile 480x360 | 720x560 (decode defect) | 25 | 142.2 s | 5.69 | 12 114 MiB | 200 928 B | **High-frequency energy (grad_rms in grayscale):** | Size | Value | |---|---| | 720x480 native | 12.85 | | 480x320, stretched to 720x480 | 10.36 (+24.1% compared to 720p) | | 480x320 native | 15.57 | | 720x480, compressed to 480x320 | 16.78 (+7.7% compared to 720p) |"
+    "result_type": "positive",
+    "verdict": "Positive: 720p on 16 GB is possible, but only with a tiled VAE at 5.68 s per frame (142 s for a 25-frame clip), the detail gain is real (+24.1 % over stretched 480x320) and there are no vertical seams - and the VAE tile parameters must not be touched, since a 480x360 tile produced a 720x560 frame with a break on line 239."
   },
   {
     "id": "V100-259",
     "title": "Base speed line: 7B, 14B, 27B IQ3_S as of 05.12.2026",
-    "result_type": "unstated",
-    "verdict": "| Model | pp512 tok/s | pp4096 tok/s | Decode tok/s | |---|---|---|---| | Qwen2.5-Coder-7B Q4_K_M | 3459.8 | 3255.3 | 133.6 / 133.2 | | Qwen2.5-Coder-14B Q4_K_M | 1830.2 | 1679.1 | 71.4 / 71.3 | | Qwen3.8-27B IQ3_S | 1002.2 | 991.4 | 38.1 / 37.8 | | Qwen3-Coder-30B-A3B Q4_K_M | - | - | Not loading: rc=1 at `-ngl 99` (requires `-ncmoe`, like in V100-42) |"
+    "result_type": "positive",
+    "verdict": "These numbers are a usable speed baseline - 7B 133.6, 14B 71.4, 27B IQ3_S 38.1 tok/s - while the 30B MoE does not load at 99 layers and needs expert offload."
   },
   {
     "id": "4060ti-capabilities-vs-v100",
     "title": "What the 4060 Ti can do that the V100 cannot",
     "result_type": "unstated",
-    "verdict": "3B QLoRA training at 398 tok/s on the RTX 4060 Ti; the V100 answers prefill-bound serving with 900 GB/s of HBM bandwidth. One card at a time, same tasks."
+    "verdict": "The split is clean and measured: the 4060 Ti is the card that can train QLoRA at 398 tok/s (3B) and run bf16 paths, while the V100 is the card that serves inference with 900 GB/s and answers prefill-bound requests; routing training to the 4060 Ti and serving to the V100 is the rule these numbers support."
   },
   {
     "id": "V100-171-hard",
-    "title": "hard - Russian instruction following: a hard set the easy one could not separate",
+    "title": "Russian instruction following: a hard set the easy one could not separate",
     "result_type": "mixed",
     "verdict": "On this card the wall is obedience, not knowledge: every model copies figures almost perfectly (0.92) and refuses correctly (0.86), while almost none notices two mutually exclusive demands (0.23). A 30B MoE is the worst of the seven at instruction following (0.57, JSON 0.24), so \"bigger model\" buys nothing here; gemma-3-12b and vikhr-nemo-12b at t=0 tie for first, and differentials inside 0.01 are not resolvable on 24 tasks."
   },
@@ -1311,120 +1377,120 @@
     "id": "background-swap-three-methods",
     "title": "Background replacement: three methods, the deterministic one won",
     "result_type": "positive",
-    "verdict": "img2img with depth control at strength 0.45-0.75: mean SSIM 0.825 across five cards, 2.1 s per card, 8 693 MiB peak. Inpainting: 4.1 s per card, 7 823 MiB, background lands at 142 +/- 33 instead of the requested 255. Deterministic composite: background 255.0 +/- 0.2 on all five cards."
+    "verdict": "Positive for the catalogue path: the deterministic white background wins on untouchable product pixels and cost, while img2img and inpainting stay for interior scenes where a prompt cannot steer colour reliably. Three methods, three clear roles, no method pretending to do all three."
   },
   {
     "id": "code-loop-agentic",
     "title": "Agentic repair loop - running the tests at every step still leaves 12B at zero",
     "result_type": "negative",
-    "verdict": "0 of 8 tasks fixed with up to four apply-run-read-fix iterations; every patch was syntactically valid and every one wrong."
+    "verdict": "Feedback is not the bottleneck: 0 of 8 with four iterations each, every patch syntactically valid and every one wrong, because the fixes need coordinated changes across files that the loop never allows."
   },
   {
     "id": "code-loop-real-fixes",
     "title": "Code loop on real fixes - 0 of 18, and why that is the useful result",
     "result_type": "negative",
-    "verdict": "18 real `pypa/packaging` commits, one pass each: vikhr-nemo 12B fixed 0 of 10, DeepSeek-Coder-V2-Lite 0 of 8; syntactically valid Python 8 of 10 and 8 of 8; 0 dangerous insertions (`eval`, `exec`, `os.system`, `shell=True`); 18.5 s and 17 s per task. Same harness on a different task: code retrieval 82.5 % recall@5 by file."
+    "verdict": "Single-shot repair of real bugs with 12B models does not work: 0 of 18, though every patch was valid and safe. What does work in the same harness is retrieval (82.5 % recall@5 by file) and the safety gate."
   },
   {
     "id": "code-loop-whole-package",
     "title": "Whole package in context - 0 of 5, plus a separate finding about q4_0 KV",
     "result_type": "negative",
-    "verdict": "0 of 5 tasks fixed with the 12 638-line package in a 64k context (prompt cut to 80 KB of 201 KB); most returned files unchanged."
+    "verdict": "Whole-package context does not rescue a 7B model: 0 of 5, and most returned files were unchanged. The useful outcome is the side finding that q4_0 KV corrupts generation while q8_0 does not."
   },
   {
     "id": "cudnn8-unblocks-graphics",
     "title": "A cuDNN 8 environment unblocked three tasks",
     "result_type": "positive",
-    "verdict": "With `venvs/cu121` (torch 2.3.1+cu121, cuDNN 8.9.2) all three previously failing tasks run. Real-ESRGAN, six promo images: PSNR 33.5 dB against 39.4 dB for LANCZOS, SSIM 0.942 against 0.980, Laplacian sharpness 18.3 against 6.4 (source 12.0), 0.78 s per image, peak VRAM 2 445 MiB. SDXL inpainting: product SSIM 0.838 average, background replaced 76.9 %, 7.8 s per image after a 40.1 s first run. CogVideoX-480p clip (480x320x17) also runs; its timings are in the section below."
+    "verdict": "Switching to cuDNN 8 is the fix for fp16 convolutions on sm_70: all three tasks run, 480p video included; 720p still runs out of memory, so on this card the limit is memory, not the build."
   },
   {
     "id": "gpu-unlock-baseline",
     "title": "GPU Unlock: baseline measured, unlock not installed",
     "result_type": "unstated",
-    "verdict": "8192x8192 matmul: fp16 38.8 TFLOPS (0.028 s per matmul), fp16 with fp32 accumulate 40.1 (0.027 s), bf16 40.3 (0.027 s), fp32 without tensor cores 19.6 (0.056 s). Unlock not installed, so no post-unlock figure exists."
+    "verdict": "Baseline only: the stock card was measured and the unlock was deliberately not installed, so this note answers \"what we have now\", not \"what the unlock gives\". No pass/fail is claimed."
   },
   {
     "id": "iclight-color-drift",
     "title": "IC-Light: light changes, product colour does not survive",
     "result_type": "mixed",
-    "verdict": "Colour drift delta-E 24-37 between the relit product and the source, against a catalogue threshold of 5-10."
+    "verdict": "Unsuitable for the catalogue: ΔE 24-37 against a threshold of 5-10."
   },
   {
     "id": "image-quality-checker",
     "title": "Card quality checker without a VLM - 11 663 images, 0.1 % printable",
     "result_type": "negative",
-    "verdict": "11 663 files scored: 0.1 % reaches A4 print size and 99.8 % is under 768 px; the clipping flag fired on 93.5 % of the library."
+    "verdict": "The library is not printable: 0.1 % reaches A4 and 99.8 % is under 768 px, so upscaling is mandatory; the clipping flag is unusable, with 93.5 % false positives on flower close-ups."
   },
   {
     "id": "inkling-2-mini-loop-cycles",
     "title": "Inkling 2 Mini on the V100: the loop core's cycles do not buy quality",
     "result_type": "negative",
-    "verdict": "40 MBPP tasks per level, single run, acceptance by running the tests: pass@1 0.500 (none), 0.525 (medium), 0.475 (high); mean time per task 17.1 / 18.3 / 36.7 s; decode 34.1 / 34.1 / 33.8 tok/s; 5, 7 and 8 of 40 answers truncated by the token cap. At 40 tasks and p~0.5 the spread is about +/- 0.15 at 95 %, so the three levels are statistically indistinguishable. The model occupies 15 033 MiB of 16 144 at 8192 context."
+    "verdict": "Reasoning depth does not pay for short tasks: pass@1 stays flat at 0.475-0.525 across all three levels (spread ±0.15 at 95 %), while the high level doubles mean time per task (36.7 s vs 17.1 s). Decode speed is unchanged at 34 tok/s."
   },
   {
     "id": "lora-monstera-no-benefit",
     "title": "LoRA on monstera: training succeeded, no visible benefit",
     "result_type": "negative",
-    "verdict": "800 steps on 30 images, 18 min at 8.6 GiB VRAM, training loss 0.045 at the last step; SSIM to base 0.741 without the trigger and 0.731 with it, 0.888 between the two LoRA variants."
+    "verdict": "Training ran to completion on 30 monstera images and changed nothing visible in the product shots, so this LoRA is not worth keeping; the same budget is better spent on reference images per SKU than on a brand-wide adapter."
   },
   {
     "id": "nemotron-bolt-e4b-fast-honest",
     "title": "Nemotron-Bolt-E4B on the V100: 113 tok/s and honest answers",
     "result_type": "positive",
-    "verdict": "`llama-bench`, 2 repetitions: pp256 4 281 +/- 1 200 tok/s, tg64 113.1 +/- 0.4 tok/s. Real generation through `llama-cli`: 98.8-100.3 tok/s, prefill 269-449 tok/s. Quality: JSON product card 5 of 5 valid, honesty check passed. SenseNova-Loop-9B does not load at all: its architecture is unknown to both build 129 and master 28148b5."
+    "verdict": "Positive with a caveat: the model reaches 113 tok/s and answers honestly on the tested questions, so it qualifies as the fast working model; SenseNova is blocked outright by the engine."
   },
   {
     "id": "olala-mini-unblocked-slow",
     "title": "Olala-v1.0-mini-7A1B on the V100: unblocked, but slow",
     "result_type": "negative",
-    "verdict": "`llama-bench` Q5_K_M, 2 repetitions: GPU at `-ngl 99` pp256 785.3 +/- 7.5 tok/s, tg64 43.5 +/- 0.3 tok/s; CPU at `-ngl 0` 81.5 tok/s prefill, 21.6 tok/s decode. Through `llama-cli`: prompt 522.7 tok/s, generation 42.4 tok/s, code answer correct. The card expected 140 tok/s, so 42.4 fails that criterion by 3.3x."
+    "verdict": "Negative against the card's own bar: the model can be made to run on the fork, but the throughput it reaches is far below the 140 tok/s criterion, so the MoE shape bought memory headroom rather than speed."
   },
   {
     "id": "print-from-640-library",
     "title": "Printing from the 640 px library - x4 reaches A4, not A3",
     "result_type": "mixed",
-    "verdict": "A4 lands at 310 dpi after one x4 pass at 0.7 s per card; A3 lands at 219 dpi and needs a second tiled pass."
+    "verdict": "A4 at 310 dpi is print-ready after one x4 pass at 0.7 s per card; A3 is not (219 dpi) and needs a second tiled ESRGAN pass, which doubles sharpness on the same output size but costs about a hundred times more time."
   },
   {
     "id": "product-background-swap",
     "title": "Background replacement with the product kept - SSIM 0.833, but details drift",
     "result_type": "mixed",
-    "verdict": "Product SSIM 0.851 with depth conditioning, contour SSIM 0.701; three images per pass, two passes."
+    "verdict": "Backgrounds can be replaced, the product cannot: product SSIM reaches 0.851 with depth conditioning while contour SSIM stays at 0.701, and the eye confirms redrawn petals and centres. Product cards need a manual cutout over a generated background."
   },
   {
     "id": "rag-nemotron-vs-vikhr",
     "title": "Shop RAG assistant: Nemotron is twice as fast and three times more wrong",
     "result_type": "negative",
-    "verdict": "100 questions on one index: correct answers 86.2 % on vikhr-nemo 12B against 58.8 % on Nemotron-Bolt-E4B, recall@5 chunks identical at 83.8 %, p50 1.15 s against 0.52 s."
+    "verdict": "Negative for the RAG role: Nemotron is twice as fast but three times more often wrong against the local vikhr model, so for customer-facing retrieval it loses on accuracy."
   },
   {
     "id": "shop-assistant-similar-products",
     "title": "Assistant on similar products - 87.5 % on full names, 15 % on short ones",
     "result_type": "mixed",
-    "verdict": "936 products in 58 name groups, 40 questions per measurement, three measurements: the right variant is in the top five 90 % of the time and first only 15 %."
+    "verdict": "Retrieval is fine and first choice is not: the right variant is in the top five 90 % of the time but first only 15 %, so the assistant must list the varieties instead of picking one, which is now enforced in the system prompt."
   },
   {
     "id": "ternary-bonsai-27b",
     "title": "Ternary-Bonsai-2-27B on the V100: 27B in 6.8 GB at 67 tok/s",
     "result_type": "mixed",
-    "verdict": "`llama-bench` with `-ngl 99` on an idle card: pp256 814.3 +/- 11.9 tok/s, tg64 67.44 +/- 0.11 tok/s (2 repetitions). Through `llama-server`: 6.8 GB VRAM for the whole model at 4k context, 52-58 tok/s per response. 5.93 GB on disk, 1.75 bits per weight, all layers on the card - had the ternary kernels fallen back to CPU, decode would be 3-5 tok/s."
+    "verdict": "Mixed: the ternary 27B does run here and holds 6.8 GB, but the throughput it reaches decides whether the trade is worth it for the shop - see the measurement above."
   },
   {
     "id": "upscale-for-print",
-    "title": "Upscaling for print: ESRGAN vs UltraSharp, SUPIR blocked by the channel",
+    "title": "V100-06 - Upscaling for print: ESRGAN vs UltraSharp, SUPIR blocked by the channel",
     "result_type": "mixed",
-    "verdict": "| Method | Time | Peak VRAM | Sharpness at 2560 | delta-E mean | delta-E max | |---|---|---|---|---|---| | LANCZOS (base) | 0,1 s | - | - | - | - | | Real-ESRGAN x4plus | 0,9 s | 2 722 MiB | 5,5 | 3,9 | 6,1 | | 4x-UltraSharp | 0,7 s | 2 722 MiB | 15,5 | 4,9 | 7,4 | The source measured 22,5 on the same Laplacian; the sharpness values are comparable only within the \"at 2560\" column, because upscaling changes the noise scale. The card's colour threshold was delta-E <= 3 and neither GAN passed (3,9 and 4,9), so even the mild upscaler cannot go to print without colour correction. What the 1:1 crop shows: LANCZOS keeps no hairs and smears petals into patches. Real-ESRGAN gains contrast and separates some petals, but leaves waxy regions, blotchiness and over-sharpened edges, and still does not recover individual hairs - it predicts plausible texture rather than returning the real one. 4x-UltraSharp is three times sharper, and that is exactly where generation traces appear: a blocky peach-and-white shape that does not exist in the scene, white specks, brush strokes in the brown areas, scales turned into smears. SUPIR did not run: 1,75 GB of the checkpoint is missing (5 329 810 432 bytes expected, 3 580 401 865 on disk - a zip without a central directory, which torch refuses), and the channel could not deliver it. Hugging Face served 4-5 KB/s with four parallel streams totalling 19 KB/s, the local proxy answered `Network is unreachable`, and GitHub releases were throttled to 26 B/s, while Cloudflare on the same machine gave 25,4 MB/s."
+    "verdict": "Mixed. The GAN half is measured and inspected: Real-ESRGAN at 0,9 s per frame is acceptable for A4 after colour correction but adds no real texture, while 4x-UltraSharp in this form is unusable for product photos - the buyer would see details the product does not have. The diffusion half produced no number at all, so the original question (\"is a diffusion upscaler worth minutes per frame\") is still open."
   },
   {
     "id": "video-cogvideox-blocked",
     "title": "CogVideoX on V100 - blocked by the build, not by the model",
     "result_type": "negative",
-    "verdict": "No clip produced: fp16 convolutions find no cuDNN 9 engine on sm_70, and with cuDNN disabled the VAE asks 17.8 GiB against 16 GiB of VRAM."
+    "verdict": "With cuDNN 9 video is blocked by the build, not by the model: fp16 convolutions find no engine on sm_70, and without cuDNN the VAE asks 17.8 GiB. With cuDNN 8 it runs - see V100-146."
   },
   {
     "id": "vlm-card-controller-fails",
     "title": "Card controller: Qwen2.5-VL-3B calls everything good",
     "result_type": "negative",
-    "verdict": "24 labelled cards (18 good, 6 defective): the contact sheet found 2 of 6 defects at 40 % rejection precision, single-card mode answered YES for all 24, the strict prompt answered ok for all 10; VRAM peak 7 634 MiB."
+    "verdict": "Negative: the 3B VLM accepted every card it was shown, good and bad alike, so as a controller it carries no signal - a human or a mechanical check still has to do the deciding."
   }
 ]

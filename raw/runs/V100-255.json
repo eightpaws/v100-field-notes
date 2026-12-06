@@ -1,0 +1,72 @@
+{
+ "card": "V100-255",
+ "what": "amortisation and traffic share of the cost of one million output tokens",
+ "source": "arithmetic over V100-71 (183 W card, 310 W node) and V100-259 (decode 75.5 tok/s for 30B-A3B)",
+ "inputs": {
+  "card_watts": 183,
+  "node_watts": 310,
+  "tariff_rub_per_kwh": 9.32,
+  "card_price_rub": 60000,
+  "node_price_rub": 200000,
+  "amort_months": 36,
+  "hours_24_7": 8760,
+  "hours_8h_day": 2920,
+  "decode_tok_s_30b": 75.5,
+  "tokens": 1000000
+ },
+ "electricity_rub_per_hour": {
+  "card": 1.71,
+  "node": 2.89
+ },
+ "amortisation_rub_per_hour": {
+  "card_24_7": 0.19,
+  "card_8h": 0.57,
+  "node_24_7": 0.63,
+  "node_8h": 1.9
+ },
+ "per_1m_output_tokens_rub": {
+  "card_only": 6.28,
+  "card_plus_amort_24_7": 6.98,
+  "card_plus_amort_8h": 8.38,
+  "node_24_7": 12.96,
+  "node_8h": 17.63,
+  "machine_hours": 3.68
+ },
+ "traffic": {
+  "mb_per_1m_tokens": [
+   3.8,
+   5.7
+  ],
+  "rub_per_gb": [
+   1,
+   5
+  ],
+  "rub_per_1m_tokens": [
+   0.004,
+   0.028
+  ],
+  "share_of_token_cost_pct": 0.3
+ },
+ "cloud_2026_12_06": {
+  "provider": "RouterAI",
+  "model": "DeepSeek V4.1 Flash 1017",
+  "input_rub_per_1m": 3.03,
+  "output_rub_per_1m": 30.0,
+  "cached_read_rub_per_1m": 0.15
+ },
+ "local_output_1m_rub": {
+  "DCV2-Lite": 5.35,
+  "7B": 7.41,
+  "30B-A3B": 12.96,
+  "27B_IQ3_S": 25.69
+ },
+ "local_input_1m_rub_range": [
+  0.3,
+  0.99
+ ],
+ "idle_rub_per_month": 816,
+ "break_even_output_tokens_per_month": {
+  "7B": 36000000,
+  "27B_IQ3_S": 189000000
+ }
+}

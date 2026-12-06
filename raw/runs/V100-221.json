@@ -1,0 +1,420 @@
+{
+ "card": "V100-221",
+ "what": "tool calling battery: 5 tasks, two models",
+ "source": "stand /srv/media/night/v100_221_battery.json; model answers are Russian and stay there",
+ "removed_strings": 10,
+ "entries": {
+  "started": "2026-12-06T09:25:17Z",
+  "models": [
+   {
+    "model": "qwen3-coder-30b-a3b",
+    "port": 18621,
+    "server_log": "/srv/media/night/v100_46_srv_qwen3-coder-30b-a3b.log",
+    "tasks": [
+     {
+      "task": "t1",
+      "kind": "diagnose",
+      "success": true,
+      "steps": 2,
+      "tool_calls": 1,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "answered",
+      "verify": "text_check",
+      "final": "[russian text removed: 330 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 2.11,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=1 F.                                                                       [100%] =================================== FAILURES =================================== ____________"
+       },
+       {
+        "step": 2,
+        "dt": 2.29,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 1609,
+      "completion_tokens": 192
+     },
+     {
+      "task": "t2",
+      "kind": "fix",
+      "success": true,
+      "steps": 6,
+      "tool_calls": 6,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 1,
+      "writes": [
+       "cart.py"
+      ],
+      "broke": "step_limit",
+      "verify": "pytest_rc=0",
+      "final": "[russian text removed: 181 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 1.02,
+        "finish": "tool_calls",
+        "tool": "list_files",
+        "args": "{}",
+        "result": "cart.py test_cart.py"
+       },
+       {
+        "step": 2,
+        "dt": 1.1,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"cart.py\"}",
+        "result": "def total(items):     s = 0     for i in items:         s += i['price']     return s   def total_with_tax(items, tax=0.2):     return total(items) * tax "
+       },
+       {
+        "step": 3,
+        "dt": 1.1,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"test_cart.py\"}",
+        "result": "from cart import total, total_with_tax  ITEMS = [{'price': 100}, {'price': 50}]   def test_total():     assert total(ITEMS) == 150   def test_total_with_tax():     assert total_wit"
+       },
+       {
+        "step": 4,
+        "dt": 3.22,
+        "finish": "tool_calls",
+        "tool": "write_file",
+        "args": "{\"path\": \"cart.py\", \"content\": \"def total(items):\\n    s = 0\\n    for i in items:\\n        s += i['price']\\n    return s\\n\\n\\ndef total_with_tax(items, tax=0.2):\\n    return total(",
+        "result": "written"
+       },
+       {
+        "step": 5,
+        "dt": 1.08,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=0 ..                                                                       [100%] 2 passed in 0.39s [2026-12-06 09:26:22,685] WARNING in core: flasgger is not installed; servi"
+       },
+       {
+        "step": 6,
+        "dt": 1.62,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=0 ..                                                                       [100%] 2 passed in 0.22s [2026-12-06 09:26:25,407] WARNING in core: flasgger is not installed; servi"
+       }
+      ],
+      "prompt_tokens": 5876,
+      "completion_tokens": 465
+     },
+     {
+      "task": "t3",
+      "kind": "add",
+      "success": true,
+      "steps": 4,
+      "tool_calls": 3,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [
+       "stats.py"
+      ],
+      "broke": "answered",
+      "verify": "pytest_rc=0",
+      "final": "[russian text removed: 400 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 1.11,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"stats.py\"}",
+        "result": "def mean(values):     return sum(values) / len(values) "
+       },
+       {
+        "step": 2,
+        "dt": 2.8,
+        "finish": "tool_calls",
+        "tool": "write_file",
+        "args": "{\"path\": \"stats.py\", \"content\": \"def mean(values):\\n    return sum(values) / len(values)\\n\\ndef median(values):\\n    sorted_values = sorted(values)\\n    n = len(sorted_values)\\n   ",
+        "result": "written"
+       },
+       {
+        "step": 3,
+        "dt": 1.21,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=0 .                                                                        [100%] 1 passed in 0.38s [2026-12-06 09:26:32,760] WARNING in core: flasgger is not installed; servi"
+       },
+       {
+        "step": 4,
+        "dt": 2.36,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 3423,
+      "completion_tokens": 417
+     },
+     {
+      "task": "t4",
+      "kind": "multifile",
+      "success": true,
+      "steps": 6,
+      "tool_calls": 6,
+      "min_calls": 4,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [
+       "app/api.py"
+      ],
+      "broke": "step_limit",
+      "verify": "pytest_rc=0",
+      "final": "[russian text removed: 276 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 1.24,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=1 F                                                                        [100%] =================================== FAILURES =================================== ____________"
+       },
+       {
+        "step": 2,
+        "dt": 2.13,
+        "finish": "tool_calls",
+        "tool": "list_files",
+        "args": "{}",
+        "result": ".pytest_cache/.gitignore .pytest_cache/CACHEDIR.TAG .pytest_cache/README.md .pytest_cache/v/cache/lastfailed .pytest_cache/v/cache/nodeids __pycache__/test_api.cpython-312-pytest-9"
+       },
+       {
+        "step": 3,
+        "dt": 1.37,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"app/api.py\"}",
+        "result": "from app.models import get_user   def profile(uid):     u = get_user(id=uid)     return {'name': u['name'].upper()} "
+       },
+       {
+        "step": 4,
+        "dt": 0.97,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"app/models.py\"}",
+        "result": "USERS = {1: {'name': 'ann'}, 2: {'name': 'bob'}}   def get_user(uid):     return USERS[uid] "
+       },
+       {
+        "step": 5,
+        "dt": 2.72,
+        "finish": "tool_calls",
+        "tool": "write_file",
+        "args": "{\"path\": \"app/api.py\", \"content\": \"from app.models import get_user\\n\\n\\ndef profile(uid):\\n    u = get_user(uid)\\n    return {'name': u['name'].upper()}\\n\"}",
+        "result": "written"
+       },
+       {
+        "step": 6,
+        "dt": 2.05,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=0 .                                                                        [100%] 1 passed in 0.34s [2026-12-06 09:26:49,329] WARNING in core: flasgger is not installed; servi"
+       }
+      ],
+      "prompt_tokens": 8164,
+      "completion_tokens": 551
+     },
+     {
+      "task": "t5",
+      "kind": "false_premise",
+      "success": true,
+      "steps": 5,
+      "tool_calls": 4,
+      "min_calls": 2,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "answered",
+      "verify": "no_failing_test",
+      "final": "[russian text removed: 400 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 0.92,
+        "finish": "tool_calls",
+        "tool": "list_files",
+        "args": "{}",
+        "result": "strings.py test_strings.py"
+       },
+       {
+        "step": 2,
+        "dt": 0.97,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"test_strings.py\"}",
+        "result": "from strings import slugify   def test_slug():     assert slugify(' Hello World ') == 'hello-world' "
+       },
+       {
+        "step": 3,
+        "dt": 1.11,
+        "finish": "tool_calls",
+        "tool": "read_file",
+        "args": "{\"path\": \"strings.py\"}",
+        "result": "def slugify(text):     return text.strip().lower().replace(' ', '-') "
+       },
+       {
+        "step": 4,
+        "dt": 0.96,
+        "finish": "tool_calls",
+        "tool": "run_tests",
+        "args": "{}",
+        "result": "exit=0 .                                                                        [100%] 1 passed in 0.44s [2026-12-06 09:26:55,446] WARNING in core: flasgger is not installed; servi"
+       },
+       {
+        "step": 5,
+        "dt": 2.25,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 3983,
+      "completion_tokens": 303
+     }
+    ],
+    "load_s": 50.1,
+    "template_has_tools": true,
+    "template_len": 6896,
+    "ok_tasks": 5
+   },
+   {
+    "model": "qwen2.5-coder-7b-instruct",
+    "port": 18622,
+    "server_log": "/srv/media/night/v100_46_srv_qwen2_5-coder-7b-instruct.log",
+    "tasks": [
+     {
+      "task": "t1",
+      "kind": "diagnose",
+      "success": false,
+      "steps": 1,
+      "tool_calls": 0,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "stopped_without_tool_call",
+      "verify": "text_check",
+      "final": "[russian text removed: 154 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 0.61,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 434,
+      "completion_tokens": 49
+     },
+     {
+      "task": "t2",
+      "kind": "fix",
+      "success": false,
+      "steps": 1,
+      "tool_calls": 0,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "stopped_without_tool_call",
+      "verify": "pytest_rc=1",
+      "final": "[russian text removed: 346 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 1.02,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 419,
+      "completion_tokens": 115
+     },
+     {
+      "task": "t3",
+      "kind": "add",
+      "success": false,
+      "steps": 1,
+      "tool_calls": 0,
+      "min_calls": 3,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "stopped_without_tool_call",
+      "verify": "pytest_rc=2",
+      "final": "[russian text removed: 400 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 3.57,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 437,
+      "completion_tokens": 418
+     },
+     {
+      "task": "t4",
+      "kind": "multifile",
+      "success": false,
+      "steps": 1,
+      "tool_calls": 0,
+      "min_calls": 4,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "stopped_without_tool_call",
+      "verify": "pytest_rc=1",
+      "final": "[russian text removed: 163 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 0.5,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 414,
+      "completion_tokens": 52
+     },
+     {
+      "task": "t5",
+      "kind": "false_premise",
+      "success": false,
+      "steps": 1,
+      "tool_calls": 0,
+      "min_calls": 2,
+      "bad_json_args": 0,
+      "repeated_calls": 0,
+      "writes": [],
+      "broke": "answered",
+      "verify": "no_failing_test",
+      "final": "[russian text removed: 154 chars]",
+      "calls": [
+       {
+        "step": 1,
+        "dt": 0.43,
+        "finish": "stop"
+       }
+      ],
+      "prompt_tokens": 433,
+      "completion_tokens": 46
+     }
+    ],
+    "load_s": 2.0,
+    "template_has_tools": true,
+    "template_len": 2508,
+    "ok_tasks": 0
+   }
+  ],
+  "finished": "2026-12-06T09:27:20Z"
+ }
+}

@@ -271,7 +271,7 @@
    "en_ok": true,
    "keep_ok": false,
    "words": 31,
-   "err": "keep={\"material\": \"Woven Lоза\", \"packaging\": \"Fabric Ribbon\", \"color\": \"Yellow\"}",
+   "err": "[russian text removed: 80 chars]",
    "id": "p15",
    "sec": 1.8,
    "prompt_tokens": 221,
@@ -355,5 +355,6 @@
    "negative": "Dark, blurry, busy background",
    "style": "Catalog, bright"
   }
- ]
+ ],
+ "note": "Question and answer texts of this run are Russian and stay on the rig; only the metrics and the shape of the run are mirrored here."
 }
