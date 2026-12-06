@@ -1,0 +1,79 @@
+{
+ "card": "V100-212",
+ "note": "Answer texts are Russian and stay on the rig; this file keeps the metrics only.",
+ "gpu": "Tesla V100-SXM2-16GB",
+ "engine": "llama.cpp build129 llama-server",
+ "model": "qwen2.5-14b-instruct.gguf (8.99 GiB)",
+ "temperature": 0.9,
+ "top_p": 0.95,
+ "seed": 42,
+ "n_predict": 700,
+ "dry_flags": {
+  "dry_multiplier": 0.8,
+  "dry_base": 1.75,
+  "dry_allowed_length": 2,
+  "dry_penalty_last_n": 1024
+ },
+ "runs": [
+  {
+   "mode": "baseline",
+   "task": "list_roses",
+   "words": 217,
+   "tokens": 700,
+   "seconds": 10.5,
+   "tok_s": 67.04,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  },
+  {
+   "mode": "baseline",
+   "task": "log_lines",
+   "words": 234,
+   "tokens": 700,
+   "seconds": 10.6,
+   "tok_s": 67.05,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  },
+  {
+   "mode": "baseline",
+   "task": "parallel_items",
+   "words": 298,
+   "tokens": 700,
+   "seconds": 10.5,
+   "tok_s": 67.16,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  },
+  {
+   "mode": "dry",
+   "task": "list_roses",
+   "words": 291,
+   "tokens": 700,
+   "seconds": 10.8,
+   "tok_s": 65.0,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  },
+  {
+   "mode": "dry",
+   "task": "log_lines",
+   "words": 139,
+   "tokens": 700,
+   "seconds": 11.1,
+   "tok_s": 64.07,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  },
+  {
+   "mode": "dry",
+   "task": "parallel_items",
+   "words": 316,
+   "tokens": 700,
+   "seconds": 11.2,
+   "tok_s": 63.2,
+   "repeat12": 0.0,
+   "worst_4gram_repeat": 1
+  }
+ ]
+}
