@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Прогон проверочного набора: recall@5, MRR, верность ответов, честные отказы, задержки."""
+"""Run test set: recall@5, MRR, answer correctness, honest refusals, delays."""
 import json
 import os
 import re
@@ -10,24 +10,24 @@ from ask import ask
 from retrieve import Index
 
 BASE = "/srv/media/projects/shop-assistant"
-REFUSAL = ("этого нет", "нет в описании", "не указано", "не указана", "нет данных", "не нашёл",
-           "не нашел", "уточните", "напишите в службу", "обратитесь в службу", "нет информации",
-           "не содержится", "в описании магазина этого нет")
+REFUSAL = ("this is not the case", "not mentioned", "not specified", "not specified", "no data", "not found",
+           "not found", "clarify", "contact support", "contact support", "no information",
+           "not contained", "not mentioned in the store description")
 
 JUDGE = (
-    "Ты проверяющий. Тебе дают вопрос, эталонный факт и ответ консультанта. "
-    "Формулировки могут отличаться, оценивай смысл, а не совпадение слов. "
-    "Ставь 2, если все факты в ответе есть в эталоне и ничего не выдумано; "
-    "1, если ответ верен, но неполон или добавляет верные детали из того же магазина; "
-    "0 только если ответ противоречит эталону, выдумывает числа или отказывается отвечать, "
-    "хотя ответ в эталоне есть. Ответь строго: ОЦЕНКА: <0|1|2>"
+    "You are the evaluator. You are given a question, the reference fact, and the consultant's answer. "
+    "Formulations may vary, assess the meaning, not word-for-word matches. "
+    "Score 2 if all facts in the answer are in the reference and nothing is fabricated; "
+    "1 if the answer is correct but incomplete or adds correct details from the same store; "
+    "0 only if the answer contradicts the reference, fabricates numbers, or refuses to answer, "
+    "though an answer is provided in the reference. Respond strictly: RATING: <0|1|2>"
 )
 
 
 def judge(q, ref, answer):
     import urllib.request
     from ask import LLM, MODEL
-    prompt = f"Вопрос: {q}\n\nЭталонный факт:\n{ref[:900]}\n\nОтвет консультанта:\n{answer}\n\n{JUDGE}"
+    prompt = f"Question: {q}\n\nReference fact:\n{ref[:900]}\n\nConsultant's answer:\n{answer}\n\n{JUDGE}"
     payload = {"model": MODEL, "messages": [{"role": "user", "content": prompt}],
                "temperature": 0, "max_tokens": 40,
                "chat_template_kwargs": {"enable_thinking": False}}
@@ -84,25 +84,25 @@ def main():
         else:
             refusals.append(1 if any(r in a for r in REFUSAL) else 0)
             if not refusals[-1]:
-                fails.append((it["q"], res["answer"], "не отказал", ids[:2]))
+                fails.append((it["q"], res["answer"], "did not refuse", ids[:2]))
         if n % 20 == 0:
-            print(f"  прошло {n}/{len(items)}", flush=True)
+            print(f"  passed {n}/{len(items)}", flush=True)
 
     def pct(x):
         return round(100.0 * sum(x) / len(x), 1) if x else 0.0
 
     lats.sort()
     out = {
-        "вопросов": len(items),
-        "recall@5_чанк": pct(rec5),
-        "recall@5_страница": pct(rec5p),
+        "questions": len(items),
+        "recall@5_chunk": pct(rec5),
+        "recall@5_page": pct(rec5p),
         "MRR": round(sum(rr) / len(rr), 3) if rr else 0,
-        "ответ_верен_2": pct([1 if s == 2 else 0 for s in scores]),
-        "ответ_неполон_1": pct([1 if s == 1 else 0 for s in scores]),
-        "ответ_неверен_0": pct([1 if s <= 0 else 0 for s in scores]),
-        "честных_отказов": pct(refusals),
-        "задержка_p50_с": round(statistics.median(lats), 2) if lats else 0,
-        "задержка_p95_с": round(lats[int(len(lats) * 0.95) - 1], 2) if lats else 0,
+        "answer_correct_2": pct([1 if s == 2 else 0 for s in scores]),
+        "answer_incomplete_1": pct([1 if s == 1 else 0 for s in scores]),
+        "answer_incorrect_0": pct([1 if s <= 0 else 0 for s in scores]),
+        "honest_refusals": pct(refusals),
+        "delay_p50_s": round(statistics.median(lats), 2) if lats else 0,
+        "delay_p95_s": round(lats[int(len(lats) * 0.95) - 1], 2) if lats else 0,
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
     with open(os.path.join(BASE, "eval_result.json"), "w", encoding="utf-8") as fh:

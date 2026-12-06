@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Контроль: без LoRA, с LoRA без триггера, с LoRA и триггером. LoRA грузится один раз."""
+"""Control: without LoRA, with LoRA without trigger, with LoRA and trigger. LoRA is loaded once."""
 import json
 import os
 import time
@@ -43,11 +43,11 @@ def main():
                    guidance_scale=5.0, height=768, width=768, generator=g).images[0]
         p = os.path.join(OUT, f"{name}.png")
         img.save(p)
-        res[name] = {"секунд": round(time.time() - t0, 1), "файл": p}
-        print(f"{name:22} {res[name]['секунд']:5} с", flush=True)
+        res[name] = {"seconds": round(time.time() - t0, 1), "file": p}
+        print(f"{name:22} {res[name]['seconds']:5} s", flush=True)
 
     def gray(n):
-        return cv2.cvtColor(cv2.imread(res[n]["файл"]), cv2.COLOR_BGR2GRAY)
+        return cv2.cvtColor(cv2.imread(res[n]["file"]), cv2.COLOR_BGR2GRAY)
 
     base = gray("1_bez_lora")
     for n in ("2_lora_bez_trigera", "3_lora_s_trigerom"):

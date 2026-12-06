@@ -1,4 +1,4 @@
-"""Есть ли на карте занижение: fp16 с fp16-накоплением против fp32-накопления."""
+"""Is there underfitting on the map: fp16 with fp16 accumulation against fp32 accumulation."""
 import time
 
 import torch
@@ -21,9 +21,9 @@ def bench(dtype, reduced, n=8192, iters=8):
     return round(2 * n ** 3 * iters / secs / 1e12, 1)
 
 
-print("GPU:", torch.cuda.get_device_name(0), "драйвер:", __import__("subprocess").run(
+print("GPU:", torch.cuda.get_device_name(0), "driver:", __import__("subprocess").run(
     ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
     capture_output=True, text=True).stdout.strip())
-print("fp16, накопление fp16:", bench(torch.float16, True), "TFLOPS")
-print("fp16, накопление fp32:", bench(torch.float16, False), "TFLOPS")
-print("bf16 (всегда fp32):", bench(torch.bfloat16, False), "TFLOPS")
+print("fp16, accumulation fp16:", bench(torch.float16, True), "TFLOPS")
+print("fp16, accumulation fp32:", bench(torch.float16, False), "TFLOPS")
+print("bf16 (always fp32):", bench(torch.bfloat16, False), "TFLOPS")

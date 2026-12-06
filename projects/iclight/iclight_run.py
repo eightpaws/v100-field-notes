@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""V100-05: IC-Light - пересвет товарного фото под сцену.
+"""V100-05: IC-Light - overexposure of product photo under the scene.
 
-Метрики: время, VRAM, ΔE (CIE76) по трём точкам товара между оригиналом и результатом.
+Metrics: time, VRAM, ΔE (CIE76) at three points of the product between original and result.
 """
 import faulthandler
 import json
@@ -34,11 +34,11 @@ W, H = 512, 512
 STEPS = 30
 
 SCENES = {
-    "теплый_интерьер": ("warm interior lighting, soft window light from the left, cozy living room",
+    "warm_interior": ("warm interior lighting, soft window light from the left, cozy living room",
                         "bright studio light, gray background, harsh shadows"),
-    "холодная_студия": ("cool studio lighting from the right, product photography, neutral gray background",
+    "cold_studio": ("cool studio lighting from the right, product photography, neutral gray background",
                         "warm light, yellow cast, window, interior"),
-    "солнечное_утро": ("morning sunlight from the left, soft shadows on a white table, airy bright scene",
+    "sunny_morning": ("morning sunlight from the left, soft shadows on a white table, airy bright scene",
                        "dark, night, artificial light, harsh contrast"),
 }
 A_PROMPT = "best quality, detailed product photo"
@@ -146,7 +146,7 @@ def relight(img, tok, te, vae, t2i, prompt, neg, seed=3):
 def delta_e(a, b, pts):
     lab_a = cv2.cvtColor(a, cv2.COLOR_BGR2LAB).astype(np.float32)
     lab_b = cv2.cvtColor(b, cv2.COLOR_BGR2LAB).astype(np.float32)
-    # cv2 LAB: L 0-255, a/b 0-255 со сдвигом 128; переводим к стандартным единицам
+    # cv2 LAB: L 0-255, a/b 0-255 with shift 128; convert to standard units
     out = []
     for (x, y) in pts:
         pa, pb = lab_a[y, x], lab_b[y, x]
@@ -158,9 +158,9 @@ def delta_e(a, b, pts):
 
 def main():
     files = sorted([f for f in os.listdir(SRC) if f.endswith(".jpg")])[:10]
-    print("фото:", len(files), flush=True)
+    print("photo:", len(files), flush=True)
     tok, te, vae, t2i, _ = build()
-    print("модели подняты", flush=True)
+    print("models loaded", flush=True)
 
     rows = []
     for fn in files:
@@ -175,17 +175,17 @@ def main():
             de = delta_e(center_crop(img, W, H), out, [(x * W // w, y * H // h) for x, y in pts])
             path = os.path.join(OUT, f"{fn[:16]}_{name}.jpg")
             cv2.imwrite(path, cv2.cvtColor(out, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 93])
-            rows.append({"file": fn[:16], "сцена": name, "секунд": secs,
-                         "dE_центр": de[0], "dE_слева": de[1], "dE_справа": de[2],
-                         "dE_среднее": round(sum(de) / 3, 1)})
-            print(f"{fn[:16]:18} {name:16} ΔE {rows[-1]['dE_среднее']:5} | {secs} с", flush=True)
+            rows.append({"file": fn[:16], "scene": name, "seconds": secs,
+                         "dE_center": de[0], "dE_left": de[1], "dE_right": de[2],
+                         "dE_average": round(sum(de) / 3, 1)})
+            print(f"{fn[:16]:18} {name:16} ΔE {rows[-1]['dE_average']:5} | {secs} s", flush=True)
 
     if rows:
-        summary = {"пар": len(rows),
-                   "dE_среднее": round(sum(r["dE_среднее"] for r in rows) / len(rows), 1),
-                   "dE_максимум": max(r["dE_среднее"] for r in rows),
-                   "секунд_на_фото": round(sum(r["секунд"] for r in rows) / len(rows), 1),
-                   "VRAM_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20)}
+        summary = {"pairs": len(rows),
+                   "dE_average": round(sum(r["dE_average"] for r in rows) / len(rows), 1),
+                   "dE_max": max(r["dE_average"] for r in rows),
+                   "seconds_per_photo": round(sum(r["seconds"] for r in rows) / len(rows), 1),
+                   "VRAM_peak_MiB": round(torch.cuda.max_memory_allocated() / 2 ** 20)}
         print(json.dumps(summary, ensure_ascii=False, indent=1))
         json.dump({"summary": summary, "rows": rows},
                   open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"),

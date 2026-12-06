@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Поиск по корпусу магазина: BM25 (+dense, если есть векторы). Без внешних зависимостей."""
+"""Store corpus search: BM25 (+dense, if vectors are available). Without external dependencies."""
 import json
 import math
 import os
@@ -15,8 +15,8 @@ EMB_MODEL = "bge-m3"
 
 
 def tok(text):
-    text = text.lower().replace("ё", "е")
-    words = re.findall(r"[a-zа-я0-9]+", text)
+    text = text.lower().replace("", "")
+    words = re.findall(r"[a-z-0-9]+", text)
     out = []
     for w in words:
         out.append(w)
@@ -108,7 +108,7 @@ def get_index():
 if __name__ == "__main__":
     import sys
     idx = Index()
-    print("документов:", idx.N, "| dense:", "да" if idx.vecs is not None else "нет")
-    q = " ".join(sys.argv[1:]) or "доставка почтой сроки"
+    print("documents:", idx.N, "| dense:", "yes" if idx.vecs is not None else "no")
+    q = " ".join(sys.argv[1:]) or "delivery by post terms"
     for d, s in idx.search(q, 5):
         print(f"{s:.4f} [{d['kind']}] {d['title'][:60]}")

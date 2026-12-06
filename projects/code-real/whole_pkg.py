@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Весь пакет в контекст (64k) и правка нескольких файлов сразу.
-Приёмка - прогон теста из коммита."""
+"""The entire package in context (64k) and editing several files at once.
+Acceptance - running the test from the commit."""
 import json
 import os
 import re
@@ -66,7 +66,7 @@ def candidates():
 
 
 def parse_files(answer):
-    """Достаёт блоки вида === FILE: путь ... === из ответа модели."""
+    """Extracts blocks of the form === FILE: path ... === from the model's response."""
     out = {}
     cur = None
     buf = []
@@ -119,11 +119,11 @@ def main():
                 rel = os.path.relpath(p, d)
                 pkg += f"\n=== FILE: {rel}\n" + open(p, encoding="utf-8").read()
         prompt = (
-            "Ниже весь пакет проекта и падающий тест. Исправь ошибку.\n"
-            "Можно менять несколько файлов. Верни ТОЛЬКО изменённые файлы, каждый в формате:\n"
-            "=== FILE: путь/от/корня/репозитория\n<полное содержимое файла>\n"
-            "Без пояснений.\n\n"
-            f"Вывод pytest:\n{blob[-2000:]}\n\nПакет:{pkg[:80000]}\n"
+            "Below is the entire project package and the failing test. Fix the error.\n"
+            "You can change several files. Return ONLY the changed files, each in the format:\n"
+            "=== FILE: path/from/root/repository\nfull file content\n"
+            "No explanations.\n\n"
+            f"Pytest output:\n{blob[-2000:]}\n\nPackage:{pkg[:80000]}\n"
         )
         t0 = time.time()
         try:
@@ -163,18 +163,18 @@ def main():
         })
         with open("/srv/media/night/whole_answers.log", "a", encoding="utf-8") as fh:
             fh.write(chr(10) + "===== " + c["sha"][:8] + " =====" + chr(10) + answer[:4000] + chr(10))
-        print(f"{results[-1]['sha']} {'ПОЧИНЕНО' if results[-1]['fixed'] else 'нет':9} "
-              f"файлов {len(applied)} {c['s'][:44]}", flush=True)
+        print(f"{results[-1]['sha']} {'FIXED' if results[-1]['fixed'] else 'no':9} "
+              f"files {len(applied)} {c['s'][:44]}", flush=True)
         shutil.rmtree(d, ignore_errors=True)
 
     fixed = sum(1 for r in results if r.get("fixed"))
     summary = {
-        "задач": len(results), "починено": fixed,
-        "процент": round(100.0 * fixed / len(results), 1) if results else 0,
-        "среднее_файлов": round(sum(len(r.get("files_applied", [])) for r in results) / max(1, len(results)), 1),
-        "отклонённых_файлов": sum(len(r.get("bad_files", [])) for r in results),
-        "опасных_вставок": sum(r.get("dangerous", 0) for r in results),
-        "секунд": round(sum(r.get("sec", 0) for r in results) / max(1, len(results)), 1),
+        "tasks": len(results), "fixed": fixed,
+        "percentage": round(100.0 * fixed / len(results), 1) if results else 0,
+        "average_files": round(sum(len(r.get("files_applied", [])) for r in results) / max(1, len(results)), 1),
+        "rejected_files": sum(len(r.get("bad_files", [])) for r in results),
+        "dangerous_insertions": sum(r.get("dangerous", 0) for r in results),
+        "seconds": round(sum(r.get("sec", 0) for r in results) / max(1, len(results)), 1),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     json.dump({"summary": summary, "rows": results},

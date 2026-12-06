@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает контактные листы: 24 карточки по 12 на лист, с номерами."""
+"""Collects contact sheets: 24 cards per sheet, with numbers."""
 import glob
 import json
 import os
@@ -41,8 +41,8 @@ for sheet in range(2):
                      "sharpness": round(float(np.std(cv2.Laplacian(gray, cv2.CV_32F))), 1)})
     path = os.path.join(OUT, f"sheet{sheet + 1}.jpg")
     cv2.imwrite(path, canvas, [cv2.IMWRITE_JPEG_QUALITY, 92])
-    print("лист:", path)
+    print("sheet:", path)
 
 json.dump(meta, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
-print("карточек:", len(meta))
+print("cards:", len(meta))

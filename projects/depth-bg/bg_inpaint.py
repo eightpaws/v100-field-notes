@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Смена фона с сохранением товара: локальная SDXL-inpainting.
-Метрики: SSIM внутри маски товара (сохранность) и доля изменившихся пикселей фона."""
+"""Background swap that keeps the product: local SDXL inpainting.
+Metrics: SSIM inside the product mask (how well the product is kept) and the share of changed background pixels."""
 import glob
 import json
 import os
@@ -9,7 +9,7 @@ import time
 import cv2
 import numpy as np
 import torch
-torch.backends.cudnn.enabled = False   # cuDNN 9 на sm_70 не находит движок для fp16-свёрток
+torch.backends.cudnn.enabled = False   # cuDNN 9 finds no engine for fp16 convolutions on sm_70
 from diffusers import StableDiffusionXLInpaintPipeline
 from PIL import Image
 
@@ -32,7 +32,7 @@ def ssim(a, b, mask=None):
 
 
 def background_mask(bgr, tol=14):
-    """Фон = области, связанные с краями и близкие по цвету к углам."""
+    """Background = regions connected to the edges and close in colour to the corners."""
     h, w = bgr.shape[:2]
     corners = np.array([bgr[0, 0], bgr[0, w - 1], bgr[h - 1, 0], bgr[h - 1, w - 1]], dtype=np.int16)
     bg_color = np.median(corners, axis=0)
@@ -50,7 +50,7 @@ def background_mask(bgr, tol=14):
 
 def main():
     files = sorted(glob.glob(os.path.join(SRC, "*.jpg")))[:3]
-    print("картинок:", len(files), flush=True)
+    print("images:", len(files), flush=True)
     pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
         MODEL, torch_dtype=torch.float16, variant="fp16", local_files_only=True)
     pipe.enable_model_cpu_offload()
@@ -58,7 +58,7 @@ def main():
     pipe.enable_vae_slicing()
     pipe.enable_attention_slicing()
     pipe.enable_vae_tiling()
-    print("модель загружена", flush=True)
+    print("model loaded", flush=True)
 
     prompt = ("clean studio background, soft neutral surface, subtle shadow under the plant, "
               "high quality product photography")
@@ -91,16 +91,16 @@ def main():
         out.save(os.path.join(OUT, f"{name}_newbg.jpg"), quality=92)
         rows.append({"file": name, "ssim_product": round(inside, 3),
                      "bg_changed_pct": round(changed, 1), "gen_s": round(t_gen, 1)})
-        print(f"{name:10} SSIM товара {inside:.3f} | фон изменён {changed:5.1f}% | {t_gen:.1f} с", flush=True)
+        print(f"{name:10} product SSIM {inside:.3f} | background changed {changed:5.1f}% | {t_gen:.1f} s", flush=True)
         torch.cuda.empty_cache()
 
     if rows:
         summary = {
-            "картинок": len(rows),
-            "SSIM_товара": round(sum(r["ssim_product"] for r in rows) / len(rows), 3),
-            "фон_изменён_процент": round(sum(r["bg_changed_pct"] for r in rows) / len(rows), 1),
-            "секунд": round(sum(r["gen_s"] for r in rows) / len(rows), 1),
-            "VRAM_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20),
+            "images": len(rows),
+            "ssim_product": round(sum(r["ssim_product"] for r in rows) / len(rows), 3),
+            "background_changed_pct": round(sum(r["bg_changed_pct"] for r in rows) / len(rows), 1),
+            "seconds": round(sum(r["gen_s"] for r in rows) / len(rows), 1),
+            "vram_peak_mib": round(torch.cuda.max_memory_allocated() / 2 ** 20),
         }
         print(json.dumps(summary, ensure_ascii=False, indent=1))
         json.dump({"summary": summary, "rows": rows},

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тот же VLM, но по одной карточке в полном разрешении."""
+"""The same VLM, but for one card in full resolution."""
 import json
 import os
 import re
@@ -14,10 +14,10 @@ OUT = "/srv/media/projects/qa-vlm"
 SRC = "/srv/media/generated/images/v100_2411_1208"
 os.environ["HF_HOME"] = "/srv/media/ai-cache/hf"
 
-PROMPT = ("Оцени эту карточку товара для интернет-магазина. Ответь строго двумя частями: "
-          "сначала слово ДА или НЕТ, затем через точку с запятой причину, если НЕТ "
-          "(обрезан товар, мелко, мыло, лишние предметы, артефакты), иначе слово ок. "
-          "Критерий: товар виден целиком, крупно, без посторонних предметов, без артефактов.")
+PROMPT = ("Evaluate this product card for an online store. Respond strictly in two parts: "
+          "first the word YES or NO, then a semicolon followed by the reason if NO "
+          "(cropped product, small, soap, extra items, artifacts), otherwise the word ok. "
+          "Criterion: the product is visible in full, large, without extra items, without artifacts.")
 
 
 def main():
@@ -39,13 +39,13 @@ def main():
             out = model.generate(**inputs, max_new_tokens=60, do_sample=False)
         secs = round(time.time() - t0, 1)
         ans = proc.batch_decode(out[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0].strip()
-        m = re.match(r"\W*(ДА|НЕТ)\b\W*(.*)", ans.upper())
-        verdict = bool(m and m.group(1) == "ДА")
+        m = re.match(r"\W*(YES|NO)\b\W*(.*)", ans.upper())
+        verdict = bool(m and m.group(1) == "YES")
         reason = (m.group(2) if m else ans)[:60]
         rows.append({"n": item["n"], "file": item["file"], "px": item["px"],
                      "sharpness": item['sharpness'], "answer": verdict,
                      "reason": reason, "seconds": secs})
-        print(f"{item['n']:2} {'ДА ' if verdict else 'НЕТ'} {reason:45} {secs} с", flush=True)
+        print(f"{item['n']:2} {'YES ' if verdict else 'NO'} {reason:45} {secs} s", flush=True)
 
     summary = {"cards": len(rows),
                "seconds_total": round(time.time() - t_all, 1),

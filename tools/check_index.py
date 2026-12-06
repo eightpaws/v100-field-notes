@@ -80,10 +80,10 @@ for f in runs:
 if bad:
     errors.append("unparsable raw files: " + "; ".join(bad))
 
-# Тот же запрет, что в CI: репозиторий англоязычный. Проверяем локально, чтобы
-# провал не всплывал через шесть секунд после пуша и письмом на почту.
-# Сканируем ВСЕ .md и .json, как это делает CI, а не только results и projects:
-# сырые логи из raw/runs тоже публикуются и тоже валили сборку.
+# The same restriction as in CI: the repository is English-language. Check locally so
+# the failure doesn't pop up six seconds after a push and email notification.
+# Scan ALL .md and .json files, as CI does, not just results and projects:
+# raw logs from raw/runs are also published and also build validation.
 cyrillic = []
 published = [p for p in ROOT.rglob("*") if p.is_file()
              and p.suffix in (".md", ".json") and ".git" not in p.parts]
@@ -94,7 +94,7 @@ for p in sorted(published):
 if cyrillic:
     errors.append("Cyrillic in published files: " + ", ".join(cyrillic[:10]))
 
-# Ссылка на несуществующий файл замеров читается как обещание данных, которых нет.
+# A link to a non-existent measurement file is read as a promise of data that doesn't exist.
 runs_dir = ROOT / "raw" / "runs"
 have_runs = {p.name for p in runs_dir.iterdir() if p.is_file()}
 dangling = []

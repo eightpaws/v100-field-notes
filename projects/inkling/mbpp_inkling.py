@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V100-144: Inkling 2 Mini - pass@1 на полных 40 задачах MBPP для каждого reasoning_effort."""
+"""V100-144: Inkling 2 Mini - pass@1 on full 40 MBPP tasks for each reasoning_effort."""
 import json
 import os
 import re
@@ -75,10 +75,10 @@ def run_level(level, tasks):
                            stdout=log, stderr=log)
     try:
         if not wait_health():
-            print(f"{level}: сервер не поднялся")
+            print(f"{level}: server did not start")
             return None
         base = vram()
-        print(f"== {level}: сервер ok, VRAM {base} МиБ", flush=True)
+        print(f"== {level}: server ok, VRAM {base} MiB", flush=True)
         rows, passed, toks, secs_all = [], 0, 0, 0.0
         for i, t in enumerate(tasks, 1):
             m = re.search(r"assert\s+(\w+)\(", " ".join(t["test_list"]))
@@ -101,14 +101,14 @@ def run_level(level, tasks):
             toks += tok
             secs_all += secs
             rows.append({"i": i, "ok": ok, "sec": round(secs, 1), "tok": tok})
-            print(f"{level} {i:2} {'OK ' if ok else 'нет'} {secs:5.1f} с {tok:5} ток", flush=True)
+            print(f"{level} {i:2} {'OK ' if ok else 'no'} {secs:5.1f} s {tok:5} tok", flush=True)
         res = {"level": level, "pass@1": round(passed / len(tasks), 3), "passed": passed,
                "tasks": len(tasks), "tok_s": round(toks / secs_all, 1) if secs_all else 0,
                "vram_mib": base, "rows": rows}
         json.dump(res, open(f"/srv/media/night/v144_{level}_40.json", "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
         print(f"== {level}: pass@1 {res['pass@1']} ({passed}/{len(tasks)}), {res['tok_s']} tok/s, "
-              f"VRAM {base} МиБ", flush=True)
+              f"VRAM {base} MiB", flush=True)
         return res
     finally:
         srv.terminate()
@@ -121,7 +121,7 @@ def run_level(level, tasks):
 
 def main():
     tasks = load_tasks()
-    print("задач:", len(tasks), flush=True)
+    print("tasks:", len(tasks), flush=True)
     out = []
     for lvl in LEVELS:
         r = run_level(lvl, tasks)
@@ -130,7 +130,7 @@ def main():
     json.dump([{k: v for k, v in r.items() if k != "rows"} for r in out],
               open("/srv/media/night/v144_summary_40.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print("готово")
+    print("done")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Видео 720p на V100: генерируем и проверяем КАДРЫ, а не только код возврата."""
+"""Video 720p on V100: generating and checking FRAMES, not just return code."""
 import json
 import os
 import time
@@ -36,12 +36,12 @@ def frame_stats(path):
     diffs = [float(np.abs(frames[i].astype(np.int16) - frames[i - 1].astype(np.int16)).mean())
              for i in range(1, len(frames))]
     return {
-        "кадров": len(frames),
-        "размер": f"{frames[0].shape[1]}x{frames[0].shape[0]}",
-        "резкость_медиана": round(float(np.median(sharp)), 1),
-        "резкость_мин": round(min(sharp), 1),
-        "движение_медиана": round(float(np.median(diffs)), 2) if diffs else 0,
-        "замерших_кадров": sum(1 for d in diffs if d < 0.5),
+        "frames": len(frames),
+        "size": f"{frames[0].shape[1]}x{frames[0].shape[0]}",
+        "sharpness_median": round(float(np.median(sharp)), 1),
+        "sharpness_min": round(min(sharp), 1),
+        "motion_median": round(float(np.median(diffs)), 2) if diffs else 0,
+        "frozen_frames": sum(1 for d in diffs if d < 0.5),
     }
 
 
@@ -54,7 +54,7 @@ def main():
             getattr(pipe, m)()
     pipe.set_progress_bar_config(disable=True)
     load_s = time.time() - t0
-    print(f"модель загружена за {load_s:.0f} с", flush=True)
+    print(f"model loaded in {load_s:.0f} s", flush=True)
 
     t0 = time.time()
     frames = pipe(prompt=PROMPT, height=H, width=W, num_frames=FRAMES, num_inference_steps=STEPS,
@@ -65,14 +65,14 @@ def main():
 
     stats = frame_stats(path)
     summary = {
-        "промпт": PROMPT[:60],
-        "разрешение": f"{W}x{H}",
-        "кадров_запрошено": FRAMES,
-        "шагов": STEPS,
-        "секунд_загрузки": round(load_s),
-        "секунд_генерации": round(gen_s),
-        "секунд_на_кадр": round(gen_s / FRAMES, 1),
-        "VRAM_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20),
+        "prompt": PROMPT[:60],
+        "resolution": f"{W}x{H}",
+        "frames_requested": FRAMES,
+        "steps": STEPS,
+        "seconds_to_load": round(load_s),
+        "seconds_to_generate": round(gen_s),
+        "seconds_per_frame": round(gen_s / FRAMES, 1),
+        "VRAM_peak_MiB": round(torch.cuda.max_memory_allocated() / 2 ** 20),
         **(stats or {}),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))

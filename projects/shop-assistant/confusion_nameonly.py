@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Устойчивость к похожим товарам: находит ли ассистент именно тот сорт, который спросили."""
+"""Robustness to similar items: does the assistant find exactly the type asked for."""
 import json
 import os
 import random
@@ -11,9 +11,9 @@ products = [d for d in docs if d["kind"] == "product"]
 
 
 def group_key(name):
-    """Первый смысловой блок имени: род/сорт до запятой и уточнений."""
+    """First meaningful block of name: variety/type up to comma and details."""
     base = name.split(",")[0].strip().lower()
-    base = re.sub(r"\s+(стартер|взрослое|детка|укорененный|укоренённый)\b.*$", "", base)
+    base = re.sub(r"\s+(starter|adult|kid|rooted|rooted)\b.*$", "", base)
     return base
 
 
@@ -22,7 +22,7 @@ for p in products:
     groups.setdefault(group_key(p["title"]), []).append(p)
 
 multi = {k: v for k, v in groups.items() if len(v) >= 3}
-print("групп похожих товаров:", len(multi), "| крупнейшая:", max(len(v) for v in multi.values()))
+print("groups of similar products:", len(multi), "| largest:", max(len(v) for v in multi.values()))
 
 import importlib
 retrieve = importlib.import_module("retrieve")
@@ -33,7 +33,7 @@ cases = []
 for key, items in multi.items():
     pick = rnd.choice(items)
     parts = [x.strip() for x in pick["title"].split(",") if x.strip()]
-    cases.append({"q": f"{parts[0]} есть в наличии?", "gold": pick["id"], "group": key,
+    cases.append({"q": f"{parts[0]} is available?", "gold": pick["id"], "group": key,
                   "n_in_group": len(items)})
 rnd.shuffle(cases)
 cases = cases[:40]
@@ -53,13 +53,13 @@ for c in cases:
                          "got": titles})
 
 res = {
-    "вопросов": len(cases),
-    "top1_процент": round(100.0 * top1 / len(cases), 1),
-    "top5_процент": round(100.0 * top5 / len(cases), 1),
-    "промахов": len(confused),
+    "questions": len(cases),
+    "top1_percent": round(100.0 * top1 / len(cases), 1),
+    "top5_percent": round(100.0 * top5 / len(cases), 1),
+    "misses": len(confused),
 }
 print(json.dumps(res, ensure_ascii=False, indent=1))
 for c in confused[:6]:
-    print("  промах:", c["q"][:50], "| ждали:", c["gold_title"][:34], "| выдали:", c["got"][:1])
+    print("  miss:", c["q"][:50], "| expected:", c["gold_title"][:34], "| delivered:", c["got"][:1])
 json.dump({"summary": res, "misses": confused},
           open(os.path.join(BASE, "confusion_nameonly_result.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Маска только на фоне: товар остаётся байт-в-байт, перерисовывается лишь окружение."""
+"""Mask only on the background: the product remains byte-for-byte, only the environment is redrawn."""
 import json
 import os
 import time
@@ -14,11 +14,11 @@ from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
 INPAINT = "/srv/media/apps/invokeai5/data/models/sdxl/main/stable-diffusion-xl-1.0-inpainting-0.1"
 DEPTH_MODEL = "depth-anything/Depth-Anything-V2-Small-hf"
-SRC = ["/srv/media/generated/images/v100_2411_1208/00_монстера_в_белом_керамич.jpg",
-       "/srv/media/generated/images/v100_2411_1208/01_фикус_в_плетёной_корзине.jpg",
-       "/srv/media/generated/images/v100_2411_1208/02_суккулент_в_бетонном_каш.jpg",
-       "/srv/media/generated/images/v100_2411_1208/03_букет_сухоцветов_в_крафт.jpg",
-       "/srv/media/generated/images/v100_2411_1208/04_орхидея_фаленопсис_в_сте.jpg"]
+SRC = ["/srv/media/generated/images/v100_2411_1208/00_monstera_in_white_ceramic.jpg",
+       "/srv/media/generated/images/v100_2411_1208/01_ficus_in_woven_basket.jpg",
+       "/srv/media/generated/images/v100_2411_1208/02_succulent_in_concrete_pot.jpg",
+       "/srv/media/generated/images/v100_2411_1208/03_dried_flowers_in_kraft.jpg",
+       "/srv/media/generated/images/v100_2411_1208/04_phalaenopsis_orchid_in_steel.jpg"]
 OUT = "/srv/media/projects/depth-bg/mask"
 PROMPT = "clean white studio background, seamless paper backdrop, soft even light, product photography"
 NEG = "plants, pot, floor, objects, text, watermark, shadow"
@@ -63,7 +63,7 @@ def main():
         secs = time.time() - t0
         out = cv2.cvtColor(np.array(res), cv2.COLOR_RGB2BGR)
 
-        # возвращаем товар байт-в-байт из оригинала
+        # return the product byte-for-byte from the original
         m3 = cv2.cvtColor(product, cv2.COLOR_GRAY2BGR) / 255.0
         final = (out * (1 - m3) + small * m3).astype(np.uint8)
         name = os.path.basename(path)[:18] + "_mask.jpg"
@@ -72,25 +72,25 @@ def main():
         gs, gf = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), cv2.cvtColor(final, cv2.COLOR_BGR2GRAY)
         pm = product > 0
         bg_px = gf[~pm]
-        # средняя абсолютная разница фона
+        # average absolute difference of the background
         diff_bg = float(np.abs(gf.astype(int) - gs.astype(int))[~pm].mean())
         rows.append({"file": os.path.basename(path)[:18],
-                     "SSIM_товар": round(float(ssim(gs, gf)), 3),
-                     "товар_процент": round(100.0 * pm.mean(), 1),
-                     "фон_яркость": round(float(bg_px.mean()), 1),
-                     "фон_разброс": round(float(bg_px.std()), 1),
-                     "фон_изменён_ед": round(diff_bg, 1),
-                     "секунд": round(secs, 1)})
-        print(f"{rows[-1]['file']:20} товар {rows[-1]['товар_процент']:5}% | "
-              f"фон {rows[-1]['фон_яркость']:5} ±{rows[-1]['фон_разброс']:4} | "
-              f"изменено {rows[-1]['фон_изменён_ед']:5} | {rows[-1]['секунд']} с", flush=True)
+                     "SSIM_product": round(float(ssim(gs, gf)), 3),
+                     "product_percentage": round(100.0 * pm.mean(), 1),
+                     "background_brightness": round(float(bg_px.mean()), 1),
+                     "background_variance": round(float(bg_px.std()), 1),
+                     "bg_changed_unit": round(diff_bg, 1),
+                     "seconds": round(secs, 1)})
+        print(f"{rows[-1]['file']:20} product {rows[-1]['product_percent']:5}% | "
+              f"bg {rows[-1]['bg_brightness']:5} ±{rows[-1]['bg_spread']:4} | "
+              f"changed {rows[-1]['bg_changed_unit']:5} | {rows[-1]['seconds']} s", flush=True)
 
     if rows:
-        summary = {"картинок": len(rows),
-                   "фон_яркость": round(sum(r["фон_яркость"] for r in rows) / len(rows), 1),
-                   "фон_разброс": round(sum(r["фон_разброс"] for r in rows) / len(rows), 1),
-                   "секунд": round(sum(r["секунд"] for r in rows) / len(rows), 1),
-                   "VRAM_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20)}
+        summary = {"images": len(rows),
+                   "bg_brightness": round(sum(r["bg_brightness"] for r in rows) / len(rows), 1),
+                   "bg_spread": round(sum(r["bg_spread"] for r in rows) / len(rows), 1),
+                   "seconds": round(sum(r["seconds"] for r in rows) / len(rows), 1),
+                   "VRAM_peak_MiB": round(torch.cuda.max_memory_allocated() / 2 ** 20)}
         print(json.dumps(summary, ensure_ascii=False, indent=1))
         json.dump({"summary": summary, "rows": rows},
                   open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"),
