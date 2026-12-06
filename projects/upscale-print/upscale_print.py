@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V100-06: ESRGAN против 4x-UltraSharp - время, память, цвет (ΔE), резкость."""
+"""V100-06: ESRGAN vs 4x-UltraSharp - time, memory, color (ΔE), sharpness."""
 import json
 import os
 import time
@@ -10,7 +10,7 @@ import torch
 from basicsr.archs.rrdbnet_arch import RRDBNet
 from realesrgan import RealESRGANer
 
-SRC = "/srv/media/generated/images/v100_2411_1208/03_букет_сухоцветов_в_крафт.jpg"
+SRC = "/srv/media/generated/images/v100_2411_1208/03____.jpg"
 W4 = "/srv/media/projects/upscale-print/weights/4x-UltraSharp_basicsr.pth"
 WESR = "/srv/media/projects/upscale-bench/RealESRGAN_x4plus.pth"
 OUT = "/srv/media/projects/upscale-print"
@@ -49,7 +49,7 @@ def run(name, weights, img):
 
 def main():
     img = cv2.imread(SRC)
-    print("исходник:", img.shape, "резкость", sharp(img), flush=True)
+    print("source:", img.shape, "sharpness", sharp(img), flush=True)
     h, w = img.shape[:2]
     pts_in = [(int(w * 0.5), int(h * 0.5)), (int(w * 0.35), int(h * 0.45)),
               (int(w * 0.65), int(h * 0.55)), (int(w * 0.5), int(h * 0.7)), (int(w * 0.5), int(h * 0.3))]
@@ -62,8 +62,8 @@ def main():
         meta['delta_e_max'] = max(de)
         meta['source_sharpness'] = sharp(img)
         rows.append(meta)
-        print(f"{name:16} {meta['seconds']:5} с | VRAM {meta['vram_peak_mib']:5} МиБ | "
-              f"резкость {meta['sharpness']:6} | ΔE {meta['delta_e_mean']}", flush=True)
+        print(f"{name:16} {meta['seconds']:5} s | VRAM {meta['vram_peak_mib']:5} MiB | "
+              f"sharpness {meta['sharpness']:6} | ΔE {meta['delta_e_mean']}", flush=True)
 
     json.dump(rows, open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

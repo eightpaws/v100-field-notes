@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V100-06: SUPIR v0Q на 640 px -> 2560. Время, VRAM, цвет, резкость."""
+"""V100-06: SUPIR v0Q at 640 px -> 2560. Time, VRAM, color, sharpness."""
 import os
 import sys
 import time
@@ -17,7 +17,7 @@ os.chdir(ROOT)
 
 from SUPIR.util import create_SUPIR_model, convert_dtype  # noqa: E402
 
-SRC = "/srv/media/generated/images/v100_2411_1208/03_букет_сухоцветов_в_крафт.jpg"
+SRC = "/srv/media/generated/images/v100_2411_1208/03____.jpg"
 OUT = "/srv/media/projects/upscale-print"
 SDXL = f"{ROOT}/weights/sd_xl_base_1.0_0.9vae.safetensors"
 CKPT_Q = f"{ROOT}/weights/SUPIR-v0Q.ckpt"
@@ -44,7 +44,7 @@ def main():
     model.eval().to("cuda")
     model.ae_dtype = convert_dtype("fp32")
     model.model.dtype = convert_dtype("fp16")
-    print("модель загружена, МиБ:", round(torch.cuda.memory_allocated() / 2 ** 20), flush=True)
+    print("model loaded, MiB:", round(torch.cuda.memory_allocated() / 2 ** 20), flush=True)
 
     pil = Image.open(SRC).convert("RGB")
     w, h = pil.size
@@ -53,7 +53,7 @@ def main():
     pil = pil.resize(new, Image.LANCZOS)
     arr = np.array(pil) / 255.0 * 2 - 1
     lq = torch.tensor(arr, dtype=torch.float32).permute(2, 0, 1).unsqueeze(0).to("cuda")[:, :3]
-    print("вход:", new, flush=True)
+    print("input:", new, flush=True)
 
     t0 = time.time()
     with torch.no_grad():
@@ -69,7 +69,7 @@ def main():
     x = (einops.rearrange(samples, "b c h w -> b h w c") * 127.5 + 127.5).cpu().numpy().round().clip(0, 255).astype(np.uint8)
     bgr = cv2.cvtColor(x[0], cv2.COLOR_RGB2BGR)
     cv2.imwrite(f"{OUT}/supir_v0Q.png", bgr)
-    print(f"supir {secs} с | VRAM {peak} МиБ | {bgr.shape[1]}x{bgr.shape[0]} | резкость {sharp(bgr)}", flush=True)
+    print(f"supir {secs} s | VRAM {peak} MiB | {bgr.shape[1]}x{bgr.shape[0]} | sharpness {sharp(bgr)}", flush=True)
 
     src = cv2.imread(SRC)
     back = cv2.resize(bgr, (src.shape[1], src.shape[0]), interpolation=cv2.INTER_AREA)
@@ -82,7 +82,7 @@ def main():
     for px, py in pts:
         pa, pb = la[py, px], lb[py, px]
         des.append(float(np.sqrt(((pa[0] - pb[0]) * 100 / 255) ** 2 + (pa[1] - pb[1]) ** 2 + (pa[2] - pb[2]) ** 2)))
-    print("ΔE среднее:", round(sum(des) / len(des), 1), "максимум:", round(max(des), 1), flush=True)
+    print("ΔE average:", round(sum(des) / len(des), 1), "maximum:", round(max(des), 1), flush=True)
 
 
 if __name__ == "__main__":

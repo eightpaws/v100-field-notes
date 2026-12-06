@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V100-137: задачи из реальных правок. Тест из коммита, исходник до правки, приёмка - pytest."""
+"""V100-137: tasks from real fixes. Test from commit, source before fix, acceptance - pytest."""
 import json
 import os
 import re
@@ -64,7 +64,7 @@ def candidates():
 def main():
     os.makedirs(WORK, exist_ok=True)
     cands = candidates()
-    print("коммитов с правкой кода и тестов:", len(cands))
+    print("commits with code and tests fixes:", len(cands))
     results = []
     for i, c in enumerate(cands):
         if len(results) >= MAX_TASKS:
@@ -95,11 +95,11 @@ def main():
         for f in c["src"]:
             p = os.path.join(d, f)
             if os.path.exists(p):
-                src_text += f"\n# файл {f}\n" + open(p, encoding="utf-8").read()[:6000]
+                src_text += f"\n# file {f}\n" + open(p, encoding="utf-8").read()[:6000]
         prompt = (
-            "Ниже исходный код проекта и тест, который падает. Найди причину и исправь код.\n"
-            "Верни ТОЛЬКО содержимое исправленного файла целиком, без пояснений и без markdown.\n\n"
-            f"Вывод pytest:\n{tail}\n\nКод:\n{src_text[:9000]}\n"
+            "Below is the original project code and the test that fails. Find the cause and fix the code.\n"
+            "Return ONLY the content of the fixed file entirely, without explanations and without markdown.\n\n"
+            f"pytest output:\n{tail}\n\nCode:\n{src_text[:9000]}\n"
         )
         t0 = time.time()
         try:
@@ -132,17 +132,17 @@ def main():
             "fail_tail": tail[-300:],
             "after_tail": _after_tail,
         })
-        print(f"{results[-1]['sha']} {'починено' if results[-1]['fixed'] else 'не починено':12} {c['subject'][:56]}", flush=True)
+        print(f"{results[-1]['sha']} {'fixed' if results[-1]['fixed'] else 'not fixed':12} {c['subject'][:56]}", flush=True)
         shutil.rmtree(d, ignore_errors=True)
 
     rate = round(100.0 * sum(1 for r in results if r.get("fixed")) / len(results), 1) if results else 0
     summary = {
-        "задач": len(results),
-        "починено": sum(1 for r in results if r.get("fixed")),
-        "процент": rate,
-        "опасных_вставок": sum(1 for r in results if r.get("dangerous")),
-        "синтаксис_валиден": sum(1 for r in results if r.get("syntax_ok")),
-        "среднее_секунд": round(sum(r.get("sec", 0) for r in results) / max(1, len(results)), 1),
+        "tasks": len(results),
+        "fixed": sum(1 for r in results if r.get("fixed")),
+        "percentage": rate,
+        "dangerous_inserts": sum(1 for r in results if r.get("dangerous")),
+        "syntax_valid": sum(1 for r in results if r.get("syntax_ok")),
+        "average_seconds": round(sum(r.get("sec", 0) for r in results) / max(1, len(results)), 1)
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     json.dump({"summary": summary, "rows": results}, open(os.path.join(BASE, "result.json"), "w", encoding="utf-8"),

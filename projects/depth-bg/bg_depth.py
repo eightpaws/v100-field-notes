@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Смена фона с сохранением товара, второй заход: маска по глубине + ControlNet-depth.
-Метрики: SSIM товара, доля изменённого фона, SSIM по контуру товара."""
+"""Background change with product preservation, second pass: depth mask + ControlNet-depth.
+Metrics: SSIM of product, proportion of changed background, SSIM around product contour."""
 import glob
 import json
 import os
@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 import torch
 
-torch.backends.cudnn.enabled = False   # cuDNN 9 на sm_70 не находит движок для fp16-свёрток
+torch.backends.cudnn.enabled = False   # cuDNN 9 on sm_70 cannot find engine for fp16-convolutions
 
 from diffusers import (ControlNetModel, StableDiffusionXLControlNetInpaintPipeline)
 from PIL import Image
@@ -55,7 +55,7 @@ def main():
     pipe.enable_attention_slicing()
     pipe.set_progress_bar_config(disable=True)
     depth = hf_pipeline("depth-estimation", model=DEPTH, device=0)
-    print("готово к работе", flush=True)
+    print("ready to work", flush=True)
 
     prompt = ("clean studio background, soft neutral gradient, subtle shadow under the plant, "
               "high quality product photography")
@@ -77,7 +77,7 @@ def main():
         product = fill_holes(near)
         product = cv2.erode(product, np.ones((5, 5), np.uint8), iterations=1)
         mask_bg = cv2.bitwise_not(product)
-        if int((mask_bg > 0).sum()) < 0.05 * mask_bg.size:      # маска фона почти пустая
+        if int((mask_bg > 0).sum()) < 0.05 * mask_bg.size:      # background mask is almost empty
             h_, w_ = bgr.shape[:2]
             corners = np.array([bgr[0, 0], bgr[0, w_ - 1], bgr[h_ - 1, 0], bgr[h_ - 1, w_ - 1]], dtype=np.int16)
             bgc = np.median(corners, axis=0)
@@ -115,18 +115,18 @@ def main():
         rows.append({"file": name, "ssim_product": round(s_all, 3), "ssim_edges": round(s_edge, 3),
                      "bg_changed_pct": round(changed, 1), "depth_s": round(t_depth, 1),
                      "gen_s": round(t_gen, 1)})
-        print(f"{name:10} SSIM {s_all:.3f} | контур {s_edge:.3f} | фон {changed:5.1f}% | "
-              f"{t_gen:.1f} с", flush=True)
+        print(f"{name:10} SSIM {s_all:.3f} | contour {s_edge:.3f} | background {changed:5.1f}% | "
+              f"{t_gen:.1f} s", flush=True)
         torch.cuda.empty_cache()
 
     if rows:
         summary = {
-            "картинок": len(rows),
-            "SSIM_товара": round(sum(r["ssim_product"] for r in rows) / len(rows), 3),
-            "SSIM_контура": round(sum(r["ssim_edges"] for r in rows) / len(rows), 3),
-            "фон_изменён": round(sum(r["bg_changed_pct"] for r in rows) / len(rows), 1),
-            "секунд": round(sum(r["gen_s"] for r in rows) / len(rows), 1),
-            "VRAM_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20),
+            "images": len(rows),
+            "SSIM_product": round(sum(r["ssim_product"] for r in rows) / len(rows), 3),
+            "SSIM_contour": round(sum(r["ssim_edges"] for r in rows) / len(rows), 3),
+            "background_changed": round(sum(r["bg_changed_pct"] for r in rows) / len(rows), 1),
+            "seconds": round(sum(r["gen_s"] for r in rows) / len(rows), 1),
+            "VRAM_peak_MiB": round(torch.cuda.max_memory_allocated() / 2 ** 20)
         }
         print(json.dumps(summary, ensure_ascii=False, indent=1))
         json.dump({"summary": summary, "rows": rows},

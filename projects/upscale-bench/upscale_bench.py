@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Апскейл под печать: LANCZOS против Real-ESRGAN, честная метрика на своих картинках.
-Схема: берём оригинал 1024, уменьшаем до 512, апскейлим обратно до 1024, сравниваем с оригиналом."""
+"""Upscale for print: LANCZOS vs Real-ESRGAN, honest metric on my images.
+Scheme: take original 1024, reduce to 512, upscale back to 1024, compare with original."""
 import glob
 import json
 import os
@@ -38,13 +38,13 @@ def ssim(a, b):
 
 def main():
     files = sorted(glob.glob(os.path.join(SRC, "*.jpg")))[:8]
-    print("картинок:", len(files))
+    print("images:", len(files))
     model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
     w = os.path.join(OUT, "RealESRGAN_x4plus.pth")
     if not os.path.exists(w):
         import urllib.request
         url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-        print("качаю веса...")
+        print("downloading weights...")
         urllib.request.urlretrieve(url, w)
     up = RealESRGANer(scale=4, model_path=w, model=model, tile=0, tile_pad=10,
                       pre_pad=0, half=False, device=torch.device("cuda"))
@@ -71,20 +71,20 @@ def main():
             "lanczos": {"psnr": round(psnr(img, lan), 2), "ssim": round(ssim(img, lan), 4), "sec": round(t_lan, 2)},
             "realesrgan": {"psnr": round(psnr(img, esr), 2), "ssim": round(ssim(img, esr), 4), "sec": round(t_esr, 2)},
         })
-        print(f"{os.path.basename(f)[:22]:24} lanczos {rows[-1]['lanczos']['psnr']:5} дБ / {rows[-1]['lanczos']['ssim']:.3f}"
-              f" | esrgan {rows[-1]['realesrgan']['psnr']:5} дБ / {rows[-1]['realesrgan']['ssim']:.3f}"
-              f" | {rows[-1]['realesrgan']['sec']} с")
+        print(f"{os.path.basename(f)[:22]:24} lanczos {rows[-1]['lanczos']['psnr']:5} dB / {rows[-1]['lanczos']['ssim']:.3f}"
+              f" | esrgan {rows[-1]['realesrgan']['psnr']:5} dB / {rows[-1]['realesrgan']['ssim']:.3f}"
+              f" | {rows[-1]['realesrgan']['sec']} s")
 
     def avg(k, m):
         vals = [r[k][m] for r in rows]
         return round(sum(vals) / len(vals), 3) if vals else 0
 
     summary = {
-        "картинок": len(rows),
+        "images": len(rows),
         "lanczos_psnr": avg("lanczos", "psnr"), "lanczos_ssim": avg("lanczos", "ssim"),
         "esrgan_psnr": avg("realesrgan", "psnr"), "esrgan_ssim": avg("realesrgan", "ssim"),
-        "esrgan_секунд": avg("realesrgan", "sec"),
-        "vrgb_пик_МиБ": round(torch.cuda.max_memory_allocated() / 2 ** 20),
+        "esrgan_seconds": avg("realesrgan", "sec"),
+        "vrgb_peak_MiB": round(torch.cuda.max_memory_allocated() / 2 ** 20)
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     json.dump({"summary": summary, "rows": rows}, open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"),

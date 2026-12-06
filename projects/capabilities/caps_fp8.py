@@ -1,4 +1,4 @@
-"""FP8 отдельно: тензоры создаём в fp16 и приводим, умножение через _scaled_mm."""
+"""FP8 separately: tensors are created in fp16 and converted, multiplication through _scaled_mm."""
 import json
 import subprocess
 
@@ -26,12 +26,12 @@ def try_fp8(n=4096, iters=4):
             secs = time.time() - t0
             out[name] = round(2 * n ** 3 * iters / secs / 1e12, 1)
         except Exception as e:
-            out[name] = f"нет: {str(e)[:70]}"
+            out[name] = f"no: {str(e)[:70]}"
     return out
 
 
 res = {
-    "карта": torch.cuda.get_device_name(0),
+    "map": torch.cuda.get_device_name(0),
     "cc": "sm_%d%d" % torch.cuda.get_device_capability(0),
     "torch": torch.__version__,
     "fp8": try_fp8(),

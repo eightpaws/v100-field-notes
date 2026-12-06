@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Перепаковка старых Real-ESRGAN-чекпойнтов в схему basicsr RRDBNet.
+"""Repack old Real-ESRGAN checkpoints into the basicsr RRDBNet layout.
 
 model.0                                   -> conv_first
 model.1.sub.<i>.RDB<j>.conv<k>.0.{w,b}    -> body.<i>.rdb<j>.conv<k>.{weight,bias}
-model.1.sub.<N> (последний, без RDB)      -> conv_body
+model.1.sub.<N> (the last one, without RDB)      -> conv_body
 model.3                                   -> conv_up1
 model.6                                   -> conv_up2
 model.8                                   -> conv_hr
@@ -45,8 +45,8 @@ def convert(src, dst):
             nk = k
         out[nk] = v
     torch.save({"params": out}, dst)
-    print("вход:", len(d), "выход:", len(out))
-    print("примеры:", list(out)[:4])
+    print("input:", len(d), "output:", len(out))
+    print("examples:", list(out)[:4])
 
 
 if __name__ == "__main__":

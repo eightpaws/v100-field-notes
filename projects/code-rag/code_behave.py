@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Проверка починки поведением: оригинал против исправленного на одних аргументах."""
+"""Check repair behavior: original against fixed on same arguments."""
 import ast
 import itertools
 import itertools as it
@@ -12,7 +12,7 @@ import textwrap
 BASE = "/srv/media/projects/code-rag"
 SAMPLES = {
     "int": [0, 1, 2, 5, -3, 10],
-    "str": ["", "a", "abc", "тест"],
+    "str": ["", "a", "abc", "test"],
     "list": [[], [1, 2, 3], ["a", "b"], list(range(5))],
     "dict": [{}, {"a": 1}],
     "bool": [True, False],
@@ -85,35 +85,35 @@ def behave(orig_src, new_src):
 def main():
     data = json.load(open(os.path.join(BASE, "eval_result.json"), encoding="utf-8"))
     rows = data["repair_rows"]
-    print("проверяю поведением:", len(rows), "починок")
+    print("checking behavior:", len(rows), "repairs")
     checked = same_total = calls_total = 0
     for r in rows:
         res = behave_orig = None
         src_orig = None
-        # оригинал берём из корпуса по имени блока
+        # original is taken from the corpus by block name
         for line in open(os.path.join(BASE, "docs.jsonl"), encoding="utf-8"):
             d = json.loads(line)
             if d["title"] == r["name"]:
                 src_orig = d["text"]
                 break
         if not src_orig:
-            print(f"  {r['name']}: оригинал не найден")
+            print(f"  {r['name']}: original not found")
             continue
         out = behave(src_orig, r["code"])
         if out is None:
-            print(f"  {r['name']}: проверка не применима")
+            print(f"  {r['name']}: behavior check not applicable")
             continue
         checked += 1
         same, total = out
         same_total += same
         calls_total += total
-        print(f"  {r['name']}: совпало {same}/{total} вызовов")
+        print(f"  {r['name']}: matched {same}/{total} calls")
     pct = round(100.0 * same_total / calls_total, 1) if calls_total else 0
-    data["metrics"]["поведение_совпало_процент_вызовов"] = pct
-    data["metrics"]["проверено_поведением"] = checked
+    data["metrics"]["behavior_matched_percent_calls"] = pct
+    data["metrics"]["checked_behavior"] = checked
     json.dump(data, open(os.path.join(BASE, "eval_result.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print(f"итого: {checked} функций, совпадение поведения {pct}% вызовов")
+    print(f"total: {checked} functions, behavior match {pct}% calls")
 
 
 if __name__ == "__main__":

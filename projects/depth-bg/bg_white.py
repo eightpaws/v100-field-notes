@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Детерминированный белый фон: маска по глубине, заливка #FFFFFF, без диффузии."""
+"""Deterministic white background: depth mask, fill #FFFFFF, no diffusion."""
 import glob
 import json
 import os
@@ -35,7 +35,7 @@ def main():
         product = (d_norm > 0.42).astype(np.uint8) * 255
         product = cv2.morphologyEx(product, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))
         product = cv2.morphologyEx(product, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
-        # заливаем внутренние дыры: берём только внешние контуры
+        # fill internal holes: take only external contours
         cnts, _ = cv2.findContours(product, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         filled = np.zeros_like(product)
         for c in cnts:
@@ -43,7 +43,7 @@ def main():
                 cv2.drawContours(filled, [c], -1, 255, -1)
         filled = cv2.morphologyEx(filled, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
         product = filled
-        # сглаженная маска: мягкий край 2 px
+        # smoothed mask: soft edge 2 px
         alpha = cv2.GaussianBlur(product, (5, 5), 1.2).astype(np.float32) / 255.0
         alpha3 = cv2.merge([alpha, alpha, alpha])
 
@@ -55,11 +55,11 @@ def main():
         g = cv2.cvtColor(final, cv2.COLOR_BGR2GRAY)
         bg = g[alpha < 0.05]
         rows.append({"file": os.path.basename(path)[:18],
-                     "товар_процент": round(100.0 * float(alpha.mean()), 1),
-                     "фон_яркость": round(float(bg.mean()), 1),
-                     "фон_разброс": round(float(bg.std()), 1)})
-        print(f"{rows[-1]['file']:20} товар {rows[-1]['товар_процент']:5}% | "
-              f"фон {rows[-1]['фон_яркость']} ±{rows[-1]['фон_разброс']}", flush=True)
+                     "product_percent": round(100.0 * float(alpha.mean()), 1),
+                     "background_brightness": round(float(bg.mean()), 1),
+                     "background_spread": round(float(bg.std()), 1)})
+        print(f"{rows[-1]['file']:20} product {rows[-1]['product_percent']:5}% | "
+              f"background {rows[-1]['background_brightness']} ±{rows[-1]['background_spread']}", flush=True)
 
     json.dump(rows, open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

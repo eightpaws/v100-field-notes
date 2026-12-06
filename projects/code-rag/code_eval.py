@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Кодовый контур: поиск по коду и починка сломанных функций с проверкой AST и безопасности."""
+"""Code contour: search by code and fix broken functions with AST and security checks."""
 import ast
 import json
 import os
@@ -34,7 +34,7 @@ def llm(prompt, max_tokens=900):
 
 def tok(text):
     text = text.lower()
-    words = re.findall(r"[a-zа-я0-9_]+", text)
+    words = re.findall(r"[a-z-0-9_]+", text)
     out = []
     for w in words:
         out.append(w)
@@ -78,7 +78,7 @@ class Search:
 
 
 def make_broken(src):
-    """Портим одну строку: меняем оператор или подменяем тело на pass."""
+    """Corrupt one line: change operator or replace body with pass."""
     lines = src.split("\n")
     for i in range(len(lines) - 1, 0, -1):
         line = lines[i]
@@ -86,8 +86,8 @@ def make_broken(src):
                      (" and ", " or "), (" * ", " / ")):
             if a in line and not line.strip().startswith("#"):
                 lines[i] = line.replace(a, b, 1)
-                return "\n".join(lines), f"строка {i + 1}: {a.strip()} -> {b.strip()}"
-    return src, "без изменений"
+                return "\n".join(lines), f"line {i + 1}: {a.strip()} -> {b.strip()}"
+    return src, "no changes"
 
 
 def func_ast(src):
@@ -105,11 +105,11 @@ def run_case(name, task, idx):
     hits = idx.search(task["docstring"][:300] + " " + name, 5)
     ctx = "\n\n".join(f"# {h['title']}\n{h['text'][:1200]}" for h in hits)
     prompt = (
-        "Ниже функция на Python и описание того, что в ней сломано. Верни ТОЛЬКО исправленный код функции, "
-        "без пояснений и без markdown.\n\n"
-        f"Что сломано: {task['defect']}\n\n"
-        f"Функция сейчас:\n```python\n{task['broken']}\n```\n\n"
-        f"Похожий код из проекта, если полезно:\n{ctx[:2500]}\n"
+        "Below is a Python function and a description of what is broken in it. Return ONLY the fixed function code, "
+        "without explanations and without markdown.\n\n"
+        f"What is broken: {task['defect']}\n\n"
+        f"The function now:\n```python\n{task['broken']}\n```\n\n"
+        f"Similar code from the project, if useful:\n{ctx[:2500]}\n"
     )
     t0 = time.time()
     out = llm(prompt, 700)
@@ -147,7 +147,7 @@ def main():
     rec, mrr, rows = [], [], []
     for d in sample:
         fname, fname_short = d["title"].split(":")[-1], d["title"].split(":")[-1]
-        q = f"где определена функция {fname_short} и что она делает"
+        q = f"where is the function {fname_short} defined and what does it do"
         hits = idx.search(q, 5)
         files = [h["title"].rsplit(":", 1)[0] for h in hits]
         target = d["title"].rsplit(":", 1)[0]
@@ -161,7 +161,7 @@ def main():
         src = d["text"]
         broken, defect = make_broken(src)
         orig = func_ast(src)
-        if not orig or defect == "без изменений":
+        if not orig or defect == "no changes":
             continue
         tasks.append({"name": d["title"], "docstring": src[:200], "broken": broken,
                       "defect": defect, "orig_ast": orig})
@@ -172,14 +172,14 @@ def main():
         return round(100.0 * sum(x) / len(x), 1) if x else 0.0
 
     out = {
-        "поиск_вопросов": len(rec),
-        "recall@5_файл": pct(rec),
-        "MRR_файл": round(sum(mrr) / len(mrr), 3),
-        "задач_починки": len(results),
-        "компилируется": pct([1 if r["compile"] else 0 for r in results]),
-        "логика_совпала_AST": pct([1 if r["ast_match"] else 0 for r in results]),
-        "опасных_вставок": sum(1 for r in results if r["dangerous"]),
-        "задержка_p50_с": sorted(r["latency_s"] for r in results)[len(results) // 2] if results else 0,
+        "questions_found": len(rec),
+        "recall@5_file": pct(rec),
+        "MRR_file": round(sum(mrr) / len(mrr), 3),
+        "repair_tasks": len(results),
+        "compiles": pct([1 if r["compile"] else 0 for r in results]),
+        "logic_matches_ast": pct([1 if r["ast_match"] else 0 for r in results]),
+        "dangerous_inserts": sum(1 for r in results if r["dangerous"]),
+        "latency_p50_s": sorted(r["latency_s"] for r in results)[len(results) // 2] if results else 0,
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
     with open(os.path.join(BASE, "eval_result.json"), "w", encoding="utf-8") as fh:

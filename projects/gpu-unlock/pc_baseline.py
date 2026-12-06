@@ -1,4 +1,4 @@
-"""Базовая линия 4060 Ti: fp16/bf16 матричное умножение и SDXL, без разблокировки."""
+"""Base line 4060 Ti: fp16/bf16 matrix multiplication and SDXL, without unlocking."""
 import time
 
 import torch
@@ -28,7 +28,7 @@ def main():
     print("torch:", torch.__version__, "cuda:", torch.version.cuda)
     for dt, name in ((torch.float16, "fp16"), (torch.bfloat16, "bf16"), (torch.float32, "fp32")):
         tf, per = bench(dt)
-        print(f"{name}: {tf} TFLOPS, {per} с на 8192^3")
+        print(f"{name}: {tf} TFLOPS, {per} per 8192^3")
     try:
         from diffusers import StableDiffusionXLPipeline
         import os
@@ -41,16 +41,16 @@ def main():
             t0 = time.time()
             pipe(prompt="a green monstera in a white pot", num_inference_steps=20,
                  height=768, width=768, generator=g)
-            print("SDXL 768, 20 шагов:", round(time.time() - t0, 1), "с")
+            print("SDXL 768, 20 steps:", round(time.time() - t0, 1), "s")
             t0 = time.time()
             pipe(prompt="a green monstera in a white pot", num_inference_steps=20,
                  height=768, width=768, generator=g)
-            print("SDXL повтор:", round(time.time() - t0, 1), "с")
+            print("SDXL repeat:", round(time.time() - t0, 1), "s")
         else:
-            print("модель SDXL локально не найдена:", cand)
+            print("SDXL model not found locally:", cand)
     except Exception as e:
-        print("SDXL не измерен:", str(e)[:120])
-    print("VRAM пик МиБ:", round(torch.cuda.max_memory_allocated() / 2 ** 20))
+        print("SDXL not measured:", str(e)[:120])
+    print("VRAM peak MiB:", round(torch.cuda.max_memory_allocated() / 2 ** 20))
 
 
 if __name__ == "__main__":

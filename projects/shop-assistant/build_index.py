@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Индекс для ассистента магазина: чанки корпуса + эмбеддинги bge-m3 через ollama."""
+"""Index for store assistant: chunks of corpus + embeddings bge-m3 through ollama."""
 import json
 import os
 import sys
@@ -43,14 +43,14 @@ def main():
     corpus = json.load(open(os.path.join(BASE, "corpus.json"), encoding="utf-8"))
     docs = []
     for p in corpus["products"]:
-        price = f"{p['price']:.0f} {p['currency']}" if p.get("price") is not None else "не указана"
+        price = f"{p['price']:.0f} {p['currency']}" if p.get("price") is not None else "not specified"
         body = (
-            f"Товар: {p['name']}\n"
-            f"Категории: {p.get('categories') or 'не указаны'}\n"
-            f"Артикул: {p.get('sku') or 'нет'}\n"
-            f"Цена: {price}\n"
-            f"В наличии: {'да' if p.get('in_stock') else 'нет'}\n"
-            f"Описание: {(p.get('short') or '')} {(p.get('full') or '')[:700]}"
+            f"Product: {p['name']}\n"
+            f"Categories: {p.get('categories') or 'not specified'}\n"
+            f"Article: {p.get('sku') or 'none'}\n"
+            f"Price: {price}\n"
+            f"In stock: {'yes' if p.get('in_stock') else 'no'}\n"
+            f"Description: {(p.get('short') or '')} {(p.get('full') or '')[:700]}"
         )
         docs.append({
             "id": f"product:{p['id']}",
@@ -80,19 +80,19 @@ def main():
                 "text": f"{pg.get('title', '')}\n{piece}",
             })
 
-    print("чанков:", len(docs))
+    print("chunks:", len(docs))
     try:
         vecs = embed([d["text"] for d in docs])
         vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
         np.save(os.path.join(BASE, "vectors.npy"), vecs)
-        print("векторов:", vecs.shape)
+        print("vectors:", vecs.shape)
     except Exception as e:
-        print("эмбеддинги не готовы, только BM25:", e)
+        print("embeddings are not ready, only BM25:", e)
     with open(os.path.join(BASE, "docs.jsonl"), "w", encoding="utf-8") as fh:
         for d in docs:
             fh.write(json.dumps(d, ensure_ascii=False) + "\n")
-    print("товарных:", sum(1 for d in docs if d["kind"] == "product"),
-          "| страничных:", sum(1 for d in docs if d["kind"] == "page"))
+    print("items:", sum(1 for d in docs if d["kind"] == "product"),
+          "| pages:", sum(1 for d in docs if d["kind"] == "page"))
 
 
 if __name__ == "__main__":

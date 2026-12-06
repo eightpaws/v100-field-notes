@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Корпус кода для ассистента: свои репозитории, разбитые на функции и блоки."""
+"""Code corpus for the assistant: own repositories, split into functions and blocks."""
 import hashlib
 import json
 import os
@@ -16,7 +16,7 @@ MAX_FILES = 120
 
 
 def blocks_of(path, text):
-    """Делим файл на функции и классы с сохранением имени."""
+    """Split the file into functions and classes while preserving the name."""
     out = []
     lines = text.split("\n")
     cur, name = [], None
@@ -73,7 +73,7 @@ def main():
         for d in docs:
             fh.write(json.dumps(d, ensure_ascii=False) + "\n")
     files = len({d["url"] for d in docs})
-    print("блоков кода:", len(docs), "| файлов:", files)
+    print("code blocks:", len(docs), "| files:", files)
 
 
 if __name__ == "__main__":

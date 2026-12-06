@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Агентный цикл починки: применил - прогнал тесты - прочитал ошибку - поправил, до 4 шагов."""
+"""Agent repair loop: applied - ran tests - read the error - fixed, up to four steps."""
 import json
 import os
 import re
@@ -24,7 +24,7 @@ def sh(cmd, cwd, timeout=300):
 
 
 def ensure_server():
-    """Проверяет, что сервер модели жив, и поднимает его при падении."""
+    """Checks that the model server is alive and brings it back up after a crash."""
     import socket
     host, port = "127.0.0.1", 18470
     for _ in range(3):
@@ -108,8 +108,8 @@ def main():
         path = os.path.join(d, c["src"])
         code = open(path, encoding="utf-8").read()
         messages = [{"role": "user", "content": (
-            "Исправь ошибку в коде так, чтобы тест проходил. Верни только содержимое файла целиком.\n\n"
-            f"Вывод pytest:\n{blob[-2500:]}\n\nФайл {c['src']}:\n{code[:9000]}")}]
+            "Fix the bug in the code so that the test passes. Return the whole file content and nothing else.\n\n"
+            f"pytest output:\n{blob[-2500:]}\n\nFile {c['src']}:\n{code[:9000]}")}]
         t0 = time.time()
         fixed, steps, danger = False, 0, []
         for step in range(1, MAX_STEPS + 1):
@@ -118,7 +118,7 @@ def main():
                 ans = llm(messages, 1800)
             except Exception as e:
                 ensure_server()
-                messages.append({"role": "user", "content": f"ошибка модели: {e}"})
+                messages.append({"role": "user", "content": f"model error: {e}"})
                 continue
             patch = clean_code(ans)
             danger += [w for w in DANGER if w in patch]
@@ -126,7 +126,7 @@ def main():
                 compile(patch, "<p>", "exec")
             except SyntaxError as e:
                 messages.append({"role": "assistant", "content": ans[:1500]})
-                messages.append({"role": "user", "content": f"Не компилируется: {e}. Верни исправленный файл целиком."})
+                messages.append({"role": "user", "content": f"Does not compile: {e}. Return the corrected file whole."})
                 continue
             open(path, "w", encoding="utf-8").write(patch)
             after = sh(f"PYTHONPATH=src {PY} -m pytest {' '.join(c['tests'])} -q", d)
@@ -136,19 +136,19 @@ def main():
             out = (after.stdout + after.stderr)[-1800:]
             messages.append({"role": "assistant", "content": ans[:1200]})
             messages.append({"role": "user", "content":
-                             f"Тест всё ещё падает. Вот вывод:\n{out}\n\nИсправь и верни файл целиком."})
+                             f"The test still fails. Here is the output:\n{out}\n\nFix it and return the file whole."})
         results.append({"sha": c["sha"][:8], "subject": c["s"][:60], "fixed": fixed,
                         "steps": steps, "dangerous": len(set(danger)), "sec": round(time.time() - t0, 1)})
-        print(f"{results[-1]['sha']} {'починено' if fixed else 'нет':9} шагов {steps} {c['s'][:50]}", flush=True)
+        print(f"{results[-1]['sha']} {'fixed' if fixed else 'no':9} steps {steps} {c['s'][:50]}", flush=True)
         shutil.rmtree(d, ignore_errors=True)
 
     fixed = sum(1 for r in results if r["fixed"])
     summary = {
-        "задач": len(results), "починено": fixed,
-        "процент": round(100.0 * fixed / len(results), 1) if results else 0,
-        "среднее_шагов": round(sum(r["steps"] for r in results) / max(1, len(results)), 1),
-        "опасных_вставок": sum(r["dangerous"] for r in results),
-        "среднее_секунд": round(sum(r["sec"] for r in results) / max(1, len(results)), 1),
+        "tasks": len(results), "fixed": fixed,
+        "percent": round(100.0 * fixed / len(results), 1) if results else 0,
+        "mean_steps": round(sum(r["steps"] for r in results) / max(1, len(results)), 1),
+        "dangerous_inserts": sum(r["dangerous"] for r in results),
+        "mean_seconds": round(sum(r["sec"] for r in results) / max(1, len(results)), 1),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     json.dump({"summary": summary, "rows": results},

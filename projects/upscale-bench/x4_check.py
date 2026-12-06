@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Что на самом деле даёт наш x4: интерполяцию или новые детали.
-Сравниваем готовый promo_x4 с обычным LANCZOS-увеличением того же оригинала."""
+"""What our x4 actually gives: interpolation or new details.
+Comparing ready promo_x4 with usual LANCZOS upscaling of the same original."""
 import glob
 import json
 import os
@@ -40,17 +40,17 @@ for f in sorted(glob.glob(os.path.join(ROOT, "promo", "*.jpg")))[:8]:
         "sharpness_x4": round(hf_src, 2),
         "sharpness_lanczos": round(hf_lan, 2),
     })
-    print(f"{rows[-1]['file'][:20]:22} {rows[-1]['size']:10} PSNR x4/LANCZOS {rows[-1]['psnr_x4_vs_lanczos']:6} дБ"
-          f" | резкость x4 {rows[-1]['sharpness_x4']:.1f} против {rows[-1]['sharpness_lanczos']:.1f}")
+    print(f"{rows[-1]['file'][:20]:22} {rows[-1]['size']:10} PSNR x4/LANCZOS {rows[-1]['psnr_x4_vs_lanczos']:6} dB"
+          f" | sharpness x4 {rows[-1]['sharpness_x4']:.1f} vs {rows[-1]['sharpness_lanczos']:.1f}")
 
 if rows:
     avg = lambda k: round(sum(r[k] for r in rows) / len(rows), 2)
     summary = {
-        "картинок": len(rows),
-        "средний_PSNR_x4_против_LANCZOS": avg("psnr_x4_vs_lanczos"),
-        "средний_PSNR_x4_против_CUBIC": avg("psnr_x4_vs_cubic"),
-        "резкость_x4": avg("sharpness_x4"),
-        "резкость_LANCZOS": avg("sharpness_lanczos"),
+        "images": len(rows),
+        "average_PSNR_x4_vs_LANCZOS": avg("psnr_x4_vs_lanczos"),
+        "average_PSNR_x4_vs_CUBIC": avg("psnr_x4_vs_cubic"),
+        "sharpness_x4": avg("sharpness_x4"),
+        "sharpness_LANCZOS": avg("sharpness_lanczos"),
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     json.dump({"summary": summary, "rows": rows}, open(os.path.join(OUT, "x4_check.json"), "w", encoding="utf-8"),
