@@ -5,7 +5,7 @@ Every number below was measured on the card, not copied from a project README. N
 published on purpose: they are the expensive part of anyone's time.
 
 Closed experiments: **238** — 41 positive, 77 mixed,
-55 negative. Follow-ups queued: **2** — each card names the re-run that closes its caveat, and the results are published here as they land.
+55 negative. Every queued follow-up re-run is measured; each card still states its own limits.
 
 ## Test rig
 
@@ -282,21 +282,11 @@ Read this before quoting a number.
 | [video-cogvideox-blocked](results/video-cogvideox-blocked.md) | CogVideoX on V100 - blocked by the build, not by the model | **Negative.** No clip produced: fp16 convolutions find no cuDNN 9 engine on sm_70, and with cuDNN disabled the VAE asks 17.8 GiB against 16 GiB of VRAM. |
 | [vlm-card-controller-fails](results/vlm-card-controller-fails.md) | Card controller: Qwen2.5-VL-3B calls everything good | **Negative.** 24 labelled cards (18 good, 6 defective): the contact sheet found 2 of 6 defects at 40 % rejection precision, single-card mode answered YES for all 24, the strict prompt answered ok for… |
 
-## Follow-ups in progress
+## Follow-ups
 
-The cards above each name what their numbers cannot support. Those gaps are already scheduled — one
-re-run per gap, on the same card, with the same engine. Nothing here is a new idea: every line either
-confirms a published number or corrects it.
-
-**Results will be published as they land** — the affected card is rewritten and this table loses the row.
-Until then the caveat stands, and a table row is not a substitute for a measurement.
-
-| Follow-up | Card it closes | What is being re-measured | Est. |
-|---|---|---|---|
-| V100-59 | V100-24 | repeat DRY on a model that actually loops | 2 h |
-| V100-49c | V100-49 | reranker over the same index, and a Python corpus | 2 h |
-
-Total queued: **2** re-runs, roughly 4.0 h of GPU time.
+Every queued re-run that closed an open caveat has been measured and the affected card was rewritten.
+The queue is empty, so nothing is promised here: each card still states in `Does not show` what its
+numbers cannot support, and that text is not softened.
 
 ## How to read this
 
