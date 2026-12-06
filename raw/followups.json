@@ -1,14 +1,1 @@
-[
- {
-  "id": "V100-59",
-  "parent": "V100-24",
-  "what": "repeat DRY on a model that actually loops",
-  "estimate": "2 h"
- },
- {
-  "id": "V100-49c",
-  "parent": "V100-49",
-  "what": "reranker over the same index, and a Python corpus",
-  "estimate": "2 h"
- }
-]
+[]
