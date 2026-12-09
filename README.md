@@ -321,6 +321,8 @@ output. The card will be changed, not defended.
 | Repository | What it adds |
 |---|---|
 | [onprem-llm-closed-loop](https://github.com/eightpaws/onprem-llm-closed-loop) | the same 16 GB card in an air-gapped stand: isolation verified by a script, not by a promise |
+| [rtx3090-field-notes](https://github.com/eightpaws/rtx3090-field-notes) | the same method on a 24 GB Ampere card: 204 tok/s from a 30B MoE, bf16 against fp16, batched sessions, what Volta forced us to work around |
+| [rtx4060-field-notes](https://github.com/eightpaws/rtx4060-field-notes) | a shop RAG assistant on a 16 GB Ada card: 37 experiments on BM25, dense vectors, rerankers and a deterministic fact layer, with the rig's own 13-point noise measured |
 | [it-infra-audit-kit](https://github.com/eightpaws/it-infra-audit-kit) | read-only audit of Active Directory, Proxmox and backups, with risk levels |
 | [eightpaws](https://github.com/eightpaws) | profile: what else is published and where |
 
